@@ -256,6 +256,14 @@ window.FAMILY = {
     {id:"f21", a:"james", b:"honor", st:"possible", ev:["tree"], kids:[{id:"honora", s:"possible", ev:["tree"]}]},
     {id:"f22", a:"ann", kids:[{id:"honor", s:"possible", ev:["tree"]}]}
   ],
+  /* Lists shown on the Lines tab. Each group is a family line, split by generation. */
+  lines: [
+    {title:"Carl's household", gens:[["Carl and partners",["carl","caley","jen"]],["Children",["bryony","ben","jessica"]],["Carl's brother's family",["stuart","jennifer","austin","parker"]]]},
+    {title:"Jones line", gens:[["Parents",["lawrence"]],["Lawrence's siblings",["michael","pat","peter","linda","janet"]],["Cousins",["david_j","susan","lisa","andrew","kerryanne"]],["Grandparents",["john","lilian"]],["Great-grandparents",["harriett","reginald","eleanor"]]]},
+    {title:"Nott, Scotten, Day and Ayres line", gens:[["Mum and uncle",["trudi","jeremy","michaela","danuta","daniel","amy","alicja"]],["Grandparents",["alan","coral"]],["Great-grandparents",["albert","elsie"]],["Alan's brother",["david_n","colleen"]],["Scotten, Day and Ayres",["henry","edith","alfred","honora","james","honor","ann"]]]},
+    {title:"Clark, Hankins and Wells line", gens:[["Coral's parents",["george","stella","arthur"]],["Stella's parents and brother",["percy","gertrude","charley"]]]},
+    {title:"Griffin and Adams (Caley's family)", gens:[["Parents",["robin","eileen"]],["Brothers and sister",["aaron","wayne","kerry"]]]}
+  ],
   research: [
     "Check Elsie's 1900 Romford birth record, GRO 4a / 551, for Henry James Scotten and Prothesa Edith Day. This is the key link to the older maternal line.",
     "Check John and Lilian's 1946 marriage certificate, GRO 7a / 1159, for John's full name and both fathers' names.",
