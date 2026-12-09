@@ -149,13 +149,16 @@ window.FAMILY = {
       breg:{q:"Oct to Dec 1875", place:"Poplar", gro:"1c / 709", ev:["index"]},
       facts:[
         {t:"Old tree dates: 1876 to 1955.", ev:["tree"]},
+        {t:"1881 census, Poplar (transcription preview, Findmypast): daughter Prothesia A Day, aged 5 (born about 1875 to 1876), in the household of Alfred R Day. The middle initial reads A, not E, so the transcription may be wrong. Siblings listed: George H, Alfred M, Emily S, Percy R, Harriett H.", by:"1881 census transcription", s:"likely"},
         {t:"The birth index gives Oct to Dec 1875, not the tree's 1876. Difference flagged, not resolved.", ev:["index","tree"], s:"unverified"}
       ],
       notes:["Separate profile from her mother, Prothesa Honora Ayres. The old tree shows them as mother and daughter."]},
     {id:"alfred", name:"Alfred", full:"Alfred Richard Day", birth:"Day", yrs:"1845-1920",
-      facts:[{t:"Old tree dates: 1845 to 1920.", ev:["tree"]}, {t:"Married Prothesa Honora Ayres, Poplar, Jan to Mar 1870, GRO 1c / 878.", ev:["index"], s:"likely"}]},
+      facts:[{t:"Old tree dates: 1845 to 1920.", ev:["tree"]},
+        {t:"1881 census, Poplar (transcription preview, Findmypast): Alfred R Day, born 1846 in Limehouse. Household: wife Prothesia H (34), children George H (10), Alfred M (8), Emily S (6), Prothesia A (5), Percy R (1), Harriett H (0), and a lodger. Fits this family. The old tree has 1845, the census 1846.", by:"1881 census transcription", s:"likely"}, {t:"Married Prothesa Honora Ayres, Poplar, Jan to Mar 1870, GRO 1c / 878.", ev:["index"], s:"likely"}]},
     {id:"honora", name:"Prothesa Honora", full:"Prothesa Honora Ayres", birth:"Ayres", later:"Day", yrs:"1846-1924",
-      facts:[{t:"Old tree dates: 1846 to 1924.", ev:["tree"]}, {t:"Old tree gives her parents as James Ayres and Honor T. Dodd. Provisional.", ev:["tree"], s:"possible"}],
+      facts:[{t:"Old tree dates: 1846 to 1924.", ev:["tree"]},
+        {t:"1881 census, Poplar (transcription preview, Findmypast): wife Prothesia H Day, aged 34 (born about 1846 to 1847), with Alfred R Day. Fits the tree.", by:"1881 census transcription", s:"likely"}, {t:"Old tree gives her parents as James Ayres and Honor T. Dodd. Provisional.", ev:["tree"], s:"possible"}],
       notes:["Separate profile from her daughter, Prothesa Edith Day. Verify the Ayres, Dodd and Toms links through parish registers."]},
     {id:"james", name:"James", full:"James Ayres", birth:"Ayres", yrs:"1818-1846",
       facts:[{t:"Old tree dates: 1818 to 1846.", ev:["tree"], s:"possible"}]},
