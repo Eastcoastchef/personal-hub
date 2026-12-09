@@ -31,7 +31,7 @@
 .stage svg{position:absolute;left:0;top:0;pointer-events:none}
 .stage path{fill:none;stroke:#3a4452;stroke-width:2}
 .stage path.d{stroke:var(--copper);stroke-dasharray:5 4}
-.pn{position:absolute;width:142px;height:56px;border-radius:12px;background:var(--paper2);border:1.5px solid var(--line);color:var(--ink);font:inherit;padding:5px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pn{position:absolute;width:150px;height:58px;border-radius:12px;background:var(--paper2);border:1.5px solid var(--line);color:var(--ink);font:inherit;padding:5px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .pn b{font-family:var(--display);font-size:12.5px;font-weight:600;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pn small{color:var(--muted);font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pn.root{border-color:var(--copper);background:var(--copper-pale)}
@@ -39,6 +39,8 @@
 .pn.sel{box-shadow:0 0 0 2px var(--copper)}
 .pn.far{border-style:dotted;opacity:.92}
 .pn.far small::after{content:" · unconfirmed"}
+#genbar{position:sticky;left:0;height:0;width:0;z-index:3;overflow:visible}
+.genlab{position:absolute;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);white-space:nowrap;background:rgba(18,23,30,.82);padding:2px 8px;border-radius:8px;z-index:2;pointer-events:none}
 .seclabel{position:absolute;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pn:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:10px 2px 0;align-items:center}
@@ -119,12 +121,13 @@
 
   <section id="chartView">
     <div class="tools">
-      <label for="rootSel">Chart for</label><select id="rootSel"></select>
+      <label for="rootSel">Go to</label><select id="rootSel"></select>
       <button type="button" class="ghost" id="zOut" aria-label="Zoom out">−</button>
       <button type="button" class="ghost" id="zIn" aria-label="Zoom in">+</button>
+      <button type="button" class="ghost" id="zFit" aria-label="Show the whole tree">All</button>
     </div>
-    <div class="pan" id="pan"><div class="stage" id="stage"></div></div>
-    <p class="hint">Ancestors run to the right with their brothers and sisters. Partners and children run to the left. Drag to move, pinch or use + and − to zoom, tap a person for their card.</p>
+    <div class="pan" id="pan"><div id="genbar"></div><div class="stage" id="stage"></div></div>
+    <p class="hint">Parents are above, children below, and each row is one generation. Drag to move, pinch or use + and − to zoom, tap All to see everyone, tap a person for their card.</p>
     <p class="legend"><span><i></i>Settled</span><span><i class="d"></i>Likely or possible</span><span><i style="border-top:2px dotted var(--muted)"></i>Four or more generations back, unconfirmed</span></p>
     <p class="legend"><span class="ev index">Civil registration index</span><span class="ev census">Census transcription</span><span class="ev parish">Parish transcription</span><span class="ev family">Family recollection</span><span class="ev tree">Old Ancestry tree</span></p>
     <p class="hint">An index entry shows a registration exists. It does not prove every relationship the old tree suggests. Dates and places for living relatives are hidden.</p>
@@ -207,115 +210,200 @@
   function saveF(fid, f){ var ex = ovF[fid], body = {fid:fid, f:f}; return (ex ? H.update("tree_families", ex.id, body) : H.create("tree_families", body)).then(function(r){ ovF[fid] = r; }); }
   function addLog(e){ return H.create("tree_log", e).then(function(r){ logs.push(r); }); }
 
-  /* ---------- Chart ---------- */
-  var scale = 0.85, CW = 176, RH = 68, PAD = 14, NW = 142, NH = 56;
-  /* Everyone on the chart: ancestors to the right, then for each ancestor their brothers and sisters,
-     and for each person their partners and children (children run to the left). */
+  /* ---------- Chart: a top-down tree. Parents above, children below, one row per generation. ---------- */
+  var gens = [], scale = 0.8, NW = 150, NH = 58, GX = 16, SX = 34, RHT = 120, PADX = 24, PADY = 50, BUS = 26;
   function kidsOf(f){ return f.kids.filter(function(k){ return ok(k.id); }); }
-  function block(id, g, row0, out, o){
-    o = o || {};
-    var list = partnerFams(id).filter(function(f){
-      var p = f.a === id ? f.b : f.a;
-      if (p && o.skip && o.skip[p]) return false;
-      return (p && ok(p)) || kidsOf(f).length;
-    });
-    if (!o.noHead) out.nodes.push({id:id, g:g, row:row0});
-    var cursor = row0, stack = 0, prev = {g:g, row:row0};
-    list.forEach(function(f){
-      var p = f.a === id ? f.b : f.a, origin = {g:g, row:row0};
-      if (p && ok(p)){ stack++; origin = {g:g, row:row0 + stack}; out.nodes.push({id:p, g:g, row:row0 + stack, s:f.st}); out.joins.push({a:prev, b:origin, d:unsure(f.st)}); prev = origin; }
-      kidsOf(f).forEach(function(k){
-        var r = block(k.id, g - 1, cursor, out, {});
-        out.edges.push({dir:"L", from:origin, to:{g:g-1, row:cursor}, s:k.s});
-        cursor += r;
+  function ord(n){ var s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function genLabel(g){
+    if (g === 0) return P[F.root].name + "'s generation";
+    if (g === 1) return "Children";
+    if (g === 2) return "Grandchildren";
+    if (g > 2) return "Descendants";
+    var a = -g;
+    if (a === 1) return "Parents";
+    if (a === 2) return "Grandparents";
+    if (a === 3) return "Great-grandparents";
+    return ord(a - 2) + " great-grandparents";
+  }
+  function layout(startId){
+    var g = {}, ids = [], q = [startId];
+    g[startId] = 0;
+    function inL(x){ return !!x && g[x] != null; }
+    while (q.length){
+      var c = q.shift(); ids.push(c);
+      var bf = birthFam(c);
+      if (bf){
+        [bf.f.a, bf.f.b].forEach(function(x){ if (x && ok(x) && g[x] == null){ g[x] = g[c] - 1; q.push(x); } });
+        kidsOf(bf.f).forEach(function(k){ if (g[k.id] == null){ g[k.id] = g[c]; q.push(k.id); } });
+      }
+      partnerFams(c).forEach(function(f){
+        var o = f.a === c ? f.b : f.a;
+        if (o && ok(o) && g[o] == null){ g[o] = g[c]; q.push(o); }
+        kidsOf(f).forEach(function(k){ if (g[k.id] == null){ g[k.id] = g[c] + 1; q.push(k.id); } });
       });
+    }
+    var fl = fams.filter(function(f){ return inL(f.a) || inL(f.b); });
+    var adj = {}; ids.forEach(function(i){ adj[i] = []; });
+    fl.forEach(function(f){ if (inL(f.a) && inL(f.b) && g[f.a] === g[f.b] && adj[f.a].indexOf(f.b) < 0){ adj[f.a].push(f.b); adj[f.b].push(f.a); } });
+    function parentsOf(id){ var bf = birthFam(id); return bf ? [bf.f.a, bf.f.b].filter(inL) : []; }
+    /* Sort key: walk up the family so the left to right order of every row follows the ancestors above it. */
+    var pos = {}, cnt = 0, busy = {};
+    function visit(id){
+      if (pos[id] != null) return pos[id];
+      if (busy[id]) return 0;
+      busy[id] = 1;
+      var ps = parentsOf(id), v;
+      if (ps.length){ var s = 0; ps.forEach(function(p){ s += visit(p); }); v = s / ps.length; }
+      else { var mate = adj[id].filter(function(m){ return parentsOf(m).length; })[0]; v = mate ? visit(mate) : cnt++; }
+      busy[id] = 0; pos[id] = v; return v;
+    }
+    ids.forEach(function(id){ visit(id); });
+    var idx = {}; ids.forEach(function(id, i){ idx[id] = i; });
+    var minG = 0, maxG = 0; ids.forEach(function(id){ if (g[id] < minG) minG = g[id]; if (g[id] > maxG) maxG = g[id]; });
+    var R = maxG - minG + 1, rows = []; for (var r = 0; r < R; r++) rows.push([]);
+    var gp = {}, done = {};
+    ids.slice().sort(function(a, b){ return (pos[a] - pos[b]) || (idx[a] - idx[b]); }).forEach(function(id){
+      if (done[id]) return;
+      var comp = [], st = [id]; done[id] = 1;
+      while (st.length){ var x = st.pop(); comp.push(x); adj[x].forEach(function(y){ if (!done[y]){ done[y] = 1; st.push(y); } }); }
+      var m;
+      comp.sort(function(a, b){ return (pos[a] - pos[b]) || (idx[a] - idx[b]); });
+      var mid = comp.length === 3 ? comp.filter(function(x){ return adj[x].length === 2; })[0] : null;
+      if (mid){ var ends = comp.filter(function(x){ return x !== mid; }); m = [ends[0], mid, ends[1]]; } else m = comp;
+      var grp = {m:m, w:m.length * NW + (m.length - 1) * GX, x:0, key:0, r:g[m[0]] - minG};
+      m.forEach(function(x, i){ gp[x] = {grp:grp, i:i}; grp.key += pos[x] / m.length; });
+      rows[grp.r].push(grp);
     });
-    return Math.max(1 + stack, cursor - row0);
-  }
-  function ped(id, g, set){
-    var bf = birthFam(id), n = {id:id, g:g, par:[], bf:bf}; set[id] = 1;
-    if (bf) [bf.f.a, bf.f.b].forEach(function(x){ if (x && ok(x) && !set[x]){ var c = ped(x, g+1, set); c.s = bf.k.s; n.par.push(c); } });
-    return n;
-  }
-  function rowsOf(fn){ return fn({nodes:[], edges:[], joins:[]}); }
-  function measure(n, set){
-    n.Rb = n.noSelf ? 1 : rowsOf(function(t){ return block(n.id, n.g, 0, t, {skip:n.isRoot ? null : set}); });
-    n.sibs = n.bf ? n.bf.f.kids.filter(function(k){ return k.id !== n.id && ok(k.id) && !set[k.id]; }) : [];
-    n.sibRows = n.sibs.map(function(k){ return rowsOf(function(t){ return block(k.id, n.g, 0, t); }); });
-    var Ptot = 0; n.par.forEach(function(c){ Ptot += measure(c, set); });
-    n.H = Math.max(Ptot, 1) + n.Rb - 1 + n.sibRows.reduce(function(a, b){ return a + b; }, 0);
-    return n.H;
-  }
-  function place(n, top, out, set){
-    var cur = top;
-    n.par.forEach(function(c){ cur += place(c, cur, out, set); });
-    n.row = n.par.length ? (n.par[0].row + n.par[n.par.length-1].row) / 2 : top;
-    out.nodes.push({id:n.id, g:n.g, row:n.row, root:n.isRoot, s:n.s});
-    if (!n.noSelf) block(n.id, n.g, n.row, out, {noHead:true, skip:n.isRoot ? null : set});
-    var r = n.row + n.Rb;
-    n.sibs.forEach(function(k, i){
-      block(k.id, n.g, r, out, {});
-      n.par.forEach(function(c){ out.edges.push({dir:"R", from:{g:n.g, row:r}, to:{g:c.g, row:c.row}, s:k.s}); });
-      r += n.sibRows[i];
+    /* Order each row from the top down so children sit in the same order as their parents. */
+    var rank = {};
+    rows.forEach(function(row, r){
+      row.forEach(function(gr){
+        var ks = [];
+        gr.m.forEach(function(id){ var ps = parentsOf(id).filter(function(p){ return rank[p] != null; }); if (ps.length){ var t = 0; ps.forEach(function(p){ t += rank[p]; }); ks.push(t / ps.length); } });
+        gr.rk = ks.length ? ks.reduce(function(x, y){ return x + y; }, 0) / ks.length : null;
+      });
+      var have = row.filter(function(gr){ return gr.rk != null; });
+      row.forEach(function(gr){
+        if (gr.rk != null) return;
+        var best = null; have.forEach(function(o){ if (o.key <= gr.key && (best == null || o.key > best.key)) best = o; });
+        gr.rk = best ? best.rk + 0.001 : (r ? -1 : gr.key);
+      });
+      row.sort(function(a, b){ return (a.rk - b.rk) || (a.key - b.key) || (idx[a.m[0]] - idx[b.m[0]]); });
+      row.forEach(function(gr, i){ gr.m.forEach(function(id, j){ rank[id] = i + j * 0.1; }); });
     });
-    n.par.forEach(function(c){ out.edges.push({dir:"R", from:{g:n.g, row:n.row}, to:{g:c.g, row:c.row}, s:c.s}); });
-    return n.H;
-  }
-  function drawChart(rootId){
-    var out = {nodes:[], edges:[], joins:[], labels:[]}, next = 0, rootRow = 0;
-    var set = {}, root = ped(rootId, 0, set); root.isRoot = true; measure(root, set); next += place(root, 0, out, set); rootRow = root.row;
-    partnerFams(rootId).forEach(function(f){
-      var o = f.a === rootId ? f.b : f.a; if (!(o && ok(o))) return;
-      var bf = birthFam(o); if (!bf) return;
-      var s2 = {}, r2 = ped(o, 0, s2); r2.noSelf = true; r2.isRoot = false;
-      out.labels.push({text:P[o].name + "'s family", row:next}); next += 1;
-      measure(r2, s2); next += place(r2, next, out, s2);
-    });
-    if (rootId === F.root){
-      var heads = plist.filter(function(id){ return ok(id) && !seen[id] && !birthFam(id); });
-      if (heads.length){
-        out.labels.push({text:"Connection to the family not yet known", row:next}); next += 1;
-        heads.forEach(function(id){ next += block(id, 0, next, out, {}); });
+    function mc(id){ var p = gp[id]; return p.grp.x + p.i * (NW + GX) + NW / 2; }
+    function off(id){ return gp[id].i * (NW + GX) + NW / 2; }
+    function famX(f){ var ps = [f.a, f.b].filter(inL); if (!ps.length) return null; var s = 0; ps.forEach(function(p){ s += mc(p); }); return s / ps.length; }
+    function push(row){ for (var i = 1; i < row.length; i++){ var min = row[i-1].x + row[i-1].w + SX; if (row[i].x < min) row[i].x = min; } }
+    var widest = 0;
+    rows.forEach(function(row){ var c = 0; row.forEach(function(gr){ gr.x = c; c += gr.w + SX; }); row.tw = c - SX; if (row.tw > widest) widest = row.tw; });
+    rows.forEach(function(row){ var o = (widest - row.tw) / 2; row.forEach(function(gr){ gr.x += o; }); });
+    function down(){
+      for (var r = 1; r < R; r++){
+        rows[r].forEach(function(gr){
+          var ds = [];
+          gr.m.forEach(function(id){ var bf = birthFam(id); if (bf){ var fx = famX(bf.f); if (fx != null && parentsOf(id).length && (gr.m.indexOf(startId) < 0 || id === startId)) ds.push(fx - off(id)); } });
+          if (ds.length) gr.x = ds.reduce(function(a, b){ return a + b; }, 0) / ds.length;
+        });
+        push(rows[r]);
       }
     }
-    var minG = 0, maxG = 0;
-    out.nodes.forEach(function(n){ if (n.g < minG) minG = n.g; if (n.g > maxG) maxG = n.g; });
-    function X(g){ return PAD + (g - minG) * CW; }
-    function Y(r){ return PAD + r * RH; }
-    var rowsMax = 0; out.nodes.forEach(function(n){ if (n.row > rowsMax) rowsMax = n.row; }); out.labels.forEach(function(l){ if (l.row > rowsMax) rowsMax = l.row; });
-    var W = (maxG - minG + 1) * CW + PAD, Ht = (rowsMax + 1) * RH + PAD, svg = "", html = "";
-    out.edges.forEach(function(e){
-      var d, y1 = Y(e.from.row) + NH/2, y2 = Y(e.to.row) + NH/2;
-      if (e.dir === "R"){ var x1 = X(e.from.g) + NW, xm = x1 + (CW - NW)/2; d = 'M'+x1+' '+y1+' H'+xm+' V'+y2+' H'+X(e.to.g); }
-      else { var xl = X(e.from.g), xm2 = xl - (CW - NW)/2; d = 'M'+xl+' '+y1+' H'+xm2+' V'+y2+' H'+(X(e.to.g) + NW); }
-      svg += '<path class="'+(unsure(e.s) ? "d" : "")+'" d="'+d+'"/>';
+    function up(){
+      for (var r = R - 2; r >= 0; r--){
+        rows[r].forEach(function(gr){
+          var ds = [], seenF = {};
+          gr.m.forEach(function(id){ partnerFams(id).forEach(function(f){
+            if (seenF[f.id]) return; seenF[f.id] = 1;
+            var ks = kidsOf(f).filter(function(k){ return inL(k.id) && g[k.id] === g[id] + 1; });
+            if (!ks.length) return;
+            var s = 0; ks.forEach(function(k){ s += mc(k.id); });
+            ds.push(s / ks.length - (famX(f) - gr.x));
+          }); });
+          if (ds.length) gr.x = ds.reduce(function(a, b){ return a + b; }, 0) / ds.length;
+        });
+        push(rows[r]);
+      }
+    }
+    for (var it = 0; it < 3; it++){ down(); up(); }
+    down();
+    var minX = Infinity, maxX = 0;
+    rows.forEach(function(row){ row.forEach(function(gr){ if (gr.x < minX) minX = gr.x; if (gr.x + gr.w > maxX) maxX = gr.x + gr.w; }); });
+    rows.forEach(function(row){ row.forEach(function(gr){ gr.x += PADX - minX; }); });
+    return {g:g, ids:ids, fl:fl, adj:adj, rows:rows, R:R, minG:minG, gp:gp, mc:mc, inL:inL, W:maxX - minX + PADX * 2};
+  }
+  function drawChart(rootId){
+    var L = layout(F.root), parts = [L], placed = {};
+    L.ids.forEach(function(id){ placed[id] = 1; });
+    plist.forEach(function(id){
+      if (!ok(id) || placed[id]) return;
+      var e = layout(id); e.ids.forEach(function(x){ placed[x] = 1; }); e.extra = true; parts.push(e);
     });
-    out.joins.forEach(function(j){ var x = X(j.a.g) + NW/2; svg += '<path class="'+(j.d ? "d" : "")+'" d="M'+x+' '+(Y(j.a.row) + NH)+' V'+Y(j.b.row)+'"/>'; });
-    out.labels.forEach(function(l){ html += '<div class="seclabel" style="left:'+PAD+'px;top:'+(Y(l.row) + 14)+'px">'+esc(l.text)+'</div>'; });
-    out.nodes.forEach(function(n){
-      var p = P[n.id], s = sub(p), fr = far(n.id);
-      html += '<button type="button" class="pn'+(n.root ? " root" : "")+(unsure(n.s) ? " d" : "")+(fr ? " far" : "")+'" data-id="'+n.id+'" style="left:'+X(n.g)+'px;top:'+Y(n.row)+'px" aria-label="'+esc(p.full)+(unsure(n.s) ? ", "+word(n.s) : "")+(fr ? ", unconfirmed" : "")+'"><b>'+esc(p.full)+'</b>'+(s ? '<small>'+esc(s)+'</small>' : '')+'</button>';
+    var svgD = "", svgS = "", html = "", r0 = 0, W = 0, selPos = null; gens = [];
+    parts.forEach(function(P2, pi){
+      if (P2.extra && pi === 1){ html += '<div class="seclabel" style="left:'+PADX+'px;top:'+(PADY + r0 * RHT - 6)+'px">Connection to the family not yet known</div>'; r0 += 0.5; }
+      var top0 = r0;
+      function Y(r){ return PADY + (top0 + r) * RHT; }
+      var g = P2.g, mc = P2.mc, inL = P2.inL;
+      function seg(d, dashed){ if (dashed) svgD += '<path class="d" d="'+d+'"/>'; else svgS += '<path d="'+d+'"/>'; }
+      function rowOf(id){ return g[id] - P2.minG; }
+      P2.rows.forEach(function(row, r){
+        if (!P2.extra && row.length) gens.push({y:Y(r), t:genLabel(r + P2.minG)});
+        row.forEach(function(gr){
+          gr.m.forEach(function(id, i){
+            var x = gr.x + i * (NW + GX), p = P[id], s = sub(p), fr = far(id), bf = birthFam(id);
+            var st = bf && bf.k ? bf.k.s : "";
+            html += '<button type="button" class="pn'+(id === rootId ? " root" : "")+(unsure(st) ? " d" : "")+(fr ? " far" : "")+'" data-id="'+id+'" style="left:'+x+'px;top:'+Y(r)+'px" aria-label="'+esc(p.full)+(fr ? ", unconfirmed" : "")+'"><b>'+esc(p.full)+'</b>'+(s ? '<small>'+esc(s)+'</small>' : '')+'</button>';
+            if (id === rootId) selPos = {x:x + NW/2, y:Y(r) + NH/2};
+            if (i > 0){
+              var prev = gr.m[i-1], fm = fams.filter(function(f){ return (f.a === prev && f.b === id) || (f.a === id && f.b === prev); })[0];
+              var yc = Y(r) + NH/2;
+              seg('M'+(x - GX)+' '+yc+' H'+x, fm && unsure(fm.st));
+            }
+          });
+        });
+      });
+      P2.fl.forEach(function(f){
+        var ks = kidsOf(f).filter(function(k){ return inL(k.id); });
+        var ps = [f.a, f.b].filter(inL);
+        if (!ks.length || !ps.length) return;
+        var pr = rowOf(ps[0]), yTop = Y(pr), busY = yTop + NH + BUS, dx, adjacent = ps.length === 2 && P2.adj[ps[0]].indexOf(ps[1]) > -1 && g[ps[0]] === g[ps[1]];
+        var d = unsure(f.st);
+        if (adjacent){ var a = mc(ps[0]), b = mc(ps[1]); dx = (a + b) / 2; seg('M'+dx+' '+(yTop + NH/2)+' V'+busY, d); }
+        else {
+          var xs = ps.map(mc); dx = xs.reduce(function(s, v){ return s + v; }, 0) / xs.length;
+          ps.forEach(function(p){ seg('M'+mc(p)+' '+(Y(rowOf(p)) + NH)+' V'+busY, d); });
+          if (xs.length > 1) seg('M'+Math.min.apply(null, xs)+' '+busY+' H'+Math.max.apply(null, xs), d);
+        }
+        ks.forEach(function(k){ var kx = mc(k.id); seg('M'+dx+' '+busY+' H'+kx+' V'+Y(rowOf(k.id)), unsure(k.s)); });
+      });
+      r0 += P2.R + (P2.extra ? 0.3 : 0);
+      if (P2.W > W) W = P2.W;
     });
-    $("stage").innerHTML = '<svg width="'+W+'" height="'+Ht+'">'+svg+'</svg>' + html;
+    var Ht = PADY + r0 * RHT + 10;
+    $("stage").innerHTML = '<svg width="'+W+'" height="'+Ht+'">'+svgS+svgD+'</svg>' + html;
     $("stage").style.width = W + "px"; $("stage").style.height = Ht + "px";
     $("stage").dataset.w = W; $("stage").dataset.h = Ht;
     applyScale();
-    $("pan").scrollLeft = Math.max(0, (X(0) - PAD) * scale); $("pan").scrollTop = Math.max(0, Y(rootRow) * scale - $("pan").clientHeight/2 + NH/2);
+    var pan = $("pan");
+    if (selPos){ pan.scrollLeft = Math.max(0, selPos.x * scale - pan.clientWidth / 2); pan.scrollTop = Math.max(0, selPos.y * scale - pan.clientHeight / 2); }
   }
   function applyScale(){
     var st = $("stage"), sp = $("pan"); st.style.transform = "scale("+scale+")";
+    $("genbar").innerHTML = gens.map(function(l){ return '<div class="genlab" style="left:6px;top:'+Math.round((l.y - 24) * scale)+'px">'+esc(l.t)+'</div>'; }).join("");
     var z = sp.querySelector(".sizer");
     if (!z){ z = document.createElement("div"); z.className = "sizer"; z.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;visibility:hidden"; sp.appendChild(z); }
     z.style.width = (Number(st.dataset.w) * scale) + "px"; z.style.height = (Number(st.dataset.h) * scale) + "px";
   }
-  function zoom(f){ scale = Math.min(1.6, Math.max(0.4, scale * f)); applyScale(); }
+  function setScale(ns){ var pan = $("pan"), cx = (pan.scrollLeft + pan.clientWidth / 2) / scale, cy = (pan.scrollTop + pan.clientHeight / 2) / scale; scale = Math.min(1.6, Math.max(0.12, ns)); applyScale(); pan.scrollLeft = cx * scale - pan.clientWidth / 2; pan.scrollTop = cy * scale - pan.clientHeight / 2; }
+  function zoom(f){ setScale(scale * f); }
   $("zIn").addEventListener("click", function(){ zoom(1.2); });
+  $("zFit").addEventListener("click", function(){ var pan = $("pan"); scale = Math.min(1, Math.max(0.12, (pan.clientWidth - 8) / Number($("stage").dataset.w))); applyScale(); pan.scrollLeft = 0; pan.scrollTop = 0; });
   $("zOut").addEventListener("click", function(){ zoom(1/1.2); });
   (function pinch(){
     var pan = $("pan"), d0 = 0, s0 = 1;
     function dist(t){ var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx*dx + dy*dy); }
     pan.addEventListener("touchstart", function(e){ if (e.touches.length === 2){ d0 = dist(e.touches); s0 = scale; } }, {passive:true});
-    pan.addEventListener("touchmove", function(e){ if (e.touches.length === 2 && d0){ e.preventDefault(); scale = Math.min(1.6, Math.max(0.4, s0 * dist(e.touches) / d0)); applyScale(); } }, {passive:false});
+    pan.addEventListener("touchmove", function(e){ if (e.touches.length === 2 && d0){ e.preventDefault(); setScale(s0 * dist(e.touches) / d0); } }, {passive:false});
     pan.addEventListener("touchend", function(){ d0 = 0; });
   })();
 
@@ -592,7 +680,8 @@
     b = t.closest("[data-id]"); if (b && !t.closest("#find")) openCard(b.getAttribute("data-id"));
   });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeCard(); });
-  $("find").addEventListener("change", function(){ if (this.value){ openCard(this.value); this.value = ""; } });
+  function centerOn(id){ var n = document.querySelector('.pn[data-id="'+id+'"]'), pan = $("pan"); if (!n) return; pan.scrollLeft = Math.max(0, (n.offsetLeft + n.offsetWidth / 2) * scale - pan.clientWidth / 2); pan.scrollTop = Math.max(0, (n.offsetTop + n.offsetHeight / 2) * scale - pan.clientHeight * 0.3); }
+  $("find").addEventListener("change", function(){ if (this.value){ var id = this.value; openCard(id); centerOn(id); this.value = ""; } });
   $("rootSel").addEventListener("change", function(){ rootSel = this.value; drawChart(rootSel); });
   function tab(name){
     $("chartView").hidden = name !== "chart"; $("linesView").hidden = name !== "lines"; $("logView").hidden = name !== "log";
