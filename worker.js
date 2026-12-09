@@ -198,6 +198,7 @@ const COLLECTIONS = new Set([
   "borrowing",
   "mason_profile", "mason_meetings",
   "cars", "car_log",
+  "tree_people", "tree_families", "tree_log",
 ]);
 const MAX_BODY = 20000;
 let schemaReady = false;
