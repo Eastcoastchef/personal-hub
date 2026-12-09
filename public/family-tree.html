@@ -18,38 +18,58 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/tools.css">
 <style>
-.tree{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar select{flex:1 1 180px;min-width:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:0 0 4px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid var(--muted);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:2px dashed var(--copper)}
+.tree{display:flex;flex-direction:column;align-items:center;padding:6px 0}
 .couple{display:flex;align-items:flex-start;justify-content:center}
-.couple .join{width:28px;height:2px;background:var(--copper);margin-top:34px;flex-shrink:0}
-.node,.node:hover,.node:focus{background:none!important;box-shadow:none!important}
-.node{border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;-webkit-tap-highlight-color:transparent}
-.node .av{width:68px;height:68px;border-radius:50%;background:var(--paper2);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:26px;transition:border-color .15s,transform .15s}
-.node.main .av{border-color:var(--copper)}
-.node:hover .av,.node[aria-expanded="true"] .av{border-color:var(--copper);transform:scale(1.05)}
-.node b{font-family:var(--display);font-size:15px;font-weight:600;line-height:1.1}
-.node small{color:var(--muted);font-size:12px}
+.join{width:26px;height:0;border-top:2px solid var(--copper);margin-top:34px;flex-shrink:0}
+.join.d{border-top-style:dashed}
+.node{background:none!important;box-shadow:none!important;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;width:96px;-webkit-tap-highlight-color:transparent}
+.node .av{width:64px;height:64px;border-radius:50%;background:var(--paper2);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:24px;transition:border-color .15s,transform .15s}
+.node.main .av{width:76px;height:76px;font-size:30px;border-color:var(--copper)}
+.node:hover .av{border-color:var(--copper)}
+.node.st .av{border-style:dashed;border-color:var(--copper)}
+.node b{font-family:var(--display);font-size:14.5px;font-weight:600;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.node small{color:var(--muted);font-size:11.5px;line-height:1.2;text-align:center}
+.node .tag{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--copper)}
 .node:focus-visible{outline:3px solid var(--copper);outline-offset:4px;border-radius:14px}
-.stem{width:2px;height:26px;background:var(--line)}
-.kids{display:flex;justify-content:center;padding-top:26px}
-.kid{position:relative;display:flex;justify-content:center;flex:0 0 auto}
-.kid::before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:var(--line);margin-left:-1px}
-.kid::after{content:"";position:absolute;top:-26px;left:0;right:0;height:2px;background:var(--line)}
-.kid:first-child::after{left:50%}
-.kid:last-child::after{right:50%}
-.kid:only-child::after{display:none}
-.kids .node{width:100px}
-.rowx{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
-.pet{display:flex;justify-content:center;margin-top:26px}
-.pet .node .av{width:52px;height:52px;font-size:0;color:var(--copper)}
-.pet .node{width:100px}
-.sheet{margin-top:18px}
-.sheet h2{font-family:var(--display);font-size:22px;margin:0 0 2px}
+.stem{width:2px;height:22px;background:var(--line)}
+.kids{display:flex;justify-content:center;padding-top:22px}
+.kid{position:relative;display:flex;justify-content:center}
+.kid::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--line);margin-left:-1px}
+.kid::after{content:"";position:absolute;top:-22px;left:0;right:0;height:2px;background:var(--line)}
+.kid:first-child::after{left:50%}.kid:last-child::after{right:50%}.kid:only-child::after{display:none}
+.kid.st::before{background:repeating-linear-gradient(var(--copper) 0 4px,transparent 4px 8px)}
+.kids.c4 .node{width:76px}.kids.c4 .av{width:54px;height:54px;font-size:21px}
+.kids.wrap{flex-wrap:wrap;gap:12px 0;padding-top:0}
+.kids.wrap .kid::before,.kids.wrap .kid::after{display:none}
+.kids.wrap .node{width:84px}
+.grp{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.grp+.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.grplabel{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sibs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0}
+.sibs .node{width:84px}
+.sheet h2{font-family:var(--display);font-size:22px;margin:2px 0 0}
 .sheet .rel{color:var(--copper);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
-.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14.5px}
-.sheet dt{color:var(--muted)}
-.sheet dd{margin:0}
-.sheet .note{margin-top:12px;color:var(--muted);font-size:14px}
-.hint{color:var(--muted);font-size:13.5px;text-align:center;margin:6px 0 0}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:14.5px}
+.sheet dt{color:var(--muted)}.sheet dd{margin:0}
+.sheet h3{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.sheet li:first-child{border-top:0}
+.by{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:1px;background:var(--amberbg);color:var(--amber)}
+.pill.fam{background:rgba(255,255,255,.08);color:var(--muted)}
+.pill.unv{background:var(--redbg);color:var(--red)}
+.sheet a{color:var(--copper-light)}
+.note{background:var(--copper-pale);border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.research li{padding:8px 0}
+.hint{color:var(--muted);font-size:13.5px;text-align:center;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -59,78 +79,155 @@
 </div><div class="rule"></div></div>
 
 <main class="gut">
+  <div class="bar">
+    <select id="find" aria-label="Find a person"></select>
+    <button type="button" class="ghost" id="home">Back to Carl</button>
+  </div>
+  <div class="jump" id="jump"></div>
   <div class="card">
     <div class="tree" id="tree" role="group" aria-label="Family tree"></div>
-    <p class="hint">Tap a person for their details.</p>
+    <p class="hint">Tap anyone to move the tree to them.</p>
+    <p class="legend"><span><i></i>Settled</span><span><i class="d"></i>Likely or possible, evidence incomplete</span></p>
   </div>
-  <div class="card sheet" id="sheet" hidden aria-live="polite"></div>
+  <div class="card sheet" id="sheet" style="margin-top:14px" aria-live="polite"></div>
+  <div class="label">Not yet placed</div>
+  <div class="card"><div class="chips" id="unplaced"></div></div>
+  <div class="label">Open research</div>
+  <div class="card"><ul class="research" id="research" style="list-style:disc;padding-left:20px;margin:0"></ul></div>
 </main>
 
 <script src="/hub.js"></script>
+<script src="/family-data.js"></script>
 <script>
 (function(){
-  /* EDIT HERE. One entry per person.
-     born: YYYY-MM-DD. show:false hides someone without deleting them.
-     To add grandparents or siblings later, add them to PARENTS (shown above Carl and Caley)
-     or SIBLINGS (shown beside Carl). Both are empty for now. */
-  var PEOPLE = {
-    carl:   {name:"Carl", full:"Carl Jones", rel:"Hub owner", born:"", note:""},
-    caley:  {name:"Caley", full:"Caley Jones", rel:"Wife", born:"1985-08-17", note:""},
-    ben:    {name:"Ben", full:"Benjamyn Thomas Jones", rel:"Son", born:"2008-03-31", note:"Girlfriend Nomeda lives with the family."},
-    jessica:{name:"Jessica", full:"Jessica Faith Jones", rel:"Daughter", born:"2009-11-17", note:""},
-    bryony: {name:"Bryony", full:"Bryony Dawn Stratton", rel:"Daughter", born:"2002-04-30", note:"", show:true, plain:true}
-  };
-  var PARENTS = [];   // e.g. [{name:"Trudi", full:"Trudi Jones", rel:"Mum", born:"", note:""}]
-  var SIBLINGS = [];
-  var CHILDREN = ["bryony","ben","jessica"];   // oldest first
-  var PET = {name:"Maggie", full:"Maggie", rel:"Family dog", born:"", note:""};
-
+  var F = window.FAMILY, H = window.Hub, P = {}, fams = F.families;
+  F.people.forEach(function(p){ P[p.id] = p; });
   var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var tree = document.getElementById("tree"), sheet = document.getElementById("sheet"), open = null, store = [];
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function ok(id){ return P[id] && !P[id].hide; }
+  function word(s){ return s === "likely" ? "Likely" : s === "possible" ? "Possible" : ""; }
+  function pill(s){
+    if (s === "family") return '<span class="pill fam">Per family</span>';
+    if (s === "unverified") return '<span class="pill unv">Unverified</span>';
+    if (s === "likely" || s === "possible") return '<span class="pill">'+word(s)+'</span>';
+    return "";
+  }
+  function birthFam(id){ for (var i=0;i<fams.length;i++) for (var j=0;j<fams[i].kids.length;j++) if (fams[i].kids[j].id === id) return {f:fams[i], s:fams[i].kids[j].s}; return null; }
+  function partnerFams(id){ return fams.filter(function(f){ return f.a === id || f.b === id; }); }
 
-  function node(p, cls){
-    var i = store.push(p) - 1, init = p.name.charAt(0).toUpperCase();
-    var sub = p.born && p.born.length === 10 ? "b. " + p.born.slice(0,4) : (p.rel || "");
-    var av = p === PET ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 16c0-2.5 2-4.5 4-4.5s4 2 4 4.5-2 3-4 3-4-.5-4-3z"/></svg>' : init;
-    return '<button type="button" class="node '+(cls||"")+'" data-i="'+i+'" aria-expanded="false" aria-label="'+p.full+'"><span class="av">'+av+'</span><b>'+p.name+'</b><small>'+sub+'</small></button>';
+  function years(p){
+    if (p.b && /^\d{4}/.test(p.b)) return "b. " + p.b.slice(0,4);
+    var m = p.b && p.b.match(/(\d{4})/); return m ? "b. " + m[1] : "";
   }
-  function visible(k){ var p = PEOPLE[k]; return p && p.show !== false; }
+  function node(id, o){
+    o = o || {}; var p = P[id], st = o.s === "likely" || o.s === "possible";
+    return '<button type="button" class="node'+(o.main?' main':'')+(st?' st':'')+'" data-id="'+id+'" aria-label="'+esc(p.full)+(st?', '+word(o.s):'')+'"><span class="av">'+esc(p.name.charAt(0).toUpperCase())+'</span><b>'+esc(p.name)+'</b>'+(years(p)?'<small>'+years(p)+'</small>':'')+(st?'<span class="tag">'+word(o.s)+'</span>':'')+'</button>';
+  }
+  function couple(ids, st, main){
+    var h = '<div class="couple">';
+    ids.forEach(function(x, i){ if (i) h += '<span class="join'+(st?' d':'')+'"></span>'; h += node(x.id, {s:x.s, main:main && x.id === main}); });
+    return h + '</div>';
+  }
+  function kidsRow(kids){
+    kids = kids.filter(function(k){ return ok(k.id); });
+    if (!kids.length) return "";
+    var n = kids.length, cls = n > 4 ? "wrap" : n === 4 ? "c4" : "";
+    return '<div class="stem"></div><div class="kids '+cls+'">' + kids.map(function(k){ return '<div class="kid'+(k.s?' st':'')+'">'+node(k.id,{s:k.s})+'</div>'; }).join("") + '</div>';
+  }
 
-  var h = "";
-  if (PARENTS.length){
-    h += '<div class="rowx">' + PARENTS.map(function(p){ return node(p); }).join("") + '</div><div class="stem"></div>';
-  }
-  h += '<div class="couple">' + (SIBLINGS.length ? SIBLINGS.map(function(p){ return node(p); }).join("") : "") + node(PEOPLE.carl,"main") + '<span class="join"></span>' + node(PEOPLE.caley,"main") + '</div>';
-  var kids = CHILDREN.filter(visible);
-  if (kids.length){
-    h += '<div class="stem"></div><div class="kids'+(kids.length===1?' one':'')+'">' + kids.map(function(k){ return '<div class="kid">'+node(PEOPLE[k])+'</div>'; }).join("") + '</div>';
-  }
-  h += '<div class="pet">' + node(PET) + '</div>';
-  tree.innerHTML = h;
-
-  function age(b){
-    var d = H.parse(b), t = H.today(), a = t.getFullYear() - d.getFullYear();
-    if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--;
-    return a;
-  }
-  var H = window.Hub;
-  function show(btn){
-    var p = store[btn.getAttribute("data-i")];
-    if (open === btn){ sheet.hidden = true; btn.setAttribute("aria-expanded","false"); open = null; return; }
-    if (open) open.setAttribute("aria-expanded","false");
-    open = btn; btn.setAttribute("aria-expanded","true");
-    var rows = "";
-    if (p.born && p.born.length === 10 && !p.plain){
-      var d = H.parse(p.born);
-      rows += '<dt>Born</dt><dd>'+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</dd><dt>Age</dt><dd>'+age(p.born)+'</dd>';
-    } else if (p.born && p.born.length === 10) {
-      rows += '<dt>Born</dt><dd>'+H.parse(p.born).getFullYear()+'</dd>';
+  function renderTree(id){
+    var h = "", bf = birthFam(id);
+    if (bf){
+      var ps = [bf.f.a, bf.f.b].filter(function(x){ return x && ok(x); }).map(function(x){ return {id:x, s:bf.s}; });
+      if (ps.length){ h += '<div class="grp"><div class="grplabel">Parents</div>' + couple(ps, bf.f.st) + '<div class="stem"></div></div>'; }
     }
-    sheet.innerHTML = '<div class="rel">'+p.rel+'</div><h2>'+p.full+'</h2>' + (rows ? '<dl>'+rows+'</dl>' : '') + (p.note && !p.plain ? '<div class="note">'+p.note+'</div>' : '');
-    sheet.hidden = false;
-    sheet.scrollIntoView({behavior:"smooth", block:"nearest"});
+    h += '<div class="grp" style="margin-top:0">' + node(id,{main:true}) + '</div>';
+    if (bf){
+      var sibs = bf.f.kids.filter(function(k){ return k.id !== id && ok(k.id); });
+      if (sibs.length) h += '<div class="grp"><div class="grplabel">Siblings</div><div class="sibs">' + sibs.map(function(k){ return node(k.id,{s:k.s}); }).join("") + '</div></div>';
+    }
+    partnerFams(id).forEach(function(f){
+      var o = f.a === id ? f.b : f.a, kids = f.kids.filter(function(k){ return ok(k.id); });
+      if (!(o && ok(o)) && !kids.length) return;
+      h += '<div class="grp"><div class="grplabel">'+(o && ok(o) ? 'Partner and children' : 'Children')+'</div>';
+      if (o && ok(o)) h += node(o,{s:f.st});
+      h += kidsRow(kids) + '</div>';
+    });
+    if (id === F.root) h += '<div class="grp"><div class="grplabel">Family dog</div><div class="couple"><span class="node" style="cursor:default"><span class="av" style="color:var(--copper)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 16c0-2.5 2-4.5 4-4.5s4 2 4 4.5-2 3-4 3-4-.5-4-3z"/></svg></span><b>Maggie</b></span></div></div>';
+    document.getElementById("tree").innerHTML = h;
   }
-  tree.addEventListener("click", function(e){ var b = e.target.closest(".node"); if (b) show(b); });
+
+  function renderSheet(id){
+    var p = P[id], h = "", rel = p.rel;
+    var bf = birthFam(id);
+    if (!rel && id === F.root) rel = "Root person";
+    h += (rel ? '<div class="rel">'+esc(rel)+'</div>' : '') + '<h2>'+esc(p.full)+'</h2>';
+    var rows = "";
+    if (p.birth && p.birth !== p.full.split(" ").pop()) rows += '<dt>Born as</dt><dd>'+esc(p.birth)+'</dd>';
+    else if (p.birth && p.later) rows += '<dt>Born as</dt><dd>'+esc(p.birth)+'</dd>';
+    if (p.later) rows += '<dt>Later names</dt><dd>'+esc(p.later)+'</dd>';
+    if (p.b){
+      rows += '<dt>Born</dt><dd>'+esc(p.b)+'</dd>';
+      var d = /^\d{1,2} [A-Za-z]+ \d{4}$/.test(p.b) ? H.parse(dateIso(p.b)) : null;
+      if (d && !p.d){ var t = H.today(), a = t.getFullYear() - d.getFullYear(); if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--; rows += '<dt>Age</dt><dd>'+a+'</dd>'; }
+    }
+    if (p.d) rows += '<dt>Died</dt><dd>'+esc(p.d)+'</dd>';
+    if (p.place) rows += '<dt>Place</dt><dd>'+esc(p.place)+'</dd>';
+    if (bf){
+      var pa = [bf.f.a, bf.f.b].filter(function(x){ return x && ok(x); }).map(function(x){ return esc(P[x].full); }).join(" and ");
+      if (pa) rows += '<dt>Parents</dt><dd>'+pa+pill(bf.s)+'</dd>';
+    }
+    partnerFams(id).forEach(function(f){
+      var o = f.a === id ? f.b : f.a; if (!o || !ok(o)) return;
+      rows += '<dt>Partner</dt><dd>'+esc(P[o].full)+pill(f.st)+(f.date ? '<span class="by">'+esc(f.date)+'</span>' : '')+'</dd>';
+    });
+    if (rows) h += '<dl>'+rows+'</dl>';
+    if (p.facts && p.facts.length){
+      h += '<h3>Life details</h3><ul>' + p.facts.map(function(f){ return '<li>'+esc(f.t)+pill(f.s)+(f.by ? '<span class="by">Source: '+esc(f.by)+'</span>' : '')+'</li>'; }).join("") + '</ul>';
+    }
+    if (p.notes && p.notes.length) h += p.notes.map(function(n){ return '<div class="note">'+esc(n)+'</div>'; }).join("");
+    if (p.src && p.src.length){
+      h += '<h3>Sources</h3><ul>' + p.src.map(function(s){ return '<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.l)+' ↗</a></li>'; }).join("") + '</ul>';
+    }
+    if (!(p.facts && p.facts.length) && !(p.notes && p.notes.length) && !(p.src && p.src.length) && !p.b)
+      h += '<p class="by" style="margin-top:10px">No more details recorded yet.</p>';
+    document.getElementById("sheet").innerHTML = h;
+  }
+  function dateIso(t){ var m = t.split(" "); return m[2] + "-" + String(MON.indexOf(m[1]) + 1).padStart(2,"0") + "-" + String(m[0]).padStart(2,"0"); }
+
+  function show(id){
+    if (!ok(id)) id = F.root;
+    renderTree(id); renderSheet(id);
+    document.getElementById("find").value = id;
+  }
+  function go(id){ if (location.hash.slice(1) === id) show(id); else location.hash = id; }
+
+  // Who can be reached from the root through any link
+  var seen = {}; (function walk(){
+    var q = [F.root]; seen[F.root] = 1;
+    while (q.length){
+      var c = q.shift(), nb = [], bf = birthFam(c);
+      if (bf){ nb.push(bf.f.a, bf.f.b); bf.f.kids.forEach(function(k){ nb.push(k.id); }); }
+      partnerFams(c).forEach(function(f){ nb.push(f.a, f.b); f.kids.forEach(function(k){ nb.push(k.id); }); });
+      nb.forEach(function(x){ if (x && P[x] && !seen[x]){ seen[x] = 1; q.push(x); } });
+    }
+  })();
+
+  var find = document.getElementById("find");
+  find.innerHTML = F.people.filter(function(p){ return !p.hide; }).slice().sort(function(a,b){ return a.full.localeCompare(b.full); })
+    .map(function(p){ return '<option value="'+p.id+'">'+esc(p.full)+'</option>'; }).join("");
+  find.addEventListener("change", function(){ go(find.value); });
+  document.getElementById("home").addEventListener("click", function(){ go(F.root); });
+  document.getElementById("jump").innerHTML = [["carl","My household"],["lawrence","Jones"],["alan","Nott"],["george","Clark and Hankins"],["robin","Griffin and Adams"]]
+    .map(function(j){ return '<button type="button" class="ghost" data-id="'+j[0]+'">'+j[1]+'</button>'; }).join("");
+  document.addEventListener("click", function(e){ var b = e.target.closest("[data-id]"); if (b) go(b.getAttribute("data-id")); });
+
+  var un = F.people.filter(function(p){ return !seen[p.id] && !p.hide; });
+  document.getElementById("unplaced").innerHTML = un.length ? un.map(function(p){ return '<button type="button" class="ghost" data-id="'+p.id+'">'+esc(p.full)+'</button>'; }).join("") : '<span class="by">Everyone is placed.</span>';
+  document.getElementById("research").innerHTML = F.research.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join("");
+
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1) || F.root); window.scrollTo({top:0}); });
+  show(location.hash.slice(1) || F.root);
 })();
 </script>
 </body>
