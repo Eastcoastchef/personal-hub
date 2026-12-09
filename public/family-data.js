@@ -7,12 +7,12 @@
    PEOPLE: one profile per person. Leave anything unknown out.
      full     = full name (as best known)      nick = nickname     alt = name variants seen in records
      birth    = birth surname                  later = later names
-     b        = date of birth when known       breg = {q, place, gro, note, ev} birth registration quarter
+     b        = date of birth when known       breg / dreg = {q, place, gro, note, ev} birth or death registration quarter
      yrs      = years from the old Ancestry tree, e.g. "1928-1986"
      d        = date of death when known       living:true = living relative
      facts    = {t, ev:[...], by, s}           notes = research notes     src = {l, u}
      hide:true hides someone from the tree without deleting them
-   EVIDENCE labels (ev): "index" = civil registration index, "family" = family recollection, "tree" = old Ancestry tree.
+   EVIDENCE labels (ev): "index" = civil registration index, "census" = census transcription, "family" = family recollection, "tree" = old Ancestry tree.
      An index entry shows a registration happened. It does not prove every relationship the tree suggests.
    s (status) = "likely", "possible" or "unverified". It shows as a tag, and likely or possible links are drawn dashed.
    FAMILIES: one entry per couple (or one parent) and their children.
@@ -23,20 +23,29 @@ window.FAMILY = {
   showLiving: false,
   people: [
     /* Carl's household */
-    {id:"carl", name:"Carl", full:"Carl Jones", rel:"Root person", living:true, b:"1983",
+    {id:"carl", name:"Carl", full:"Carl Jones", rel:"Root person", living:true, b:"1983", place:"King's Lynn, Norfolk",
       facts:[
         {t:"Born 1983.", ev:["tree"]},
-        {t:"Member of Lenne Lodge in King's Lynn. Has served as Inner Guard and Assistant Secretary.", ev:["family"], by:"Carl"},
-        {t:"Has a Master Mason apron he believes belonged to Alan Nott's father, likely Albert E. Nott. Owner not confirmed. See Albert E. Nott and George W. Clark.", ev:["family"], by:"Carl", s:"unverified"}
+        {t:"Lives in King's Lynn, Norfolk.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Son of Lawrence Charles Jones and Trudi Jones. Brother of Stuart Nicholas Jones.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Married to Caley (born Griffin). Their children are Benjamyn (Ben) and Jessica.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Father of Bryony. Her mother is his ex partner Jennifer. They were not married.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Family dog: Maggie.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Started in kitchens in 1998 as a kitchen porter and waiter.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Worked up through Abacus Hotels: chef de partie, sous chef from about 2008, then Head Chef from 2014 to August 2025.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Now at Duke's Head Hotel.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Member of Lenne Lodge No. 4251 in King's Lynn. Has served as Inner Guard and Assistant Secretary.", ev:["family"], by:"Carl (self-reported)"},
+        {t:"Has a Master Mason apron he believes belonged to Alan Nott's father, likely Albert E. Nott. Owner not confirmed. See Albert E. Nott and George W. Clark.", ev:["family"], by:"Carl (self-reported)", s:"unverified"}
       ]},
     {id:"caley", name:"Caley", full:"Caley Jones", birth:"Griffin", b:"17 August 1985", living:true, facts:[{t:"Born 1985.", ev:["tree"]}]},
     {id:"ben", name:"Ben", full:"Benjamyn Thomas Jones", nick:"Ben", alt:"Ben Jones (old tree)", b:"31 March 2008", living:true,
       facts:[{t:"Girlfriend Nomeda lives with the family.", ev:["family"], by:"Carl"}]},
     {id:"jessica", name:"Jessica", full:"Jessica Faith Jones", alt:"Jessica F. Jones (old tree)", b:"17 November 2009", living:true},
-    {id:"jen", name:"Jen", full:"Jen Stratton", birth:"Weirich", living:true,
-      facts:[{t:"Bryony's mother. Carl gave her name as Jen Stratton, formerly Weirich.", ev:["family"], by:"Carl"}]},
+    {id:"jen", name:"Jennifer", full:"Jennifer Stratton", nick:"Jen", birth:"Weirich", later:"Stratton", living:true,
+      facts:[{t:"Bryony's mother and Carl's ex partner. They were not married. Born Jennifer Weirich, now Jennifer Stratton.", ev:["family"], by:"Carl"}],
+      notes:["Not the same person as Jennifer Clark, Stuart's wife."]},
     {id:"bryony", name:"Bryony", full:"Bryony Dawn Stratton", birth:"Weirich", later:"Stratton", b:"30 April 2002", living:true,
-      facts:[{t:"Born Bryony Dawn Weirich, now Bryony Dawn Stratton.", ev:["family"], by:"Carl"}]},
+      facts:[{t:"Born Bryony Dawn Weirich, now Bryony Dawn Stratton. Her mother is Carl's ex partner Jennifer, and they were not married.", ev:["family"], by:"Carl"}]},
 
     /* Carl's parents and brother */
     {id:"lawrence", name:"Lawrence", full:"Lawrence Charles Jones", b:"1 July 1952", place:"Torquay, Devon", living:true,
@@ -49,7 +58,7 @@ window.FAMILY = {
       ]},
     {id:"stuart", name:"Stuart", full:"Stuart Nicholas Jones", b:"1985", living:true,
       facts:[{t:"Born 1985. Lives in Australia with his family.", ev:["tree","family"]}]},
-    {id:"jennifer", name:"Jennifer", full:"Jennifer Clark", birth:"Clark", living:true,
+    {id:"jennifer", name:"Jennifer", full:"Jennifer Clark", birth:"Clark", living:true, rel:"Stuart's wife",
       notes:["No connection has been established between Jennifer Clark's family and Coral Stella Clark's family. Keep them as separate Clark families."]},
     {id:"austin", name:"Austin", full:"Austin", living:true, facts:[{t:"Born in Australia.", ev:["family"], by:"Carl"}]},
     {id:"parker", name:"Parker", full:"Parker", living:true, facts:[{t:"Born in Australia.", ev:["family"], by:"Carl"}]},
@@ -147,25 +156,56 @@ window.FAMILY = {
       facts:[{t:"Old tree birth year: 1870.", ev:["tree"]}, {t:"Married Prothesa Edith Day, Stepney, Jul to Sep 1899, GRO 1c / 660.", ev:["index"], s:"likely"}]},
     {id:"edith", name:"Prothesa Edith", full:"Prothesa Edith Day", birth:"Day", later:"Scotten", yrs:"1876-1955 (old tree)",
       breg:{q:"Oct to Dec 1875", place:"Poplar", gro:"1c / 709", ev:["index"]},
+      dreg:{q:"Oct to Dec 1955", place:"Braintree", gro:"4a / 336", note:"Matching death entry for Prothesa E. Scotten, age 80, which fits a 1875 birth", ev:["index"]},
       facts:[
         {t:"Old tree dates: 1876 to 1955.", ev:["tree"]},
-        {t:"1881 census, Poplar (transcription preview, Findmypast): daughter Prothesia A Day, aged 5 (born about 1875 to 1876), in the household of Alfred R Day. The middle initial reads A, not E, so the transcription may be wrong. Siblings listed: George H, Alfred M, Emily S, Percy R, Harriett H.", by:"1881 census transcription", s:"likely"},
+        {t:"1881 census, Poplar (transcription preview, Findmypast): daughter Prothesia A Day, aged 5 (born about 1875 to 1876), in the household of Alfred R Day. The middle initial reads A, not E, so the transcription may be wrong. Siblings listed: George H, Alfred M, Emily S, Percy R, Harriett H.", ev:["census"], by:"1881 census transcription", s:"likely"},
         {t:"The birth index gives Oct to Dec 1875, not the tree's 1876. Difference flagged, not resolved.", ev:["index","tree"], s:"unverified"}
       ],
       notes:["Separate profile from her mother, Prothesa Honora Ayres. The old tree shows them as mother and daughter."]},
     {id:"alfred", name:"Alfred", full:"Alfred Richard Day", birth:"Day", yrs:"1845-1920",
       facts:[{t:"Old tree dates: 1845 to 1920.", ev:["tree"]},
-        {t:"1881 census, Poplar (transcription preview, Findmypast): Alfred R Day, born 1846 in Limehouse. Household: wife Prothesia H (34), children George H (10), Alfred M (8), Emily S (6), Prothesia A (5), Percy R (1), Harriett H (0), and a lodger. Fits this family. The old tree has 1845, the census 1846.", by:"1881 census transcription", s:"likely"}, {t:"Married Prothesa Honora Ayres, Poplar, Jan to Mar 1870, GRO 1c / 878.", ev:["index"], s:"likely"}]},
-    {id:"honora", name:"Prothesa Honora", full:"Prothesa Honora Ayres", birth:"Ayres", later:"Day", yrs:"1846-1924",
+        {t:"1881 census, Poplar (transcription preview, Findmypast): Alfred R Day, born 1846 in Limehouse. Household: wife Prothesia H (34), children George H (10), Alfred M (8), Emily S (6), Prothesia A (5), Percy R (1), Harriett H (0), and a lodger. Fits this family. The old tree has 1845, the census 1846.", ev:["census"], by:"1881 census transcription", s:"likely"}, {t:"Married Prothesa Honora Ayres, Poplar, Jan to Mar 1870, GRO 1c / 878.", ev:["index"], s:"likely"}]},
+    {id:"honora", name:"Prothesa Honora", full:"Prothesa Honora Ayres", alt:"Prothesa Honor Ayres (1846 birth index); Prothesia H Day (1881 census)", birth:"Ayres", later:"Day", yrs:"1846-1924",
+      breg:{q:"Oct to Dec 1846", place:"St Luke's, London", gro:"2 / 295", note:"Registered as Prothesa Honor Ayres", ev:["index"]},
+      dreg:{q:"Oct to Dec 1924", place:"Romford", gro:"4a / 433", note:"Matching death entry for Prothesa H. Day, age 78", ev:["index"]},
       facts:[{t:"Old tree dates: 1846 to 1924.", ev:["tree"]},
-        {t:"1881 census, Poplar (transcription preview, Findmypast): wife Prothesia H Day, aged 34 (born about 1846 to 1847), with Alfred R Day. Fits the tree.", by:"1881 census transcription", s:"likely"}, {t:"Old tree gives her parents as James Ayres and Honor T. Dodd. Provisional.", ev:["tree"], s:"possible"}],
-      notes:["Separate profile from her daughter, Prothesa Edith Day. Verify the Ayres, Dodd and Toms links through parish registers."]},
+        {t:"1881 census, Poplar (transcription preview, Findmypast): wife Prothesia H Day, aged 34 (born about 1846 to 1847), with Alfred R Day. Fits the tree.", ev:["census"], by:"1881 census transcription", s:"likely"}, {t:"Married Alfred Richard Day, Poplar, Jan to Mar 1870, GRO 1c / 878. The 1870 index spells her Prothesa Honora Ayres.", ev:["index"]},
+        {t:"Old tree gives her parents as James Ayres and Honor T. Dodd. Provisional until the 1846 birth record verifies it.", ev:["tree"], s:"possible"},
+        {t:"May have been named after the earlier child, Prothesa Ayres, who died young.", ev:["index"], s:"possible"}
+      ],
+      notes:["Separate profile from her daughter, Prothesa Edith Day, and from the elder Prothesa Ayres. Check the 1846 St Luke's birth record, GRO 2 / 295, then verify the Ayres, Dodd and Toms links through parish registers."]},
     {id:"james", name:"James", full:"James Ayres", birth:"Ayres", yrs:"1818-1846",
-      facts:[{t:"Old tree dates: 1818 to 1846.", ev:["tree"], s:"possible"}]},
+      dreg:{q:"Jul to Sep 1846", place:"Stoke Damerel, Devon", gro:"9 / 254", note:"Possible entry. Keep provisional until his age or occupation can be checked.", ev:["index"]},
+      facts:[
+        {t:"Old tree dates: 1818 to 1846.", ev:["tree"], s:"possible"},
+        {t:"Appears with Honor Dodd on the same marriage index page, East Stonehouse, Devon, Oct to Dec 1839, GRO volume 9, page 377.", ev:["index"], s:"likely"},
+        {t:"1841 census: James Ayres, 20, cabinet maker, Chapel Street, East Stonehouse. Household includes Prothesa Ayres, aged four months. Census reference HO 107/276, enumeration district 4, folio 4, page 2. Adult ages in 1841 were rounded down, so 20 means 20 to 24.", ev:["census"], by:"1841 census transcription (FreeCEN)"},
+        {t:"Possible death entry: Stoke Damerel, Devon, Jul to Sep 1846, GRO 9 / 254. Provisional.", ev:["index"], s:"possible"}
+      ],
+      src:[{l:"FreeCEN 1841 transcription", u:"https://www.freecen.org.uk/search_records/5a1465f3f4040b9d6e5c1fc0/honor-ayres-1841-devon-devonport-borough-1821-"},
+           {l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
+    {id:"prothesa_o", name:"Prothesa", full:"Prothesa Ayres", birth:"Ayres", rel:"Elder child of James and Honor (not the same as Prothesa Honora)",
+      breg:{q:"Jan to Mar 1841", place:"East Stonehouse", note:"Likely birth entry", ev:["index"]},
+      dreg:{q:"Jan to Mar 1843", place:"East Stonehouse", gro:"9 / 266", note:"Likely matching death entry", ev:["index"]},
+      facts:[
+        {t:"1841 census: Prothesa Ayres, aged four months, in the household of James and Honor Ayres, Chapel Street, East Stonehouse.", ev:["census"], by:"1841 census transcription (FreeCEN)"},
+        {t:"Likely birth registered East Stonehouse, Jan to Mar 1841. Likely death registered there Jan to Mar 1843, GRO 9 / 266.", ev:["index"], s:"likely"}
+      ],
+      notes:["Keep distinct from the younger Prothesa (Prothesa Honora Ayres, born 1846). The younger child may have been named after her."],
+      src:[{l:"FreeCEN 1841 transcription", u:"https://www.freecen.org.uk/search_records/5a1465f3f4040b9d6e5c1fc0/honor-ayres-1841-devon-devonport-borough-1821-"}]},
     {id:"honor", name:"Honor", full:"Honor T. Dodd", birth:"Dodd", later:"Ayres", yrs:"1817-1892",
-      facts:[{t:"Old tree dates: 1817 to 1892.", ev:["tree"], s:"possible"}, {t:"Old tree gives her mother as Ann Toms. Her father is unknown. Provisional.", ev:["tree"], s:"possible"}]},
+      alt:"Honer (transcribed so on the 1839 marriage index page)",
+      facts:[
+        {t:"Old tree dates: 1817 to 1892.", ev:["tree"], s:"possible"},
+        {t:"Appears with James Ayres on the same marriage index page, East Stonehouse, Devon, Oct to Dec 1839, GRO 9 / 377. Also transcribed as Honer.", ev:["index"], s:"likely"},
+        {t:"1841 census: Honor Ayres, 20, Chapel Street, East Stonehouse, with James Ayres and baby Prothesa.", ev:["census"], by:"1841 census transcription (FreeCEN)"},
+        {t:"Old tree gives her mother as Ann Toms. Her father is unknown. Provisional.", ev:["tree"], s:"possible"}
+      ],
+      notes:["The full 1839 marriage entry may identify her father and help narrow the baptism search."],
+      src:[{l:"FreeCEN 1841 transcription", u:"https://www.freecen.org.uk/search_records/5a1465f3f4040b9d6e5c1fc0/honor-ayres-1841-devon-devonport-borough-1821-"}]},
     {id:"ann", name:"Ann", full:"Ann Toms", birth:"Toms", yrs:"1781-1833",
-      facts:[{t:"Old tree dates: 1781 to 1833.", ev:["tree"], s:"possible"}, {t:"If the whole line holds, Ann is Carl's 5x great-grandmother and the earliest named ancestor found so far.", ev:["tree"], s:"possible"}]},
+      facts:[{t:"Old tree dates: 1781 to 1833.", ev:["tree"], s:"possible"}, {t:"Public parish searches found no baptism or burial that verified the link to Honor Dodd. Provisional.", ev:["tree"], s:"unverified"}, {t:"If the whole line holds, Ann is Carl's 5x great-grandmother and the earliest named ancestor found so far.", ev:["tree"], s:"possible"}]},
 
     /* Coral Clark's parents and the Hankins line */
     {id:"george", name:"George", full:"George W. Clark", alt:"George W. Clarke (old tree and Jeremy's message)", birth:"Clark", yrs:"d. 1977",
@@ -232,7 +272,7 @@ window.FAMILY = {
     {id:"f1", a:"lawrence", b:"trudi", kids:[{id:"carl", ev:["family","tree"]},{id:"stuart", ev:["family","tree"]}]},
     {id:"f2", a:"stuart", b:"jennifer", kids:[{id:"austin"},{id:"parker"}]},
     {id:"f3", a:"carl", b:"caley", kids:[{id:"ben", ev:["family","tree"]},{id:"jessica", ev:["family","tree"]}]},
-    {id:"f4", a:"carl", b:"jen", kids:[{id:"bryony", ev:["family"]}]},
+    {id:"f4", a:"carl", b:"jen", rel:"Ex partner, not married", kids:[{id:"bryony", ev:["family"]}]},
     {id:"f5", a:"robin", b:"eileen", kids:[{id:"caley"},{id:"aaron"},{id:"wayne"},{id:"kerry"}]},
     {id:"f6", a:"alan", b:"coral", reg:{q:"1955", place:"Ilford"}, ev:["index"], kids:[{id:"trudi", ev:["family"]},{id:"jeremy", ev:["family","tree"]}]},
     {id:"f7", a:"jeremy", b:"michaela", kids:[{id:"daniel"},{id:"amy"}]},
@@ -256,23 +296,39 @@ window.FAMILY = {
       kids:[{id:"elsie", s:"possible", ev:["tree"]}]},
     {id:"f20", a:"alfred", b:"honora", st:"likely", reg:{q:"Jan to Mar 1870", place:"Poplar", gro:"1c / 878"}, ev:["index","tree"],
       kids:[{id:"edith", s:"likely", ev:["tree","index"]}]},
-    {id:"f21", a:"james", b:"honor", st:"possible", ev:["tree"], kids:[{id:"honora", s:"possible", ev:["tree"]}]},
+    {id:"f21", a:"james", b:"honor", st:"likely", reg:{q:"Oct to Dec 1839", place:"East Stonehouse, Devon", gro:"9 / 377"}, ev:["index","census"],
+      kids:[{id:"prothesa_o", s:"likely", ev:["census"]},{id:"honora", s:"possible", ev:["tree"]}]},
     {id:"f22", a:"ann", kids:[{id:"honor", s:"possible", ev:["tree"]}]}
   ],
   /* Lists shown on the Lines tab. Each group is a family line, split by generation. */
   lines: [
     {title:"Carl's household", gens:[["Carl and partners",["carl","caley","jen"]],["Children",["bryony","ben","jessica"]],["Carl's brother's family",["stuart","jennifer","austin","parker"]]]},
     {title:"Jones line", gens:[["Parents",["lawrence"]],["Lawrence's siblings",["michael","pat","peter","linda","janet"]],["Cousins",["david_j","susan","lisa","andrew","kerryanne"]],["Grandparents",["john","lilian"]],["Great-grandparents",["harriett","reginald","eleanor"]]]},
-    {title:"Nott, Scotten, Day and Ayres line", gens:[["Mum and uncle",["trudi","jeremy","michaela","danuta","daniel","amy","alicja"]],["Grandparents",["alan","coral"]],["Great-grandparents",["albert","elsie"]],["Alan's brother",["david_n","colleen"]],["Scotten, Day and Ayres",["henry","edith","alfred","honora","james","honor","ann"]]]},
+    {title:"Nott, Scotten, Day and Ayres line", gens:[["Mum and uncle",["trudi","jeremy","michaela","danuta","daniel","amy","alicja"]],["Grandparents",["alan","coral"]],["Great-grandparents",["albert","elsie"]],["Alan's brother",["david_n","colleen"]],["Scotten, Day and Ayres",["henry","edith","alfred","honora","prothesa_o","james","honor","ann"]]]},
     {title:"Clark, Hankins and Wells line", gens:[["Coral's parents",["george","stella","arthur"]],["Stella's parents and brother",["percy","gertrude","charley"]]]},
     {title:"Griffin and Adams (Caley's family)", gens:[["Parents",["robin","eileen"]],["Brothers and sister",["aaron","wayne","kerry"]]]}
+  ],
+  /* Changes made by Claude (the tree's history before the in-page log). Newest edits made on the page are logged separately. */
+  history: [
+    {at:"2026-12-09T06:16:00Z", by:"Claude", what:"Built the first family tree page", note:"Carl, Caley, the children and Maggie."},
+    {at:"2026-12-09T06:30:00Z", by:"Claude", what:"Rebuilt the tree around Carl's family data", note:"47 people. Likely and possible links marked."},
+    {at:"2026-12-09T06:47:00Z", by:"Claude", what:"Added Carl's second set of information", note:"Ancestors back to Ann Toms, registration quarters and GRO references, three evidence labels, name variants. Living relatives' dates hidden."},
+    {at:"2026-12-09T06:47:00Z", by:"Claude", what:"Built the chart and family lines views"},
+    {at:"2026-12-09T06:53:00Z", by:"Claude", what:"Added the 1881 census lead to the Day profiles", note:"Alfred R Day, Prothesia H and their children, Poplar."},
+    {at:"2026-12-09T07:05:00Z", by:"Claude", what:"Merged the Ayres, Dodd, Day and Scotten findings", note:"1839 marriage index, 1841 census, the two children named Prothesa Ayres kept separate, death entries for Prothesa Honora and Prothesa Edith."},
+    {at:"2026-12-09T07:05:00Z", by:"Claude", what:"Added editing on the page and this change log"},
+    {at:"2026-12-09T07:15:00Z", by:"Claude", what:"Added more life details to Carl's profile", note:"Family, home town, career and lodge, all self-reported by Carl. No money, health or work-search details."},
+    {at:"2026-12-09T07:10:00Z", by:"Claude", what:"Corrected Bryony's mother to Jennifer Weirich, now Stratton", note:"Carl's ex partner, not married. Kept separate from Jennifer Clark."}
   ],
   research: [
     "Check Elsie's 1900 Romford birth record, GRO 4a / 551, for Henry James Scotten and Prothesa Edith Day. This is the key link to the older maternal line.",
     "Check John and Lilian's 1946 marriage certificate, GRO 7a / 1159, for John's full name and both fathers' names.",
     "Check George and Stella's 1934 marriage certificate, GRO 2a / 126, for George's full name, age, occupation and father.",
     "Check Percy and Gertrude's 1908 marriage certificate, GRO 2a / 558, for both fathers' names.",
-    "Verify the Ayres, Dodd and Toms links through parish registers, and identify Stella's other brother.",
+    "Check the 1846 St Luke's birth record, GRO 2 / 295, for Prothesa Honor Ayres's parents.",
+    "Get the full 1839 East Stonehouse marriage entry, GRO 9 / 377, to identify Honor Dodd's father and narrow the baptism search for Honor and the Ann Toms link.",
+    "Check James Ayres's possible 1846 Stoke Damerel death, GRO 9 / 254, for age or occupation.",
+    "Identify Stella's other brother.",
     "Ask Jeremy for Alan's and George's lodge names or numbers, and whether he recognises the apron."
   ]
 };
