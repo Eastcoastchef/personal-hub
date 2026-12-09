@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="/icon-192.png?v=2">
+<meta name="theme-color" content="#151a21">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="My Hub">
+<title>Family Tree · Carl Jones Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/tools.css">
+<style>
+.tree{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.couple{display:flex;align-items:flex-start;justify-content:center}
+.couple .join{width:28px;height:2px;background:var(--copper);margin-top:34px;flex-shrink:0}
+.node,.node:hover,.node:focus{background:none!important;box-shadow:none!important}
+.node{border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;-webkit-tap-highlight-color:transparent}
+.node .av{width:68px;height:68px;border-radius:50%;background:var(--paper2);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:26px;transition:border-color .15s,transform .15s}
+.node.main .av{border-color:var(--copper)}
+.node:hover .av,.node[aria-expanded="true"] .av{border-color:var(--copper);transform:scale(1.05)}
+.node b{font-family:var(--display);font-size:15px;font-weight:600;line-height:1.1}
+.node small{color:var(--muted);font-size:12px}
+.node:focus-visible{outline:3px solid var(--copper);outline-offset:4px;border-radius:14px}
+.stem{width:2px;height:26px;background:var(--line)}
+.kids{display:flex;justify-content:center;padding-top:26px}
+.kid{position:relative;display:flex;justify-content:center;flex:0 0 auto}
+.kid::before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:var(--line);margin-left:-1px}
+.kid::after{content:"";position:absolute;top:-26px;left:0;right:0;height:2px;background:var(--line)}
+.kid:first-child::after{left:50%}
+.kid:last-child::after{right:50%}
+.kid:only-child::after{display:none}
+.kids .node{width:100px}
+.rowx{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.pet{display:flex;justify-content:center;margin-top:26px}
+.pet .node .av{width:52px;height:52px;font-size:0;color:var(--copper)}
+.pet .node{width:100px}
+.sheet{margin-top:18px}
+.sheet h2{font-family:var(--display);font-size:22px;margin:0 0 2px}
+.sheet .rel{color:var(--copper);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14.5px}
+.sheet dt{color:var(--muted)}
+.sheet dd{margin:0}
+.sheet .note{margin-top:12px;color:var(--muted);font-size:14px}
+.hint{color:var(--muted);font-size:13.5px;text-align:center;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="header"><div class="gut header-inner">
+  <a class="brand" href="/"><div class="crest">CJ</div><div><div class="brand-name">Family Tree</div><div class="brand-tag">Carl Jones Hub</div></div></a>
+  <a class="back" href="/">← Back to hub</a>
+</div><div class="rule"></div></div>
+
+<main class="gut">
+  <div class="card">
+    <div class="tree" id="tree" role="group" aria-label="Family tree"></div>
+    <p class="hint">Tap a person for their details.</p>
+  </div>
+  <div class="card sheet" id="sheet" hidden aria-live="polite"></div>
+</main>
+
+<script src="/hub.js"></script>
+<script>
+(function(){
+  /* EDIT HERE. One entry per person.
+     born: YYYY-MM-DD. show:false hides someone without deleting them.
+     To add grandparents or siblings later, add them to PARENTS (shown above Carl and Caley)
+     or SIBLINGS (shown beside Carl). Both are empty for now. */
+  var PEOPLE = {
+    carl:   {name:"Carl", full:"Carl Jones", rel:"Hub owner", born:"", note:""},
+    caley:  {name:"Caley", full:"Caley Jones", rel:"Wife", born:"1985-08-17", note:""},
+    ben:    {name:"Ben", full:"Benjamyn Thomas Jones", rel:"Son", born:"2008-03-31", note:"Girlfriend Nomeda lives with the family."},
+    jessica:{name:"Jessica", full:"Jessica Faith Jones", rel:"Daughter", born:"2009-11-17", note:""},
+    bryony: {name:"Bryony", full:"Bryony Dawn Stratton", rel:"Daughter", born:"2002-04-30", note:"", show:true, plain:true}
+  };
+  var PARENTS = [];   // e.g. [{name:"Trudi", full:"Trudi Jones", rel:"Mum", born:"", note:""}]
+  var SIBLINGS = [];
+  var CHILDREN = ["bryony","ben","jessica"];   // oldest first
+  var PET = {name:"Maggie", full:"Maggie", rel:"Family dog", born:"", note:""};
+
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var tree = document.getElementById("tree"), sheet = document.getElementById("sheet"), open = null, store = [];
+
+  function node(p, cls){
+    var i = store.push(p) - 1, init = p.name.charAt(0).toUpperCase();
+    var sub = p.born && p.born.length === 10 ? "b. " + p.born.slice(0,4) : (p.rel || "");
+    var av = p === PET ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 16c0-2.5 2-4.5 4-4.5s4 2 4 4.5-2 3-4 3-4-.5-4-3z"/></svg>' : init;
+    return '<button type="button" class="node '+(cls||"")+'" data-i="'+i+'" aria-expanded="false" aria-label="'+p.full+'"><span class="av">'+av+'</span><b>'+p.name+'</b><small>'+sub+'</small></button>';
+  }
+  function visible(k){ var p = PEOPLE[k]; return p && p.show !== false; }
+
+  var h = "";
+  if (PARENTS.length){
+    h += '<div class="rowx">' + PARENTS.map(function(p){ return node(p); }).join("") + '</div><div class="stem"></div>';
+  }
+  h += '<div class="couple">' + (SIBLINGS.length ? SIBLINGS.map(function(p){ return node(p); }).join("") : "") + node(PEOPLE.carl,"main") + '<span class="join"></span>' + node(PEOPLE.caley,"main") + '</div>';
+  var kids = CHILDREN.filter(visible);
+  if (kids.length){
+    h += '<div class="stem"></div><div class="kids'+(kids.length===1?' one':'')+'">' + kids.map(function(k){ return '<div class="kid">'+node(PEOPLE[k])+'</div>'; }).join("") + '</div>';
+  }
+  h += '<div class="pet">' + node(PET) + '</div>';
+  tree.innerHTML = h;
+
+  function age(b){
+    var d = H.parse(b), t = H.today(), a = t.getFullYear() - d.getFullYear();
+    if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--;
+    return a;
+  }
+  var H = window.Hub;
+  function show(btn){
+    var p = store[btn.getAttribute("data-i")];
+    if (open === btn){ sheet.hidden = true; btn.setAttribute("aria-expanded","false"); open = null; return; }
+    if (open) open.setAttribute("aria-expanded","false");
+    open = btn; btn.setAttribute("aria-expanded","true");
+    var rows = "";
+    if (p.born && p.born.length === 10 && !p.plain){
+      var d = H.parse(p.born);
+      rows += '<dt>Born</dt><dd>'+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</dd><dt>Age</dt><dd>'+age(p.born)+'</dd>';
+    } else if (p.born && p.born.length === 10) {
+      rows += '<dt>Born</dt><dd>'+H.parse(p.born).getFullYear()+'</dd>';
+    }
+    sheet.innerHTML = '<div class="rel">'+p.rel+'</div><h2>'+p.full+'</h2>' + (rows ? '<dl>'+rows+'</dl>' : '') + (p.note && !p.plain ? '<div class="note">'+p.note+'</div>' : '');
+    sheet.hidden = false;
+    sheet.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  tree.addEventListener("click", function(e){ var b = e.target.closest(".node"); if (b) show(b); });
+})();
+</script>
+</body>
+</html>
