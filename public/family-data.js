@@ -202,7 +202,7 @@ window.FAMILY = {
         {t:"1841 census: Honor Ayres, 20, Chapel Street, East Stonehouse, with James Ayres and baby Prothesa.", ev:["census"], by:"1841 census transcription (FreeCEN)"},
         {t:"Old tree gives her mother as Ann Toms. Her father is unknown. Provisional.", ev:["tree"], s:"possible"}
       ],
-      notes:["The full 1839 marriage entry may identify her father and help narrow the baptism search."],
+      notes:["The full 1839 marriage entry may identify her father and help narrow the baptism search.","The old Ancestry export has a second Ann Toms profile with the same dates, linked to both Honor and James. Both profiles need review before either is trusted."],
       src:[{l:"FreeCEN 1841 transcription", u:"https://www.freecen.org.uk/search_records/5a1465f3f4040b9d6e5c1fc0/honor-ayres-1841-devon-devonport-borough-1821-"}]},
     {id:"ann", name:"Ann", full:"Ann Toms", birth:"Toms", yrs:"1781-1833",
       facts:[{t:"Old tree dates: 1781 to 1833.", ev:["tree"], s:"possible"}, {t:"Public parish searches found no baptism or burial that verified the link to Honor Dodd. Provisional.", ev:["tree"], s:"unverified"}, {t:"If the whole line holds, Ann is Carl's 5x great-grandmother and the earliest named ancestor found so far.", ev:["tree"], s:"possible"}]},
