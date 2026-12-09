@@ -1,197 +1,267 @@
 /* Family tree data. This is the one place to edit.
    Served behind the hub login like every other file.
 
+   showLiving: false hides birth dates, ages, years, places and registrations for anyone marked living:true.
+               Set it to true to show them.
+
    PEOPLE: one profile per person. Leave anything unknown out.
-     birth    = birth surname, later = later names
-     b, d     = dates exactly as known (a full date like "17 August 1985" also shows an age if no d)
-     facts    = {t:text, by:"who says so", s:"family" | "likely" | "possible" | "unverified" | ""}
-     notes    = research notes
-     src      = {l:label, u:link}
+     full     = full name (as best known)      nick = nickname     alt = name variants seen in records
+     birth    = birth surname                  later = later names
+     b        = date of birth when known       breg = {q, place, gro, note, ev} birth registration quarter
+     yrs      = years from the old Ancestry tree, e.g. "1928-1986"
+     d        = date of death when known       living:true = living relative
+     facts    = {t, ev:[...], by, s}           notes = research notes     src = {l, u}
      hide:true hides someone from the tree without deleting them
+   EVIDENCE labels (ev): "index" = civil registration index, "family" = family recollection, "tree" = old Ancestry tree.
+     An index entry shows a registration happened. It does not prove every relationship the tree suggests.
+   s (status) = "likely", "possible" or "unverified". It shows as a tag, and likely or possible links are drawn dashed.
    FAMILIES: one entry per couple (or one parent) and their children.
-     a, b     = partners (b can be left out)
-     st       = how sure the couple link is: "likely", "possible" or "" (settled)
-     kids     = {id, s} where s is how sure the parent link is (same words)
-   Status words show on the page: likely and possible links are drawn dashed. */
+     a, b = partners (b can be left out)   st = how sure the couple link is   reg = {q, place, gro} marriage registration
+     ev   = evidence for the couple link   kids = {id, s, ev}  (s and ev describe the parent link) */
 window.FAMILY = {
   root: "carl",
+  showLiving: false,
   people: [
     /* Carl's household */
-    {id:"carl", name:"Carl", full:"Carl Jones", rel:"Root person",
+    {id:"carl", name:"Carl", full:"Carl Jones", rel:"Root person", living:true, b:"1983",
       facts:[
-        {t:"Member of Lenne Lodge in King's Lynn. Has served as Inner Guard and Assistant Secretary.", by:"Carl"},
-        {t:"Has a Master Mason apron he believes belonged to Alan Nott's father, likely Albert E. Nott. Owner not confirmed. See Albert E. Nott and George W. Clark.", by:"Carl", s:"unverified"}
+        {t:"Born 1983.", ev:["tree"]},
+        {t:"Member of Lenne Lodge in King's Lynn. Has served as Inner Guard and Assistant Secretary.", ev:["family"], by:"Carl"},
+        {t:"Has a Master Mason apron he believes belonged to Alan Nott's father, likely Albert E. Nott. Owner not confirmed. See Albert E. Nott and George W. Clark.", ev:["family"], by:"Carl", s:"unverified"}
       ]},
-    {id:"caley", full:"Caley Jones", birth:"Griffin", b:"17 August 1985", name:"Caley"},
-    {id:"ben", name:"Ben", full:"Benjamyn Thomas Jones", b:"31 March 2008",
-      facts:[{t:"Girlfriend Nomeda lives with the family.", by:"Carl"}]},
-    {id:"jessica", name:"Jessica", full:"Jessica Faith Jones", b:"17 November 2009"},
-    {id:"jen", name:"Jen", full:"Jen Stratton", birth:"Weirich", facts:[{t:"Bryony's mother. Carl gave her name as Jen Stratton, formerly Weirich.", by:"Carl"}]},
-    {id:"bryony", name:"Bryony", full:"Bryony Dawn Stratton", birth:"Weirich", later:"Stratton", b:"30 April 2002",
-      facts:[{t:"Born Bryony Dawn Weirich, now Bryony Dawn Stratton.", by:"Carl"}]},
+    {id:"caley", name:"Caley", full:"Caley Jones", birth:"Griffin", b:"17 August 1985", living:true, facts:[{t:"Born 1985.", ev:["tree"]}]},
+    {id:"ben", name:"Ben", full:"Benjamyn Thomas Jones", nick:"Ben", alt:"Ben Jones (old tree)", b:"31 March 2008", living:true,
+      facts:[{t:"Girlfriend Nomeda lives with the family.", ev:["family"], by:"Carl"}]},
+    {id:"jessica", name:"Jessica", full:"Jessica Faith Jones", alt:"Jessica F. Jones (old tree)", b:"17 November 2009", living:true},
+    {id:"jen", name:"Jen", full:"Jen Stratton", birth:"Weirich", living:true,
+      facts:[{t:"Bryony's mother. Carl gave her name as Jen Stratton, formerly Weirich.", ev:["family"], by:"Carl"}]},
+    {id:"bryony", name:"Bryony", full:"Bryony Dawn Stratton", birth:"Weirich", later:"Stratton", b:"30 April 2002", living:true,
+      facts:[{t:"Born Bryony Dawn Weirich, now Bryony Dawn Stratton.", ev:["family"], by:"Carl"}]},
 
     /* Carl's parents and brother */
-    {id:"lawrence", name:"Lawrence", full:"Lawrence Charles Jones", b:"1 July 1952", place:"Torquay, Devon",
-      facts:[{t:"Born and lived in Torquay, Devon.", by:"Carl"}]},
-    {id:"trudi", name:"Trudi", full:"Trudi Jones", b:"11 June 1957", place:"Ilford, East London",
+    {id:"lawrence", name:"Lawrence", full:"Lawrence Charles Jones", b:"1 July 1952", place:"Torquay, Devon", living:true,
+      facts:[{t:"Born and lived in Torquay, Devon.", ev:["family"], by:"Family"}]},
+    {id:"trudi", name:"Trudi", full:"Trudi Jones", b:"11 June 1957", place:"Ilford, East London", living:true,
       facts:[
-        {t:"Born in Ilford, East London. The family later moved to Devon.", by:"Family", s:"family"},
-        {t:"Confirmed the Hankins family names (Stella's parents and brother).", by:"Trudi"},
-        {t:"She and her nan remembered Ladies' Nights in Devon.", by:"Carl"}
+        {t:"From Ilford, East London. The family later moved to Devon.", ev:["family"], by:"Family"},
+        {t:"Confirmed the Hankins family names (Stella's parents and brother).", ev:["family"], by:"Trudi"},
+        {t:"She and her nan remembered Ladies' Nights in Devon.", ev:["family"], by:"Carl"}
       ]},
-    {id:"stuart", name:"Stuart", full:"Stuart Nicholas Jones", facts:[{t:"Lives in Australia with his family.", by:"Carl"}]},
-    {id:"jennifer", name:"Jennifer", full:"Jennifer Clark", birth:"Clark",
-      notes:["No family connection has been established between Jennifer Clark and Coral Stella Clark. Keep them as separate Clark families."]},
-    {id:"austin", name:"Austin", full:"Austin", facts:[{t:"Born in Australia.", by:"Carl"}]},
-    {id:"parker", name:"Parker", full:"Parker", facts:[{t:"Born in Australia.", by:"Carl"}]},
+    {id:"stuart", name:"Stuart", full:"Stuart Nicholas Jones", b:"1985", living:true,
+      facts:[{t:"Born 1985. Lives in Australia with his family.", ev:["tree","family"]}]},
+    {id:"jennifer", name:"Jennifer", full:"Jennifer Clark", birth:"Clark", living:true,
+      notes:["No connection has been established between Jennifer Clark's family and Coral Stella Clark's family. Keep them as separate Clark families."]},
+    {id:"austin", name:"Austin", full:"Austin", living:true, facts:[{t:"Born in Australia.", ev:["family"], by:"Carl"}]},
+    {id:"parker", name:"Parker", full:"Parker", living:true, facts:[{t:"Born in Australia.", ev:["family"], by:"Carl"}]},
+
+    /* Paternal Jones line */
+    {id:"john", name:"John", full:"John J. Jones", nick:"Jack", alt:"Jack J J Jones (old tree)", yrs:"1919-1968",
+      facts:[
+        {t:"Marriage index entry names him John J. Jones. The old tree calls him Jack J J Jones. Carl remembers him as John. Full middle names unknown.", ev:["index","tree","family"]},
+        {t:"Old tree dates: 1919 to 1968.", ev:["tree"]},
+        {t:"Old tree names his mother as Harriett Jones, born around 1876. Provisional. His father is unknown.", ev:["tree"], s:"possible"}
+      ],
+      notes:["Get the 1946 marriage certificate (GRO 7a / 1159) for his full name and both fathers' names."]},
+    {id:"lilian", name:"Lilian", full:"Lilian F. Tremlett", birth:"Tremlett", alt:"Lillian F. Tremlett (old tree)", yrs:"1926-1998",
+      breg:{q:"Apr to Jun 1926", place:"Newton Abbot", gro:"5b / 190", note:"Mother's maiden name Brown", ev:["index"]},
+      facts:[
+        {t:"The birth and marriage indexes spell her first name Lilian. The old tree has Lillian.", ev:["index","tree"]},
+        {t:"Old tree dates: 1926 to 1998.", ev:["tree"]},
+        {t:"Married John J. Jones, Newton Abbot, Oct to Dec 1946, GRO 7a / 1159.", ev:["index"]}
+      ]},
+    {id:"harriett", name:"Harriett", full:"Harriett Jones", yrs:"b. about 1876",
+      facts:[{t:"Named in the old tree as John's mother. Provisional link. Her husband is unknown.", ev:["tree"], s:"possible"}]},
+    {id:"michael", name:"Michael", full:"Michael", living:true},
+    {id:"pat", name:"Pat", full:"Pat", living:true},
+    {id:"peter", name:"Peter", full:"Peter", living:true},
+    {id:"linda", name:"Linda", full:"Linda", living:true},
+    {id:"janet", name:"Janet", full:"Janet", living:true},
+    {id:"david_j", name:"David", full:"David", rel:"Carl's cousin (Jones family)", living:true},
+    {id:"susan", name:"Susan", full:"Susan", living:true, facts:[{t:"Has three sons. Names unknown.", ev:["family"], by:"Family"}]},
+    {id:"lisa", name:"Lisa", full:"Lisa", living:true, facts:[{t:"Has one daughter and one son. Names unknown.", ev:["family"], by:"Family"}]},
+    {id:"andrew", name:"Andrew", full:"Andrew", rel:"Lawrence's cousin", living:true,
+      notes:["The exact connection to Lawrence is unknown, so he is not yet placed on the tree."]},
+    {id:"kerryanne", name:"Kerry-Anne", full:"Kerry-Anne", living:true, notes:["May be Andrew's daughter. Provisional."]},
 
     /* Maternal grandparents and their children */
-    {id:"alan", name:"Alan", full:"Alan J. Nott", b:"Jul to Sep 1928 (registered)", place:"Romford",
+    {id:"alan", name:"Alan", full:"Alan John Nott", alt:"Alan J. Nott (indexes)", yrs:"1928-1986",
+      breg:{q:"Jul to Sep 1928", place:"Romford", gro:"4a / 788", note:"Mother's maiden name Scotten", ev:["index"]},
       facts:[
-        {t:"Birth registered Jul to Sep 1928, Romford. Mother's maiden name Scotten. GRO reference 4a / 788.", by:"FreeBMD birth index"},
-        {t:"Married Coral Stella Clark in Ilford in 1955.", by:"Marriage index"},
+        {t:"Old tree dates: 1928 to 1986.", ev:["tree"]},
+        {t:"Married Coral S. Clark in Ilford in 1955.", ev:["index"]},
         {t:"Named with Coral as the new management of the Thatched Tavern, Maidencombe, Devon (opening 29 March 1972). Also named at the pub in April 1973 and April 1974.", by:"Herald Express adverts"},
-        {t:"Worshipful Master of a London lodge. Lodge name and number unknown. A Devon lodge membership is not verified.", by:"Jeremy Nott", s:"family"}
+        {t:"Worshipful Master of a London lodge. Lodge name and number unknown. A Devon lodge membership is not verified.", ev:["family"], by:"Jeremy Nott", s:"unverified"}
       ],
       src:[{l:"Herald Express archive", u:"https://www.britishnewspaperarchive.com/search-newspapers/results?names=Alan+Nott&newspaper=torbay+express+and+south+devon+echo&sid=119"},
            {l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
-    {id:"coral", name:"Coral", full:"Coral Stella Clark", birth:"Clark",
+    {id:"coral", name:"Coral", full:"Coral Stella Clark", alt:"Coral S. Clark (marriage index)", birth:"Clark", yrs:"1935-2015",
       facts:[
-        {t:"Married Alan J. Nott in Ilford in 1955.", by:"Marriage index"},
+        {t:"Old tree dates: 1935 to 2015.", ev:["tree"]},
+        {t:"Married Alan J. Nott in Ilford in 1955.", ev:["index"]},
         {t:"Named with Alan as the new management of the Thatched Tavern, Maidencombe, Devon (opening 29 March 1972).", by:"Herald Express adverts"},
-        {t:"Parents are likely George W. Clark and Stella Gertrude Hankins.", by:"Marriage index and family", s:"likely"}
+        {t:"Parents are likely George W. Clark and Stella Gertrude Hankins.", ev:["index","family"], s:"likely"}
       ],
       src:[{l:"Herald Express archive", u:"https://www.britishnewspaperarchive.com/search-newspapers/results?names=Alan+Nott&newspaper=torbay+express+and+south+devon+echo&sid=119"}]},
-    {id:"jeremy", name:"Jeremy", full:"Jeremy Nott", rel:"Maternal uncle",
+    {id:"jeremy", name:"Jeremy", full:"Jeremy S. Nott", rel:"Maternal uncle", b:"1960", living:true,
       facts:[
-        {t:"Says he is a Worshipful Brother, has served as Worshipful Master and is in the Province of Hertfordshire.", by:"Jeremy", s:"family"},
-        {t:"Says his dad, Alan Nott, was also a Worshipful Master in a London lodge.", by:"Jeremy", s:"family"}
+        {t:"Born 1960.", ev:["tree"]},
+        {t:"Says he is a Worshipful Brother, has served as Worshipful Master and is in the Province of Hertfordshire.", ev:["family"], by:"Jeremy"},
+        {t:"Says his dad, Alan Nott, was also a Worshipful Master in a London lodge.", ev:["family"], by:"Jeremy"}
       ],
       notes:["Ask Jeremy for Alan's and George's lodge names or numbers, and whether he recognises the apron."]},
-    {id:"michaela", name:"Michaela", full:"Michaela",
-      notes:["Carl also remembers the name as Migaela. Exact spelling unknown.",
-             "Research note: Carl remembers a Sicilian connection and a name sounding like Vito on Michaela's side. Spelling and relationship unknown."]},
-    {id:"daniel", name:"Daniel", full:"Daniel"},
-    {id:"amy", name:"Amy", full:"Amy"},
-    {id:"danuta", name:"Danuta", full:"Danuta"},
-    {id:"alicja", name:"Alicja", full:"Alicja"},
+    {id:"michaela", name:"Michaela", full:"Michaela", alt:"Migaela (Carl's memory, spelling uncertain)", living:true,
+      notes:["Research note: Carl remembers a Sicilian connection and a name sounding like Vito on Michaela's side. Spelling and relationship unknown."]},
+    {id:"daniel", name:"Daniel", full:"Daniel", living:true},
+    {id:"amy", name:"Amy", full:"Amy", living:true},
+    {id:"danuta", name:"Danuta", full:"Danuta", living:true},
+    {id:"alicja", name:"Alicja", full:"Alicja", living:true},
 
-    /* Alan Nott's parents and brother */
-    {id:"david_n", name:"David", full:"David C. Nott", b:"Apr to Jun 1929 (registered)", place:"Romford",
-      rel:"Alan's brother (Nott family)",
+    /* The Nott and Scotten line */
+    {id:"david_n", name:"David", full:"David C. Nott", rel:"Alan's brother (Nott family)", living:true,
+      breg:{q:"Apr to Jun 1929", place:"Romford", gro:"4a / 892", note:"Mother's maiden name Scotten", ev:["index"]},
       facts:[
-        {t:"Strong record match for Alan's brother David. Birth registered Apr to Jun 1929, Romford. Mother's maiden name Scotten. GRO reference 4a / 892.", by:"FreeBMD birth index", s:"likely"},
-        {t:"He and his wife Colleen live in Canada.", by:"Carl", s:"family"}
+        {t:"Strong record match for Alan's brother David. Mother's maiden name Scotten.", ev:["index"], s:"likely"},
+        {t:"He and his wife Colleen live in Canada.", ev:["family"], by:"Carl"}
       ],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
-    {id:"colleen", name:"Colleen", full:"Colleen", facts:[{t:"Lives in Canada with David.", by:"Carl", s:"family"}]},
-    {id:"albert", name:"Albert", full:"Albert E. Nott",
+    {id:"colleen", name:"Colleen", full:"Colleen", living:true, facts:[{t:"Lives in Canada with David.", ev:["family"], by:"Carl"}]},
+    {id:"albert", name:"Albert", full:"Albert E. Nott", yrs:"b. 1898",
       facts:[
-        {t:"Likely father of Alan and David. Married Elsie W. Scotten, Jan to Mar 1926, Romford. GRO reference 4a / 693.", by:"FreeBMD marriage index", s:"likely"},
-        {t:"Carl believes his Master Mason apron belonged to Albert. Not confirmed. Albert's Masonic membership and lodge are unverified.", by:"Carl", s:"unverified"}
+        {t:"Old tree birth year: 1898.", ev:["tree"]},
+        {t:"Likely father of Alan and David. Married Elsie W. Scotten, Jan to Mar 1926, Romford, GRO 4a / 693.", ev:["index"], s:"likely"},
+        {t:"Full middle name unverified.", ev:["tree"], s:"unverified"},
+        {t:"Carl believes his Master Mason apron belonged to Albert. Not confirmed. Albert's Masonic membership and lodge are unverified.", ev:["family"], by:"Carl", s:"unverified"}
       ],
-      notes:["Middle name unknown. Get the 1926 marriage certificate to check ages and fathers' names."],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
-    {id:"elsie", name:"Elsie", full:"Elsie W. Scotten", birth:"Scotten",
+    {id:"elsie", name:"Elsie", full:"Elsie W. Scotten", birth:"Scotten", yrs:"1900-1998",
       facts:[
-        {t:"Carl remembers that Alan's mother was called Elsie.", by:"Carl", s:"family"},
-        {t:"Candidate birth 1: Elsie Winifred Scotten, Jul to Sep 1900, Romford, GRO 4a / 551 (the likelier one).", by:"FreeBMD birth index", s:"likely"},
-        {t:"Candidate birth 2: Elsie Winifred Scotten, Apr to Jun 1909, West Ham, GRO 4a / 392.", by:"FreeBMD birth index", s:"possible"}
+        {t:"Carl remembers that Alan's mother was called Elsie.", ev:["family"], by:"Carl"},
+        {t:"Old tree dates: 1900 to 1998.", ev:["tree"]},
+        {t:"Leading birth candidate: Elsie Winifred Scotten, Romford, Jul to Sep 1900, GRO 4a / 551.", ev:["index"], s:"likely"},
+        {t:"Alternative candidate: Elsie Winifred Scotten, West Ham, Apr to Jun 1909, GRO 4a / 392.", ev:["index"], s:"possible"},
+        {t:"Old tree gives her parents as Henry James Scotten and Prothesa Edith Day.", ev:["tree"], s:"possible"}
       ],
-      notes:["Keep both birth entries until the 1926 marriage certificate shows her age."],
+      notes:["Key link to the older maternal line. Check the 1900 Romford birth record, GRO 4a / 551, for Henry James Scotten and Prothesa Edith Day. Keep both birth candidates until then."],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
+    {id:"henry", name:"Henry", full:"Henry James Scotten", birth:"Scotten", yrs:"b. 1870",
+      facts:[{t:"Old tree birth year: 1870.", ev:["tree"]}, {t:"Married Prothesa Edith Day, Stepney, Jul to Sep 1899, GRO 1c / 660.", ev:["index"], s:"likely"}]},
+    {id:"edith", name:"Prothesa Edith", full:"Prothesa Edith Day", birth:"Day", later:"Scotten", yrs:"1876-1955 (old tree)",
+      breg:{q:"Oct to Dec 1875", place:"Poplar", gro:"1c / 709", ev:["index"]},
+      facts:[
+        {t:"Old tree dates: 1876 to 1955.", ev:["tree"]},
+        {t:"The birth index gives Oct to Dec 1875, not the tree's 1876. Difference flagged, not resolved.", ev:["index","tree"], s:"unverified"}
+      ],
+      notes:["Separate profile from her mother, Prothesa Honora Ayres. The old tree shows them as mother and daughter."]},
+    {id:"alfred", name:"Alfred", full:"Alfred Richard Day", birth:"Day", yrs:"1845-1920",
+      facts:[{t:"Old tree dates: 1845 to 1920.", ev:["tree"]}, {t:"Married Prothesa Honora Ayres, Poplar, Jan to Mar 1870, GRO 1c / 878.", ev:["index"], s:"likely"}]},
+    {id:"honora", name:"Prothesa Honora", full:"Prothesa Honora Ayres", birth:"Ayres", later:"Day", yrs:"1846-1924",
+      facts:[{t:"Old tree dates: 1846 to 1924.", ev:["tree"]}, {t:"Old tree gives her parents as James Ayres and Honor T. Dodd. Provisional.", ev:["tree"], s:"possible"}],
+      notes:["Separate profile from her daughter, Prothesa Edith Day. Verify the Ayres, Dodd and Toms links through parish registers."]},
+    {id:"james", name:"James", full:"James Ayres", birth:"Ayres", yrs:"1818-1846",
+      facts:[{t:"Old tree dates: 1818 to 1846.", ev:["tree"], s:"possible"}]},
+    {id:"honor", name:"Honor", full:"Honor T. Dodd", birth:"Dodd", later:"Ayres", yrs:"1817-1892",
+      facts:[{t:"Old tree dates: 1817 to 1892.", ev:["tree"], s:"possible"}, {t:"Old tree gives her mother as Ann Toms. Her father is unknown. Provisional.", ev:["tree"], s:"possible"}]},
+    {id:"ann", name:"Ann", full:"Ann Toms", birth:"Toms", yrs:"1781-1833",
+      facts:[{t:"Old tree dates: 1781 to 1833.", ev:["tree"], s:"possible"}, {t:"If the whole line holds, Ann is Carl's 5x great-grandmother and the earliest named ancestor found so far.", ev:["tree"], s:"possible"}]},
 
     /* Coral Clark's parents and the Hankins line */
-    {id:"george", name:"George", full:"George W. Clark", birth:"Clark",
+    {id:"george", name:"George", full:"George W. Clark", alt:"George W. Clarke (old tree and Jeremy's message)", birth:"Clark", yrs:"d. 1977",
       facts:[
-        {t:"Likely father of Coral Stella Clark. Jeremy called him Alan's father-in-law, and Carl also remembers him as Coral's dad.", by:"Jeremy and Carl", s:"likely"},
-        {t:"Appears with Stella G. Hankins on the same marriage index page, Oct to Dec 1934, Surrey North Eastern. GRO reference 2a / 126. The index spells it Clark. Jeremy's old message used Clarke.", by:"FreeBMD marriage index", s:"likely"},
-        {t:"Says George had served as Worshipful Master. May be the grandfather Jeremy meant when he said his dad and grandfather belonged to London lodges.", by:"Jeremy", s:"family"},
+        {t:"Likely father of Coral Stella Clark. Jeremy called him Alan's father-in-law, and Carl also remembers him as Coral's dad.", ev:["family","index"], by:"Jeremy and Carl", s:"likely"},
+        {t:"Appears with Stella G. Hankins on the same marriage index page, Oct to Dec 1934, Surrey North Eastern, GRO 2a / 126. The index spells it Clark.", ev:["index"], s:"likely"},
+        {t:"Old tree gives his death year as 1977. Middle name and birth year unknown.", ev:["tree"]},
+        {t:"Says George had served as Worshipful Master. May be the grandfather Jeremy meant when he said his dad and grandfather belonged to London lodges.", ev:["family"], by:"Jeremy", s:"unverified"},
         {t:"The Stage, 4 March 1920, page 17, mentions a George Clark being passed to the second degree. Not linked to this George W. Clark. Research lead only.", by:"The Stage", s:"unverified"},
-        {t:"Another possible owner of the Master Mason apron on this side of the family.", by:"Carl", s:"unverified"}
+        {t:"Another possible owner of the Master Mason apron on this side of the family.", ev:["family"], by:"Carl", s:"unverified"}
       ],
-      notes:["Full middle name unknown. Get the 1934 marriage certificate to check his full name, age, occupation and father's name."],
+      notes:["Get the 1934 marriage certificate (GRO 2a / 126) for his full name, age, occupation and father's name."],
       src:[{l:"FreeBMD marriage index", u:"https://www.freebmd.org.uk/cgi/search.pl?start=1920&type=Marriages&eq=4&end=1960&sq=1&given=Stella&surname=Hankins"}]},
-    {id:"stella", name:"Stella", full:"Stella Gertrude Hankins", birth:"Hankins", later:"Stella Clark, later Stella Wilcox",
+    {id:"stella", name:"Stella", full:"Stella Gertrude Hankins", birth:"Hankins", later:"Stella Clark, later Stella Wilcox", yrs:"1912-2009",
       facts:[
-        {t:"Became Stella Clark, then Stella Wilcox.", by:"Carl and family", s:"family"},
-        {t:"Carl remembers visiting Stella and Arthur at 66 St Anne's Road, Babbacombe.", by:"Carl"},
-        {t:"Carl remembers at least one other brother besides Charley, possibly a prisoner of war. Name and military history unknown.", by:"Carl", s:"family"}
+        {t:"Old tree dates: 1912 to 2009.", ev:["tree"]},
+        {t:"Became Stella Clark, then Stella Wilcox.", ev:["family"], by:"Carl and family"},
+        {t:"Carl remembers visiting Stella and Arthur at 66 St Anne's Road, Babbacombe.", ev:["family"], by:"Carl"},
+        {t:"Carl remembers at least one other brother besides Charley, possibly a prisoner of war. Name and military history unknown.", ev:["family"], by:"Carl"}
       ],
       notes:["Identify Stella's other brother and check the Hankins brothers' military records."],
       src:[{l:"FreeBMD marriage index", u:"https://www.freebmd.org.uk/cgi/search.pl?start=1920&type=Marriages&eq=4&end=1960&sq=1&given=Stella&surname=Hankins"}]},
     {id:"arthur", name:"Arthur", full:"Arthur Wilcox", rel:"Stella's later husband",
       facts:[
-        {t:"Wrote a book about a moon rocket. Carl has copies.", by:"Carl"},
-        {t:"Also wrote about family money. A catalogued title is Talking About Money: An Ordinary Family Discusses Everyday Problems.", by:"Book listing"},
-        {t:"Carl remembers Arthur may have been a professor.", by:"Carl", s:"unverified"}
+        {t:"Wrote a book about a moon rocket. Carl has copies.", ev:["family"], by:"Carl"},
+        {t:"Also wrote Talking About Money: An Ordinary Family Discusses Everyday Problems.", by:"Book listing"},
+        {t:"Carl remembers Arthur may have been a professor.", ev:["family"], by:"Carl", s:"unverified"}
       ],
       src:[{l:"Book listing", u:"https://www.goodreads.com/book/show/235548763-talking-about-money"}]},
     {id:"percy", name:"Percy", full:"Percy Samuel C. Hankins", b:"1887 (provisional match)", place:"Paddington",
       facts:[
-        {t:"Provisional birth match: Paddington, 1887.", by:"FreeBMD", s:"possible"},
-        {t:"Married Gertrude Constance Wells, registered Croydon 1908.", by:"Marriage index"},
-        {t:"Carl's great-great-grandfather. Earliest generation identified so far.", by:"Carl"}
+        {t:"Provisional birth match: Paddington, 1887.", ev:["index"], s:"possible"},
+        {t:"Married Gertrude Constance Wells, Croydon, Jul to Sep 1908, GRO 2a / 558.", ev:["index"]},
+        {t:"Carl's great-great-grandfather by the family's account. Earliest generation identified on this line.", ev:["family"]}
       ],
-      notes:["Verify the provisional birth entry before adding his parents."],
+      notes:["Verify the provisional birth entry before adding his parents. The 1908 marriage certificate (GRO 2a / 558) shows both fathers' names."],
       src:[{l:"Marriage index", u:"https://www.freebmd2.org.uk/6b188fdffc20a186ef115f2f/5fGRTkpTWalrEum3SrSa1Q/same_page_entries"}]},
     {id:"gertrude", name:"Gertrude", full:"Gertrude Constance Wells", birth:"Wells", b:"1884 (provisional match)", place:"Kensington",
       facts:[
-        {t:"Provisional birth match: Kensington, 1884.", by:"FreeBMD", s:"possible"},
-        {t:"Carl's great-great-grandmother. Earliest generation identified so far.", by:"Carl"}
+        {t:"Provisional birth match: Kensington, 1884.", ev:["index"], s:"possible"},
+        {t:"Carl's great-great-grandmother by the family's account. Earliest generation identified on this line.", ev:["family"]}
       ],
       notes:["Verify the provisional birth entry before adding her parents."],
       src:[{l:"Marriage index", u:"https://www.freebmd2.org.uk/6b188fdffc20a186ef115f2f/5fGRTkpTWalrEum3SrSa1Q/same_page_entries"}]},
-    {id:"charley", name:"Charley", full:"Charles Hankins", later:"Known as Charley",
-      facts:[{t:"Lost his legs in the war.", by:"Family", s:"family"}],
-      notes:["Carl remembers at least one other brother of Stella and Charley. See Stella."]},
+    {id:"charley", name:"Charley", full:"Charles Hankins", nick:"Charley",
+      facts:[{t:"Lost his legs in the war.", ev:["family"], by:"Family"}],
+      notes:["Carl remembers at least one other brother of Stella and Charley. See Stella. Check both brothers' military records."]},
 
-    /* Paternal Jones line */
-    {id:"john", name:"John", full:"John Jones"},
-    {id:"lillian", name:"Lillian", full:"Lillian", notes:["Maiden name unknown."]},
-    {id:"michael", name:"Michael", full:"Michael"},
-    {id:"pat", name:"Pat", full:"Pat"},
-    {id:"peter", name:"Peter", full:"Peter"},
-    {id:"linda", name:"Linda", full:"Linda"},
-    {id:"janet", name:"Janet", full:"Janet"},
-    {id:"david_j", name:"David", full:"David", rel:"Carl's cousin (Jones family)"},
-    {id:"susan", name:"Susan", full:"Susan", facts:[{t:"Has three sons. Names unknown.", by:"Family", s:"family"}]},
-    {id:"lisa", name:"Lisa", full:"Lisa", facts:[{t:"Has one daughter and one son. Names unknown.", by:"Family", s:"family"}]},
-    {id:"andrew", name:"Andrew", full:"Andrew", rel:"Lawrence's cousin",
-      notes:["Exact line connecting Andrew to Lawrence is unknown, so he is not yet placed on the tree."]},
-    {id:"kerryanne", name:"Kerry-Anne", full:"Kerry-Anne", notes:["May be Andrew's daughter. Provisional."]},
+    /* Lilian's parents */
+    {id:"reginald", name:"Reginald", full:"Reginald V. Tremlett", birth:"Tremlett", yrs:"1901-1960",
+      facts:[{t:"Old tree dates: 1901 to 1960.", ev:["tree"]}, {t:"Married Eleanor E. Brown, Newton Abbot, Apr to Jun 1924, GRO 5b / 344.", ev:["index"]}]},
+    {id:"eleanor", name:"Eleanor", full:"Eleanor E. Brown", birth:"Brown", later:"Tremlett", yrs:"b. 1905",
+      facts:[{t:"Old tree birth year: 1905.", ev:["tree"]}, {t:"Lilian's birth index gives mother's maiden name Brown, which fits.", ev:["index"], s:"likely"}]},
 
     /* Caley's Griffin and Adams family */
-    {id:"robin", name:"Robin", full:"Robin Griffin", facts:[{t:"The family is associated with King's Lynn.", by:"Carl"}]},
-    {id:"eileen", name:"Eileen", full:"Eileen Griffin", birth:"Adams", later:"Griffin",
-      facts:[{t:"Married name Griffin, maiden surname Adams.", by:"Carl"}]},
-    {id:"aaron", name:"Aaron", full:"Aaron"},
-    {id:"wayne", name:"Wayne", full:"Wayne"},
-    {id:"kerry", name:"Kerry", full:"Kerry", rel:"Caley's sister"}
+    {id:"robin", name:"Robin", full:"Robin Griffin", living:true, facts:[{t:"The family is associated with King's Lynn.", ev:["family"], by:"Carl"}]},
+    {id:"eileen", name:"Eileen", full:"Eileen Griffin", birth:"Adams", later:"Griffin", living:true,
+      facts:[{t:"Married name Griffin, maiden surname Adams.", ev:["family"], by:"Carl"}]},
+    {id:"aaron", name:"Aaron", full:"Aaron", living:true},
+    {id:"wayne", name:"Wayne", full:"Wayne", living:true},
+    {id:"kerry", name:"Kerry", full:"Kerry", rel:"Caley's sister", living:true}
   ],
   families: [
-    {id:"f1", a:"lawrence", b:"trudi", kids:[{id:"carl"},{id:"stuart"}]},
+    {id:"f1", a:"lawrence", b:"trudi", kids:[{id:"carl", ev:["family","tree"]},{id:"stuart", ev:["family","tree"]}]},
     {id:"f2", a:"stuart", b:"jennifer", kids:[{id:"austin"},{id:"parker"}]},
-    {id:"f3", a:"carl", b:"caley", kids:[{id:"ben"},{id:"jessica"}]},
-    {id:"f4", a:"carl", b:"jen", kids:[{id:"bryony"}]},
+    {id:"f3", a:"carl", b:"caley", kids:[{id:"ben", ev:["family","tree"]},{id:"jessica", ev:["family","tree"]}]},
+    {id:"f4", a:"carl", b:"jen", kids:[{id:"bryony", ev:["family"]}]},
     {id:"f5", a:"robin", b:"eileen", kids:[{id:"caley"},{id:"aaron"},{id:"wayne"},{id:"kerry"}]},
-    {id:"f6", a:"alan", b:"coral", date:"Married Ilford, 1955 (marriage index)", kids:[{id:"trudi"},{id:"jeremy"}]},
+    {id:"f6", a:"alan", b:"coral", reg:{q:"1955", place:"Ilford"}, ev:["index"], kids:[{id:"trudi", ev:["family"]},{id:"jeremy", ev:["family","tree"]}]},
     {id:"f7", a:"jeremy", b:"michaela", kids:[{id:"daniel"},{id:"amy"}]},
     {id:"f8", a:"jeremy", b:"danuta", kids:[{id:"alicja"}]},
-    {id:"f9", a:"albert", b:"elsie", st:"likely", date:"Married Jan to Mar 1926, Romford. GRO 4a / 693", kids:[{id:"alan", s:"likely"},{id:"david_n", s:"likely"}]},
+    {id:"f9", a:"albert", b:"elsie", st:"likely", reg:{q:"Jan to Mar 1926", place:"Romford", gro:"4a / 693"}, ev:["index","family"],
+      kids:[{id:"alan", s:"likely", ev:["index","family"]},{id:"david_n", s:"likely", ev:["index"]}]},
     {id:"f10", a:"david_n", b:"colleen", kids:[]},
-    {id:"f11", a:"george", b:"stella", st:"likely", date:"Marriage index Oct to Dec 1934, Surrey North Eastern. GRO 2a / 126", kids:[{id:"coral", s:"likely"}]},
-    {id:"f12", a:"stella", b:"arthur", date:"Later marriage", kids:[]},
-    {id:"f13", a:"percy", b:"gertrude", date:"Married Croydon, 1908 (marriage index)", kids:[{id:"stella"},{id:"charley"}]},
-    {id:"f14", a:"john", b:"lillian", kids:[{id:"lawrence"},{id:"michael"},{id:"peter"},{id:"linda"},{id:"janet"}]},
+    {id:"f11", a:"george", b:"stella", st:"likely", reg:{q:"Oct to Dec 1934", place:"Surrey North Eastern", gro:"2a / 126"}, ev:["index","family"],
+      kids:[{id:"coral", s:"likely", ev:["family","index"]}]},
+    {id:"f12", a:"stella", b:"arthur", kids:[]},
+    {id:"f13", a:"percy", b:"gertrude", reg:{q:"Jul to Sep 1908", place:"Croydon", gro:"2a / 558"}, ev:["index","family"],
+      kids:[{id:"stella", ev:["family"]},{id:"charley", ev:["family"]}]},
+    {id:"f14", a:"john", b:"lilian", reg:{q:"Oct to Dec 1946", place:"Newton Abbot", gro:"7a / 1159"}, ev:["index"],
+      kids:[{id:"lawrence", ev:["family"]},{id:"michael"},{id:"peter"},{id:"linda"},{id:"janet"}]},
     {id:"f15", a:"michael", b:"pat", kids:[{id:"david_j"},{id:"susan"},{id:"lisa"}]},
-    {id:"f16", a:"andrew", kids:[{id:"kerryanne", s:"possible"}]}
+    {id:"f16", a:"andrew", kids:[{id:"kerryanne", s:"possible"}]},
+    {id:"f17", a:"harriett", kids:[{id:"john", s:"possible", ev:["tree"]}]},
+    {id:"f18", a:"reginald", b:"eleanor", reg:{q:"Apr to Jun 1924", place:"Newton Abbot", gro:"5b / 344"}, ev:["index","tree"],
+      kids:[{id:"lilian", s:"likely", ev:["tree","index"]}]},
+    {id:"f19", a:"henry", b:"edith", st:"likely", reg:{q:"Jul to Sep 1899", place:"Stepney", gro:"1c / 660"}, ev:["index","tree"],
+      kids:[{id:"elsie", s:"possible", ev:["tree"]}]},
+    {id:"f20", a:"alfred", b:"honora", st:"likely", reg:{q:"Jan to Mar 1870", place:"Poplar", gro:"1c / 878"}, ev:["index","tree"],
+      kids:[{id:"edith", s:"likely", ev:["tree","index"]}]},
+    {id:"f21", a:"james", b:"honor", st:"possible", ev:["tree"], kids:[{id:"honora", s:"possible", ev:["tree"]}]},
+    {id:"f22", a:"ann", kids:[{id:"honor", s:"possible", ev:["tree"]}]}
   ],
   research: [
-    "Get George and Stella's 1934 marriage certificate to check George's full name, age, occupation and father's name.",
-    "Get Albert and Elsie's 1926 marriage certificate to check ages and fathers' names, and to tell the two Elsie birth entries apart.",
-    "Ask Jeremy for Alan's and George's lodge names or numbers, and whether he recognises the apron.",
-    "Verify the provisional birth entries for Percy and Gertrude before adding their parents.",
-    "Identify Stella's other brother and check the Hankins brothers' military records."
+    "Check Elsie's 1900 Romford birth record, GRO 4a / 551, for Henry James Scotten and Prothesa Edith Day. This is the key link to the older maternal line.",
+    "Check John and Lilian's 1946 marriage certificate, GRO 7a / 1159, for John's full name and both fathers' names.",
+    "Check George and Stella's 1934 marriage certificate, GRO 2a / 126, for George's full name, age, occupation and father.",
+    "Check Percy and Gertrude's 1908 marriage certificate, GRO 2a / 558, for both fathers' names.",
+    "Verify the Ayres, Dodd and Toms links through parish registers, and identify Stella's other brother.",
+    "Ask Jeremy for Alan's and George's lodge names or numbers, and whether he recognises the apron."
   ]
 };
