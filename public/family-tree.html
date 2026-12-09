@@ -49,6 +49,7 @@
 .ev.index{background:var(--greenbg);color:var(--green)}
 .ev.family{background:rgba(255,255,255,.09);color:#cfd6df}
 .ev.tree{background:rgba(120,170,255,.16);color:#9ec1ff}
+.ev.parish{background:rgba(255,190,120,.16);color:#ffc890}
 .ev.census{background:rgba(190,150,255,.16);color:#d2b4ff}
 .pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:1px;background:var(--amberbg);color:var(--amber)}
 .pill.unv{background:var(--redbg);color:var(--red)}
@@ -125,7 +126,7 @@
     <div class="pan" id="pan"><div class="stage" id="stage"></div></div>
     <p class="hint">Ancestors run to the right with their brothers and sisters. Partners and children run to the left. Drag to move, pinch or use + and − to zoom, tap a person for their card.</p>
     <p class="legend"><span><i></i>Settled</span><span><i class="d"></i>Likely or possible</span><span><i style="border-top:2px dotted var(--muted)"></i>Four or more generations back, unconfirmed</span></p>
-    <p class="legend"><span class="ev index">Civil registration index</span><span class="ev census">Census transcription</span><span class="ev family">Family recollection</span><span class="ev tree">Old Ancestry tree</span></p>
+    <p class="legend"><span class="ev index">Civil registration index</span><span class="ev census">Census transcription</span><span class="ev parish">Parish transcription</span><span class="ev family">Family recollection</span><span class="ev tree">Old Ancestry tree</span></p>
     <p class="hint">An index entry shows a registration exists. It does not prove every relationship the old tree suggests. Dates and places for living relatives are hidden.</p>
   </section>
 
@@ -156,7 +157,7 @@
   var ovP = {}, ovF = {}, logs = [];
   var canEdit = false, rootSel = F.root, EDITOR = "Carl";
   var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var EVL = {index:"Civil registration index", census:"Census transcription", family:"Family recollection", tree:"Old Ancestry tree"};
+  var EVL = {index:"Civil registration index", census:"Census transcription", parish:"Parish transcription", family:"Family recollection", tree:"Old Ancestry tree"};
   function $(i){ return document.getElementById(i); }
   function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -388,7 +389,7 @@
         r += '<dt>Born</dt><dd>'+esc(p.b)+'</dd>';
         if (/^\d{1,2} [A-Za-z]+ \d{4}$/.test(p.b) && !p.d){
           var m = p.b.split(" "), d = new Date(Number(m[2]), MON.indexOf(m[1]), Number(m[0])), t = H.today(), a = t.getFullYear() - d.getFullYear();
-          if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--; r += '<dt>Age</dt><dd>'+a+'</dd>';
+          if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--; if (a < 105 && p.living) r += '<dt>Age</dt><dd>'+a+'</dd>';
         }
       }
       if (p.breg) r += '<dt>Birth registered</dt><dd>'+esc(regText(p.breg))+(p.breg.note ? '<span class="by">'+esc(p.breg.note)+'</span>' : '')+'<span class="by">'+evc(p.breg.ev)+'</span></dd>';
@@ -418,7 +419,7 @@
       if (kids.length) h += '<div class="rc" style="margin-top:6px">'+kids.map(function(k){ return rc(k.id, k.s); }).join("")+'</div>';
     });
     if (p.facts && p.facts.length) h += '<h3>Life details</h3><ul>' + p.facts.map(function(f){
-      return '<li>'+esc(f.t)+pill(f.s)+((f.ev && f.ev.length) || f.by ? '<span class="by">'+evc(f.ev)+(f.by ? 'Source: '+esc(f.by) : '')+'</span>' : '')+'</li>';
+      return '<li>'+esc(f.t)+pill(f.s)+((f.ev && f.ev.length) || f.by || f.u ? '<span class="by">'+evc(f.ev)+(f.by ? 'Source: '+esc(f.by) : '')+(f.u && /^https?:\/\//i.test(f.u) ? ' <a href="'+esc(f.u)+'" target="_blank" rel="noopener noreferrer">Open source</a>' : '')+'</span>' : '')+'</li>';
     }).join("") + '</ul>';
     if (p.notes && p.notes.length) h += p.notes.map(function(n){ return '<div class="note">'+esc(n)+'</div>'; }).join("");
     if (p.src && p.src.length) h += '<h3>Sources</h3><ul>' + p.src.map(function(s){ return '<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.l)+' ↗</a></li>'; }).join("") + '</ul>';
@@ -430,14 +431,15 @@
   function closeCard(){ $("sheet").hidden = true; document.querySelectorAll(".pn.sel").forEach(function(n){ n.classList.remove("sel"); }); }
 
   /* ---------- Editing ---------- */
-  function evBox(name, ev){ return '<div class="evr">' + ["index","census","family","tree"].map(function(e){ return '<label><input type="checkbox" data-ev="'+name+'" value="'+e+'"'+((ev || []).indexOf(e) > -1 ? " checked" : "")+'>'+EVL[e]+'</label>'; }).join("") + '</div>'; }
+  function evBox(name, ev){ return '<div class="evr">' + ["index","census","parish","family","tree"].map(function(e){ return '<label><input type="checkbox" data-ev="'+name+'" value="'+e+'"'+((ev || []).indexOf(e) > -1 ? " checked" : "")+'>'+EVL[e]+'</label>'; }).join("") + '</div>'; }
   function stSel(name, v){ return '<select name="'+name+'"><option value="">Settled (I know this is right)</option><option value="likely"'+(v === "likely" ? " selected" : "")+'>Likely</option><option value="possible"'+(v === "possible" ? " selected" : "")+'>Possible</option></select>'; }
   function factRow(f){
     f = f || {};
     return '<div class="fact"><label>What is known</label><textarea data-f="t">'+esc(f.t || "")+'</textarea>'
-      + '<div class="evr">'+["index","census","family","tree"].map(function(e){ return '<label><input type="checkbox" data-f="ev" value="'+e+'"'+((f.ev || []).indexOf(e) > -1 ? " checked" : "")+'>'+EVL[e]+'</label>'; }).join("")+'</div>'
+      + '<div class="evr">'+["index","census","parish","family","tree"].map(function(e){ return '<label><input type="checkbox" data-f="ev" value="'+e+'"'+((f.ev || []).indexOf(e) > -1 ? " checked" : "")+'>'+EVL[e]+'</label>'; }).join("")+'</div>'
       + '<div class="two"><div><label>How sure</label><select data-f="s"><option value="">Settled</option><option value="likely"'+(f.s === "likely" ? " selected" : "")+'>Likely</option><option value="possible"'+(f.s === "possible" ? " selected" : "")+'>Possible</option><option value="unverified"'+(f.s === "unverified" ? " selected" : "")+'>Unverified</option></select></div>'
       + '<div><label>Who says so</label><input data-f="by" value="'+esc(f.by || "")+'"></div></div>'
+      + '<label>Source link (optional, web address)</label><input data-f="u" placeholder="https://" value="'+esc(f.u || "")+'">'
       + '<button type="button" class="ghost" data-rmfact="1" style="margin-top:8px">Remove this</button></div>';
   }
   function openEdit(id){
@@ -472,7 +474,7 @@
     b.forEach(function(y){ if (!a.some(function(x){ return x.t === y.t; })) out.push({f:"Added detail", from:"", to:factSummary(y)}); });
     return out;
   }
-  function checked(root, name){ return ["index","census","family","tree"].filter(function(e){ var c = root.querySelector('input[data-ev="'+name+'"][value="'+e+'"]'); return c && c.checked; }); }
+  function checked(root, name){ return ["index","census","parish","family","tree"].filter(function(e){ var c = root.querySelector('input[data-ev="'+name+'"][value="'+e+'"]'); return c && c.checked; }); }
   function submitEdit(id){
     var sh = $("sheet"), root = sh.querySelector(".frm"), old = P[id], np = clone(old), changes = [], saves = [];
     function g(n){ return root.querySelector('[name="'+n+'"]'); }
@@ -488,7 +490,7 @@
     root.querySelectorAll(".fact").forEach(function(row){
       var t = row.querySelector('[data-f="t"]').value.trim(); if (!t) return;
       var f = {t:t}, ev = []; row.querySelectorAll('[data-f="ev"]').forEach(function(c){ if (c.checked) ev.push(c.value); });
-      if (ev.length) f.ev = ev; var by = row.querySelector('[data-f="by"]').value.trim(); if (by) f.by = by; var s = row.querySelector('[data-f="s"]').value; if (s) f.s = s;
+      if (ev.length) f.ev = ev; var by = row.querySelector('[data-f="by"]').value.trim(); if (by) f.by = by; var u = row.querySelector('[data-f="u"]'); u = u ? u.value.trim() : ''; if (/^https?:\/\//i.test(u)) f.u = u; var s = row.querySelector('[data-f="s"]').value; if (s) f.s = s;
       facts.push(f);
     });
     if (facts.length) np.facts = facts; else delete np.facts;
