@@ -96,8 +96,10 @@ window.FAMILY = {
     /* Maternal grandparents and their children */
     {id:"alan", name:"Alan", full:"Alan John Nott", alt:"Alan J. Nott (indexes)", yrs:"1928-1986",
       breg:{q:"Jul to Sep 1928", place:"Romford", gro:"4a / 788", note:"Mother's maiden name Scotten", ev:["index"]},
+      dreg:{q:"Jan to Mar 1986", place:"Huntingdon", gro:"Reg district 9, entry 939", note:"Alan John Nott, born 31 May 1928. From 1984 FreeBMD shows full date of birth.", ev:["index"]},
       facts:[
         {t:"Old tree dates: 1928 to 1986.", ev:["tree"]},
+        {t:"FreeBMD death check (10 Dec 2026): Alan John Nott, born 31 May 1928, died Huntingdon, Jan to Mar 1986. The name and 1928 birth year match the old tree dates. The Romford birth index says Jul to Sep 1928, so a 31 May birth registered late is plausible but unchecked. Treat as a candidate until a certificate confirms.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"Married Coral S. Clark in Ilford in 1955.", ev:["index"]},
         {t:"Named with Coral as the new management of the Thatched Tavern, Maidencombe, Devon (opening 29 March 1972). Also named at the pub in April 1973 and April 1974.", by:"Herald Express adverts"},
         {t:"Worshipful Master of a London lodge. Lodge name and number unknown. A Devon lodge membership is not verified.", ev:["family"], by:"Jeremy Nott", s:"unverified"}
@@ -109,7 +111,10 @@ window.FAMILY = {
         {t:"Old tree dates: 1935 to 2015.", ev:["tree"]},
         {t:"Married Alan J. Nott in Ilford in 1955.", ev:["index"]},
         {t:"Named with Alan as the new management of the Thatched Tavern, Maidencombe, Devon (opening 29 March 1972).", by:"Herald Express adverts"},
-        {t:"Parents are likely George W. Clark and Stella Gertrude Hankins.", ev:["index","family"], s:"likely"}
+        {t:"Parents are likely George W. Clark and Stella Gertrude Hankins.", ev:["index","family"], s:"likely"},
+        {t:"FreeBMD birth check (10 Dec 2026): Coral Clark, Fulham, Jan to Mar 1935, GRO 1a / 319, mother's maiden name Hankins. The only Coral Clark born in 1935. This supports Stella Hankins as her mother. The father is not shown in the birth index.", ev:["index"], s:"likely", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
+        {t:"FreeBMD marriage index: Alan J Nott and Clark, Ilford, Jan to Mar 1955, GRO 5a / 880.", ev:["index"], by:"FreeBMD, searched by Claude (10 Dec 2026)"},
+        {t:"FreeBMD death check (10 Dec 2026): not found. 2015 is beyond FreeBMD's coverage.", ev:["index"], by:"FreeBMD, searched by Claude (10 Dec 2026)"}
       ],
       src:[{l:"Herald Express archive", u:"https://www.britishnewspaperarchive.com/search-newspapers/results?names=Alan+Nott&newspaper=torbay+express+and+south+devon+echo&sid=119"}]},
     {id:"jeremy", name:"Jeremy", full:"Jeremy S. Nott", rel:"Maternal uncle", b:"1960", living:true,
@@ -140,6 +145,7 @@ window.FAMILY = {
         {t:"Old tree birth year: 1898.", ev:["tree"]},
         {t:"Likely father of Alan and David. Married Elsie W. Scotten, Jan to Mar 1926, Romford, GRO 4a / 693.", ev:["index"], s:"likely"},
         {t:"Full middle name unverified.", ev:["tree"], s:"unverified"},
+        {t:"FreeBMD death check (10 Dec 2026): Albert E Nott, age 60, Braintree, Oct to Dec 1958, GRO 4a / 342. Age 60 gives a birth about 1898, and Braintree is where his wife's mother died in 1955. Name, initial and age match only, so treat it as a candidate. Other Albert E Nott deaths (Bristol 1942 age 76, Bristol 1967 age 80) are too old.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"Carl believes his Master Mason apron belonged to Albert. Not confirmed. Albert's Masonic membership and lodge are unverified.", ev:["family"], by:"Carl", s:"unverified"}
       ],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
@@ -149,17 +155,20 @@ window.FAMILY = {
         {t:"Old tree dates: 1900 to 1998.", ev:["tree"]},
         {t:"Leading birth candidate: Elsie Winifred Scotten, Romford, Jul to Sep 1900, GRO 4a / 551.", ev:["index"], s:"likely"},
         {t:"Alternative candidate: Elsie Winifred Scotten, West Ham, Apr to Jun 1909, GRO 4a / 392.", ev:["index"], s:"possible"},
-        {t:"Old tree gives her parents as Henry James Scotten and Prothesa Edith Day.", ev:["tree"], s:"possible"}
+        {t:"Old tree gives her parents as Henry James Scotten and Prothesa Edith Day.", ev:["tree"], s:"possible"},
+        {t:"FreeBMD marriage check (10 Dec 2026): Elsie W Scotten and Albert E Nott are on the same Romford marriage index page, Jan to Mar 1926, GRO 4a / 693. After that she would be indexed as Elsie W Nott.", ev:["index"], s:"likely", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
+        {t:"FreeBMD death check (10 Dec 2026): no death can be found for her. The old tree gives 1998, which is after the years FreeBMD covers well, and a search under Elsie W Nott returned nothing. Her death needs the GRO death index or a certificate. No entry is claimed.", ev:["index"], by:"FreeBMD, searched by Claude (10 Dec 2026)"}
       ],
       notes:["Key link to the older maternal line. Check the 1900 Romford birth record, GRO 4a / 551, for Henry James Scotten and Prothesa Edith Day. Keep both birth candidates until then."],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
-    {id:"henry", name:"Henry", full:"Henry James Scotten", birth:"Scotten", yrs:"b. 1870", breg:{q:"Apr to Jun 1870", place:"Stepney", gro:"1C / 494, Occasional Copy A", note:"Official GRO Online Birth Index. Order the certificate with this reference. FreeBMD gives page 495 for the same registration, so the two sources differ by one page. Both are kept.", ev:["index"]},
+    {id:"henry", name:"Henry", full:"Henry James Scotten", birth:"Scotten", yrs:"b. 1870", dreg:{q:"Apr to Jun 1965", place:"Chelmsford", gro:"4a / 509", note:"Possible entry: Henry J Scotten, age 95. Name, middle initial and age all fit a 1870 birth. Not confirmed.", ev:["index"]}, breg:{q:"Apr to Jun 1870", place:"Stepney", gro:"1C / 494, Occasional Copy A", note:"Official GRO Online Birth Index. Order the certificate with this reference. FreeBMD gives page 495 for the same registration, so the two sources differ by one page. Both are kept.", ev:["index"]},
       facts:[{t:"Official GRO Online Birth Index: Henry James Scotten, Stepney, Apr to Jun 1870, volume 1C, page 494, Occasional Copy A. Mother's maiden surname indexed as DODSHOM.", ev:["index"], by:"GRO Online Birth Index (screenshot of the search result, from Carl)"},
         {t:"FreeBMD gives the same registration as GRO 1c / 495. Page discrepancy noted. Use 1C / 494, Occasional Copy A when ordering from the GRO.", ev:["index"], by:"FreeBMD"},
         {t:"FreeBMD check (9 Dec 2026): the only Henry James Scotten birth indexed from Mar to Dec 1870 is Stepney, Jun 1870, 1c 495. Other Scotten births that year: Charlotte Jane (Poplar), Henry Edward (Shoreditch) and William Charles (Mile End).", ev:["index"], by:"FreeBMD, searched by Claude in Carl's browser"},
         {t:"Strong evidence that his mother was Catherine Dodshon: the birth index gives her maiden surname as Dodshom, a spelling variant. Charles Scotten is still only his likely father. The full birth entry or another record naming him is needed to verify that.", ev:["index","tree"], s:"likely"},
         {t:"Old tree birth year: 1870.", ev:["tree"]},
-        {t:"Old Ancestry export gives birth 25 June 1870 at Limehouse and names Charles Scotten and Catherine Dodshon as parents. The father link stays provisional until the full Stepney birth entry is checked.", ev:["tree"], s:"possible"}, {t:"Married Prothesa Edith Day, Stepney, Jul to Sep 1899, GRO 1c / 660.", ev:["index"], s:"likely"}]},
+        {t:"Old Ancestry export gives birth 25 June 1870 at Limehouse and names Charles Scotten and Catherine Dodshon as parents. The father link stays provisional until the full Stepney birth entry is checked.", ev:["tree"], s:"possible"}, {t:"Married Prothesa Edith Day, Stepney, Jul to Sep 1899, GRO 1c / 660.", ev:["index"], s:"likely"},
+        {t:"FreeBMD death check (10 Dec 2026): Henry J Scotten, age 95, Chelmsford, Apr to Jun 1965, GRO 4a / 509. Age 95 in 1965 gives a birth about 1870, and Chelmsford is in Essex near Braintree, where his wife died in 1955. Name, initial and age match only, so treat it as a candidate. The only other Henry Scotten death indexed from 1900 to 1960 is Henry E, age 77, Southend, 1947, which does not fit.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"}]},
     {id:"edith", name:"Prothesa Edith", full:"Prothesa Edith Day", birth:"Day", later:"Scotten", yrs:"1876-1955 (old tree)",
       breg:{q:"Oct to Dec 1875", place:"Poplar", gro:"1c / 709", ev:["index"]},
       dreg:{q:"Oct to Dec 1955", place:"Braintree", gro:"4a / 336", note:"Matching death entry for Prothesa E. Scotten, age 80, which fits a 1875 birth", ev:["index"]},
@@ -219,6 +228,7 @@ window.FAMILY = {
         {t:"Likely father of Coral Stella Clark. Jeremy called him Alan's father-in-law, and Carl also remembers him as Coral's dad.", ev:["family","index"], by:"Jeremy and Carl", s:"likely"},
         {t:"Appears with Stella G. Hankins on the same marriage index page, Oct to Dec 1934, Surrey North Eastern, GRO 2a / 126. The index spells it Clark.", ev:["index"], s:"likely"},
         {t:"Old tree gives his death year as 1977. Middle name and birth year unknown.", ev:["tree"]},
+        {t:"FreeBMD death check (10 Dec 2026): George William Clark, born 12 Feb 1885, died Torbay, Jan to Mar 1977. Torbay fits the Devon link, since Stella lived at Babbacombe, and 1977 matches the old tree. Another George William Clark (with extra initials, born 1900) died in Surrey North West in Jul to Sep 1977. Name and year match only, so treat the Torbay entry as a candidate. A 1885 birth would make him 49 at the 1934 marriage.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"Says George had served as Worshipful Master. May be the grandfather Jeremy meant when he said his dad and grandfather belonged to London lodges.", ev:["family"], by:"Jeremy", s:"unverified"},
         {t:"The Stage, 4 March 1920, page 17, mentions a George Clark being passed to the second degree. Not linked to this George W. Clark. Research lead only.", by:"The Stage", s:"unverified"},
         {t:"Another possible owner of the Master Mason apron on this side of the family.", ev:["family"], by:"Carl", s:"unverified"}
@@ -229,6 +239,8 @@ window.FAMILY = {
       facts:[
         {t:"Old tree dates: 1912 to 2009.", ev:["tree"]},
         {t:"Became Stella Clark, then Stella Wilcox.", ev:["family"], by:"Carl and family"},
+        {t:"FreeBMD birth check (10 Dec 2026): Stella G Hankins, Fulham, Jan to Mar 1912, GRO 1a / 552, mother's maiden name Wells. This matches Percy Hankins and Gertrude Wells as her parents, and the year matches the old tree. Likely, not confirmed.", ev:["index"], s:"likely", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
+        {t:"FreeBMD death check (10 Dec 2026): not found. 2009 is beyond FreeBMD's coverage, and the Wilcox marriage was not searched.", ev:["index"], by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"Carl remembers visiting Stella and Arthur at 66 St Anne's Road, Babbacombe.", ev:["family"], by:"Carl"},
         {t:"Carl remembers at least one other brother besides Charley, possibly a prisoner of war. Name and military history unknown.", ev:["family"], by:"Carl"}
       ],
