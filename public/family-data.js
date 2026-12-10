@@ -66,6 +66,7 @@ window.FAMILY = {
     /* Paternal Jones line */
     {id:"john", name:"John", full:"John J. Jones", nick:"Jack", alt:"Jack J J Jones (old tree)", yrs:"1919-1968",
       facts:[
+        {t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Jack, John Joseph Jones, was born in Yorkshire and worked at Sentrax Engineering in Newton Abbot testing boilers. Sentrax is probably Centrax, the Newton Abbot gas turbine firm founded in 1946, and Grace's Guide lists boilers among its products in 1961. That fits both the trade and the Newton Abbot marriage, but it is not confirmed. Joseph is new: the marriage index only has the initial J. He was fostered as a child by a foster mother surnamed Timmins, with two Timmins foster brothers, Raymond and one whose name Carl's dad does not know. If he was fostered, the old tree's mother Harriett Jones may be his birth mother. All unverified. A free FreeBMD search for a John Joseph Jones birth in 1918 to 1920 was not conclusive, because the name is too common without a birth district or mother's maiden name.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"},
         {t:"Marriage index entry names him John J. Jones. The old tree calls him Jack J J Jones. Carl remembers him as John. Full middle names unknown.", ev:["index","tree","family"]},
         {t:"Old tree dates: 1919 to 1968.", ev:["tree"]},
         {t:"Old tree names his mother as Harriett Jones, born around 1876. Provisional. His father is unknown.", ev:["tree"], s:"possible"}
@@ -74,10 +75,15 @@ window.FAMILY = {
     {id:"lilian", name:"Lilian", full:"Lilian F. Tremlett", birth:"Tremlett", alt:"Lillian F. Tremlett (old tree)", yrs:"1926-1998",
       breg:{q:"Apr to Jun 1926", place:"Newton Abbot", gro:"5b / 190", note:"Mother's maiden name Brown", ev:["index"]},
       facts:[
+        {t:"Family recollection (10 Dec 2026, Carl's dad via Carl): his mother was Lillian Freda Tremlett, possibly spelled Tremlet with one t, born in Devon. Freda is new, as the indexes show only F. Her mother was Nell, known as Nanny Nell or Nelly, which matches Eleanor on the tree. Her father, Carl's dad thinks, was George. Unverified. FreeBMD finds no Lillian Tremlett, only the Lilian spelling already on the tree, so use Lilian when searching.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"},
         {t:"The birth and marriage indexes spell her first name Lilian. The old tree has Lillian.", ev:["index","tree"]},
         {t:"Old tree dates: 1926 to 1998.", ev:["tree"]},
         {t:"Married John J. Jones, Newton Abbot, Oct to Dec 1946, GRO 7a / 1159.", ev:["index"]}
       ]},
+    {id:"timmins_f", name:"Mrs Timmins", full:"Mrs Timmins (foster mother)", rel:"Foster mother of Jack Jones (Carl's dad)",
+      facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Jack, John Joseph Jones, was fostered by a Mrs Timmins. First name, dates and place are unknown, so none are shown. She had two sons, Raymond and one whose name is not known. Unverified. FreeBMD has too many Timmins births to match without a district, so where she lived is the key to finding her.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
+    {id:"raymond_t", name:"Raymond", full:"Raymond Timmins", living:true, rel:"Foster brother of Jack Jones (Carl's dad)",
+      facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Raymond Timmins was a foster brother of Jack Jones. He may be living, so no dates are shown. Unverified.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
     {id:"harriett", name:"Harriett", full:"Harriett Jones", yrs:"b. about 1876",
       facts:[{t:"Named in the old tree as John's mother. Provisional link. Her husband is unknown.", ev:["tree"], s:"possible"},
         {t:"Old export tentatively links her to William Jones (born about 1842, Deighton) and Mary Ann Jones (born about 1857, Sheffield). Unverified.", ev:["tree"], s:"possible"}]},
@@ -366,9 +372,11 @@ window.FAMILY = {
 
     /* Lilian's parents */
     {id:"reginald", name:"Reginald", full:"Reginald V. Tremlett", birth:"Tremlett", yrs:"1901-1960",
-      facts:[{t:"Old tree dates: 1901 to 1960.", ev:["tree"]}, {t:"Married Eleanor E. Brown, Newton Abbot, Apr to Jun 1924, GRO 5b / 344.", ev:["index"]}]},
+      facts:[
+        {t:"Carl's dad thinks Nell's husband was George, not Reginald. The 1924 Newton Abbot marriage index gives Reginald V. Tremlett and Eleanor E. Brown. Unresolved. See Eleanor.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"},{t:"Old tree dates: 1901 to 1960.", ev:["tree"]}, {t:"Married Eleanor E. Brown, Newton Abbot, Apr to Jun 1924, GRO 5b / 344.", ev:["index"]}]},
     {id:"eleanor", name:"Eleanor", full:"Eleanor E. Brown", birth:"Brown", later:"Tremlett", yrs:"b. 1905",
-      facts:[{t:"Old tree birth year: 1905.", ev:["tree"]}, {t:"Lilian's birth index gives mother's maiden name Brown, which fits.", ev:["index"], s:"likely"}]},
+      facts:[
+        {t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Lilian's mother was called Nell, Nanny Nell or Nelly. Nell is a usual short form of Eleanor, so this probably fits. CONFLICT, not resolved: Carl's dad thinks her husband was George, but the 1924 Newton Abbot marriage index puts her with Reginald V. Tremlett. George may be a second husband, a mix-up, or another name for Reginald.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"},{t:"Old tree birth year: 1905.", ev:["tree"]}, {t:"Lilian's birth index gives mother's maiden name Brown, which fits.", ev:["index"], s:"likely"}]},
 
     /* Caley's Griffin and Adams family */
     {id:"robin", name:"Robin", full:"Robin Griffin", living:true, facts:[{t:"The family is associated with King's Lynn.", ev:["family"], by:"Carl"}]},
@@ -515,6 +523,7 @@ window.FAMILY = {
       kids:[{id:"stella", ev:["family"]},{id:"charley", ev:["family"]},{id:"donald", s:"likely", ev:["index","family"]},{id:"sam", s:"likely", ev:["tree","family"]},{id:"joan_h", s:"possible", ev:["family","tree"]},{id:"muriel_h", s:"possible", ev:["family"]},{id:"pauline_h", s:"possible", ev:["family","index"]}]},
     {id:"f36", a:"donald", kids:[{id:"keith", s:"possible", ev:["family"]}]},
     {id:"f35", a:"peter_s", b:"joan_h", st:"possible", reg:{q:"Jul to Sep 1938", place:"Poole", gro:"5a / 885"}, rel:"Index shows Joan Hankins marrying a Sanson at Poole in 1938. Carl says her husband was Peter Sampson.", ev:["index","family"], kids:[{id:"cedric", s:"possible", ev:["family"]}]},
+    {id:"f37", a:"timmins_f", kids:[{id:"raymond_t", s:"unverified", ev:["family"]}]},
     {id:"f14", a:"john", b:"lilian", reg:{q:"Oct to Dec 1946", place:"Newton Abbot", gro:"7a / 1159"}, ev:["index"],
       kids:[{id:"lawrence", ev:["family"]},{id:"michael"},{id:"peter"},{id:"linda"},{id:"janet"}]},
     {id:"f15", a:"michael", b:"pat", kids:[{id:"david_j"},{id:"susan"},{id:"lisa"}]},
