@@ -139,7 +139,7 @@ window.FAMILY = {
         {t:"He and his wife Colleen live in Canada.", ev:["family"], by:"Carl"}
       ],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
-    {id:"colleen", name:"Colleen", full:"Colleen", living:true, facts:[{t:"Lives in Canada with David.", ev:["family"], by:"Carl"}]},
+    {id:"colleen", name:"Colleen", full:"Colleen", rel:"David's daughter, Trudi's cousin", living:true, facts:[{t:"David's daughter and Trudi's first cousin, so Carl's first cousin once removed. Carl corrected this on 10 Dec 2026; the earlier note had her as David's partner.", ev:["family"], by:"Carl"},{t:"Lives in Canada with David.", ev:["family"], by:"Carl"}]},
     {id:"albert", name:"Albert", full:"Albert E. Nott", yrs:"b. 1898",
       facts:[
         {t:"Old tree birth year: 1898.", ev:["tree"]},
@@ -374,7 +374,7 @@ window.FAMILY = {
     {id:"f8", a:"jeremy", b:"danuta", kids:[{id:"alicja"}]},
     {id:"f9", a:"albert", b:"elsie", st:"likely", reg:{q:"Jan to Mar 1926", place:"Romford", gro:"4a / 693"}, ev:["index","family"],
       kids:[{id:"alan", s:"likely", ev:["index","family"]},{id:"david_n", s:"likely", ev:["index"]}]},
-    {id:"f10", a:"david_n", b:"colleen", kids:[]},
+    {id:"f10", a:"david_n", kids:[{id:"colleen", ev:["family"]}]},
     {id:"f11", a:"george", b:"stella", st:"likely", reg:{q:"Oct to Dec 1934", place:"Surrey North Eastern", gro:"2a / 126"}, ev:["index","family"],
       kids:[{id:"coral", s:"likely", ev:["family","index"]}]},
     {id:"f12", a:"stella", b:"arthur", kids:[]},
