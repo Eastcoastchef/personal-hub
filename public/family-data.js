@@ -199,7 +199,7 @@ window.FAMILY = {
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
     {id:"colleen", name:"Colleen", full:"Colleen", rel:"David's daughter, Trudi's cousin", living:true, facts:[{t:"David's daughter and Trudi's first cousin, so Carl's first cousin once removed. Carl corrected this on 10 Dec 2026; the earlier note had her as David's partner.", ev:["family"], by:"Carl"},{t:"Lives in Canada with David.", ev:["family"], by:"Carl"}]},
     {id:"albert", name:"Albert", full:"Albert E. Nott", yrs:"b. 1898",
-      facts:[
+      facts:[{t:"Family recollection (10 Dec 2026, Trudi via Carl): Albert and Elsie lived in Romford, Essex during the war and ran a small grocer's shop, like a corner shop. They later moved to Hatfield Peverell, Essex. Unverified. It fits the 1926 Romford marriage index and Albert's 1958 probate, which gives Hatfield Peverell as his place of death. Free search found nothing naming a Nott grocer: the London Gazette has no matching notice, and the 1939 Register (the best record for the war years) is only on paid sites. Shop name and address, and the move date, are unknown.", ev:["family"], s:"possible", by:"Trudi (Carl's mum), via Carl; free sources searched by Claude (10 Dec 2026)"}, 
         {t:"Old tree birth year: 1898.", ev:["tree"]},
         {t:"Likely father of Alan and David. Married Elsie W. Scotten, Jan to Mar 1926, Romford, GRO 4a / 693.", ev:["index"], s:"likely"},
         {t:"Jeremy confirmed that Albert was Alan's father. Alan's mother was Elsie W. Nott, nee Scotten.", ev:["family"], by:"Jeremy Nott"},
@@ -214,7 +214,7 @@ window.FAMILY = {
       ],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
     {id:"elsie", name:"Elsie", full:"Elsie W. Scotten", birth:"Scotten", yrs:"1900-1998",
-      facts:[
+      facts:[{t:"Family recollection (10 Dec 2026, Trudi via Carl): Albert and Elsie lived in Romford, Essex during the war and ran a small grocer's shop, like a corner shop. They later moved to Hatfield Peverell, Essex. Unverified. It fits the 1926 Romford marriage index and Albert's 1958 probate, which gives Hatfield Peverell as his place of death. Free search found nothing naming a Nott grocer: the London Gazette has no matching notice, and the 1939 Register (the best record for the war years) is only on paid sites. Shop name and address, and the move date, are unknown.", ev:["family"], s:"possible", by:"Trudi (Carl's mum), via Carl; free sources searched by Claude (10 Dec 2026)"}, 
         {t:"Carl remembers that Alan's mother was called Elsie.", ev:["family"], by:"Carl"},
         {t:"The 1959 probate calendar names Albert Ernest Nott's widow as Elsie Winifred Nott, so the W is Winifred. She was widowed on 11 October 1958 and was living with him at Hatfield Peverell, Essex, at his death or close to it. This fits the Elsie Winifred Scotten birth candidates, but does not choose between Romford 1900 and West Ham 1909.", ev:["index"], s:"likely", by:"Probate calendar (gov.uk Find a will), searched by Claude (10 Dec 2026)"},
         {t:"Old tree dates: 1900 to 1998.", ev:["tree"]},
