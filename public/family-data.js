@@ -102,15 +102,49 @@ window.FAMILY = {
         {t:"FreeBMD death check (10 Dec 2026): Alan John Nott, born 31 May 1928, died Huntingdon, Jan to Mar 1986. The name and 1928 birth year match the old tree dates. The Romford birth index says Jul to Sep 1928, so a 31 May birth registered late is plausible but unchecked. Treat as a candidate until a certificate confirms.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"Married Coral S. Clark in Ilford in 1955.", ev:["index"]},
         {t:"Named with Coral as the new management of the Thatched Tavern, Maidencombe, Devon (opening 29 March 1972). Also named at the pub in April 1973 and April 1974.", by:"Herald Express adverts"},
-        {t:"Worshipful Master of a London lodge. Lodge name and number unknown. A Devon lodge membership is not verified.", ev:["family"], by:"Jeremy Nott", s:"unverified"}
+        {t:"Family recollection: Alan and Coral lived at 10 Charter Way, Southgate, North London, N14, before moving to Devon.", ev:["family"], by:"Carl and his mum"},
+        {t:"Electoral registers: Alan is listed at 10 Charter Way from as early as 1961 (Coral from 1962), and both are in the 1972 register. The registers alone do not give the date they moved to Devon.", ev:["index"], by:"Ancestry electoral registration index, found by Carl", s:"likely"},
+        {t:"Family recollection: they later ran the Thatched Tavern, Maidencombe, Devon, and his mum remembers moving there from London. This agrees with the 1972 to 1974 Herald Express adverts above.", ev:["family"], by:"Carl and his mum"},
+        {t:"The Thatched Tavern was Grade II listed on 10 January 1975 (Historic England). Its oldest part may be eighteenth century or earlier. The Francis Frith Collection has a photograph from about 1965.", by:"Historic England; Francis Frith Collection"},
+        {t:"Family recollection: Alan was an accountant before the pub. His mum remembers the firm as White Solomon. Contemporary documents spell it White, Salomon & Co., Chartered Accountants and Auditors.", ev:["family"], by:"Carl's mum"},
+        {t:"Strongly supported, not proven: White, Salomon & Co. signed the 1965 audit of a South Woodford children's home from Barclays Bank Building, 73 Cheapside, London EC2. That is the professional address used by both Alan and Peter Anthony Burnstone, which supports the firm identification. Alan's formal title, partnership dates and a possible Ilford office are still to be verified.", by:"Mill Grove LINKS magazine, 1967 (pages 19 and 20); London Gazette", s:"likely"},
+        {t:"London Gazette, 19 October 1965, page 9795: Alan John Nott of 73 Cheapside is named as liquidator of Stonegate Inns Ltd (licensed victuallers), appointed 11 October 1965. This is a documented link to the pub trade before the Thatched Tavern.", by:"London Gazette issue 43794"},
+        {t:"Family recollection: Peter Burnstone was Alan's business partner. Official notices identify him as Peter Anthony Burnstone, chartered accountant, at 73 Cheapside in 1962 and 1966. The firm signed a later audit from 12A to 13 Well Court, Queen Street, London EC4, dated 7 February 1967, and Peter used the same Well Court address in a July 1967 Gazette notice.", ev:["family"], by:"Carl, London Gazette and Mill Grove LINKS magazine", s:"likely"},
+        {t:"Peter appears as joint liquidator with Leonard C. Curtis in October 1967, with a meeting at Leonard Curtis & Company, 13 Wimpole Street. Alan's connection to that firm is unverified. Companies House lists Peter Anthony Burnstone and Dame Helen Mirren as directors of Two Tales Productions Ltd. The documented link is through Peter, not Alan.", by:"London Gazette; Companies House", s:"unverified"},
+        {t:"Family recollection: Alan did the accounts for Southgate Adelaide Cricket Club, Walker Ground, Waterfall Road, Southgate. His mum thinks it was professional work. His formal role, and whether the club was a client of White, Salomon & Co., are unverified.", ev:["family"], by:"Carl's mum", s:"unverified"},
+        {t:"Family testimony from Jeremy: Alan's mother lodge was remembered as \"Boarderstone\" in London. Jeremy thinks Alan was Worshipful Master about 1974 and remembers him in other lodges, Chapter and Mark. The exact installation date and the other memberships are unverified.", ev:["family"], by:"Jeremy Nott", s:"unverified"},
+        {t:"Lodge identification, not yet tied to Alan: Border Stone Lodge No. 6755, London, warrant 1 September 1948, consecrated 15 December 1948. The Masonic museum catalogue records it at the Lucullus Restaurant, Plantation House, Mincing Lane, in 1955, and lists the Conservative Club, Ilford, as a former venue. Essex Record Office holds its records as A12619 / D/Z 543. Box 1 has indexed minutes for 1948 to 1961 and 1961 to 1974. Box 2 has minutes for 1975 to 1992 and the attendance register for 15 December 1948 to 1 October 1977. Those records could confirm Alan's name and the installation date.", by:"Essex Record Office; Museum of Freemasonry; Library and Museum of Freemasonry catalogue", s:"possible"},
+        {t:"Royal Arch lead: Highstone Chapter No. 4498 attached to Border Stone Lodge on 1 May 1986 and became Highstone Chapter No. 6755. Check both numbers. His membership is unverified.", by:"Museum of Freemasonry", s:"unverified"},
+        {t:"Devon Mark leads: St John's Mark Lodge No. 1029, Torquay, and Lewis Mark Lodge No. 1284, St Marychurch. Both were active in the right period. His membership of either is unverified.", by:"Devon Mark Masons", s:"unverified"},
+        {t:"Family memory: Carl's mum and Nan C talked about Masonic ladies' nights in Devon. No venue or lodge confirmed.", ev:["family"], by:"Carl", s:"unverified"}
       ],
-      src:[{l:"Herald Express archive", u:"https://www.britishnewspaperarchive.com/search-newspapers/results?names=Alan+Nott&newspaper=torbay+express+and+south+devon+echo&sid=119"},
+      src:[{l:"Ancestry electoral registers, Alan Nott at Charter Way", u:"https://www.ancestry.co.uk/search/collections/1795?name=Alan_Nott&keyword=Charter+Way&name_x=1_1"},
+           {l:"Thatched Tavern, Historic England listing", u:"https://historicengland.org.uk/listing/the-list/list-entry/1209997"},
+           {l:"Thatched Tavern, Francis Frith photo c.1965", u:"https://www.francisfrith.com/maidencombe/maidencombe-thatched-tavern-c1965_m167092"},
+           {l:"Gazette 19 Oct 1965, p.9795 (Stonegate Inns)", u:"https://www.thegazette.co.uk/London/issue/43794/page/9795/data.pdf"},
+           {l:"Gazette, Peter Burnstone 1962", u:"https://www.thegazette.co.uk/London/issue/42771/page/6949/data.pdf"},
+           {l:"Gazette, Peter Burnstone 1966", u:"https://www.thegazette.co.uk/London/issue/44099/page/9618/data.pdf"},
+           {l:"Gazette, Well Court 1967", u:"https://www.thegazette.co.uk/London/issue/44367/page/7943/data.pdf"},
+           {l:"Gazette, Leonard Curtis 1967", u:"https://www.thegazette.co.uk/London/issue/44439/page/11749/data.pdf"},
+           {l:"Mill Grove LINKS 1967, page 19", u:"https://www.millgrove.org.uk/wp-content/uploads/2022/03/LINKS-89-1967-Spring.pdf#page=19"},
+           {l:"Mill Grove LINKS 1967, page 20", u:"https://www.millgrove.org.uk/wp-content/uploads/2022/03/LINKS-89-1967-Spring.pdf#page=20"},
+           {l:"Two Tales Productions Ltd officers", u:"https://find-and-update.company-information.service.gov.uk/company/00504466/officers"},
+           {l:"Southgate Adelaide Cricket Club history", u:"https://www.pitchero.com/clubs/southgateadelaide/a/history-30047.html"},
+           {l:"Essex Record Office, Border Stone Lodge", u:"https://www.essexarchivesonline.co.uk/result_details.aspx?ThisRecordsOffSet=1&id=954349"},
+           {l:"National Archives accessions 2009", u:"https://www.nationalarchives.gov.uk/accessions/2009/09returns/09ac37.htm"},
+           {l:"Museum of Freemasonry, lodge chart 13", u:"https://museumfreemasonry.org.uk/themes/pippip/lodge/Chart_13.pdf"},
+           {l:"Lucullus Restaurant, lodge catalogue", u:"https://catalogue.wmlmt.org.uk/wiki/City%2C_Lucullus_Restaurant"},
+           {l:"Ilford Conservative Club, lodge catalogue", u:"https://catalogue.wmlmt.org.uk/wiki/Ilford%2C_Conservative_Club"},
+           {l:"Herald Express archive", u:"https://www.britishnewspaperarchive.com/search-newspapers/results?names=Alan+Nott&newspaper=torbay+express+and+south+devon+echo&sid=119"},
            {l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
-    {id:"coral", name:"Coral", full:"Coral Stella Clark", alt:"Coral S. Clark (marriage index)", birth:"Clark", yrs:"1935-2015",
+    {id:"coral", name:"Coral", full:"Coral Stella Clark", nick:"Nancy, Nan C", alt:"Coral S. Clark (marriage index); Coral Stella Nott after marriage", birth:"Clark", yrs:"1935-2015",
       facts:[
         {t:"Old tree dates: 1935 to 2015.", ev:["tree"]},
         {t:"Married Alan J. Nott in Ilford in 1955.", ev:["index"]},
         {t:"Named with Alan as the new management of the Thatched Tavern, Maidencombe, Devon (opening 29 March 1972).", by:"Herald Express adverts"},
+        {t:"Known in the family as Nancy or Nan C. Her mother Stella was Nan S, also written Nanesse.", ev:["family"], by:"Carl"},
+        {t:"Family recollection: lived with Alan at 10 Charter Way, Southgate, N14. Electoral registers list her there from as early as 1962 and in 1972. Later ran the Thatched Tavern, Maidencombe. See Alan's profile for sources.", ev:["family","index"], by:"Carl"},
+        {t:"Family memory: she and Carl's mum talked about Masonic ladies' nights in Devon. No venue or lodge confirmed.", ev:["family"], by:"Carl", s:"unverified"},
         {t:"Parents are likely George W. Clark and Stella Gertrude Hankins.", ev:["index","family"], s:"likely"},
         {t:"FreeBMD birth check (10 Dec 2026): Coral Clark, Fulham, Jan to Mar 1935, GRO 1a / 319, mother's maiden name Hankins. The only Coral Clark born in 1935. This supports Stella Hankins as her mother. The father is not shown in the birth index.", ev:["index"], s:"likely", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"FreeBMD marriage index: Alan J Nott and Clark, Ilford, Jan to Mar 1955, GRO 5a / 880.", ev:["index"], by:"FreeBMD, searched by Claude (10 Dec 2026)"},
@@ -121,7 +155,8 @@ window.FAMILY = {
       facts:[
         {t:"Born 1960.", ev:["tree"]},
         {t:"Says he is a Worshipful Brother, has served as Worshipful Master and is in the Province of Hertfordshire.", ev:["family"], by:"Jeremy"},
-        {t:"Says his dad, Alan Nott, was also a Worshipful Master in a London lodge.", ev:["family"], by:"Jeremy"}
+        {t:"Says his dad, Alan Nott, was also a Worshipful Master in a London lodge. His messages are the source of the Masonic leads about Alan and George. See Alan's profile for the lodge candidates.", ev:["family"], by:"Jeremy"},
+        {t:"A historical index search turned up a George John Scotten as a Freemason. No link to our Scotten branch has been shown, so he is an unlinked research lead only.", by:"Carl's index search", s:"unverified"}
       ],
       notes:["Ask Jeremy for Alan's and George's lodge names or numbers, and whether he recognises the apron."]},
     {id:"michaela", name:"Michaela", full:"Michaela", alt:"Migaela (Carl's memory, spelling uncertain)", living:true,
@@ -144,9 +179,11 @@ window.FAMILY = {
       facts:[
         {t:"Old tree birth year: 1898.", ev:["tree"]},
         {t:"Likely father of Alan and David. Married Elsie W. Scotten, Jan to Mar 1926, Romford, GRO 4a / 693.", ev:["index"], s:"likely"},
-        {t:"Full middle name unverified.", ev:["tree"], s:"unverified"},
+        {t:"Jeremy confirmed that Albert was Alan's father. Alan's mother was Elsie W. Nott, nee Scotten.", ev:["family"], by:"Jeremy Nott"},
+        {t:"Full middle name unverified. Provisional birth match: Albert Ernest Nott, Apr to Jun 1898, Mile End, GRO 1c / 460. The year and initial fit. Keep Ernest provisional until the full marriage entry or another linked record verifies it.", ev:["index"], by:"FreeBMD, found by Carl", s:"possible"},
+        {t:"1939 Register index: a search for Albert Nott, born 1898, with spouse Elsie returned Albert E. Nott in Essex. The public result did not show his street address or occupation.", ev:["index"], by:"1939 Register index, found by Carl", s:"possible"},
         {t:"FreeBMD death check (10 Dec 2026): Albert E Nott, age 60, Braintree, Oct to Dec 1958, GRO 4a / 342. Age 60 gives a birth about 1898, and Braintree is where his wife's mother died in 1955. Name, initial and age match only, so treat it as a candidate. Other Albert E Nott deaths (Bristol 1942 age 76, Bristol 1967 age 80) are too old.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
-        {t:"Carl believes his Master Mason apron belonged to Albert. Not confirmed. Albert's Masonic membership and lodge are unverified.", ev:["family"], by:"Carl", s:"unverified"}
+        {t:"Carl believes a family Master Mason apron may have belonged to Alan's father, so possibly Albert. Ownership and Albert's lodge are unverified, and Carl cannot check inscriptions on the regalia yet.", ev:["family"], by:"Carl", s:"unverified"}
       ],
       src:[{l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
     {id:"elsie", name:"Elsie", full:"Elsie W. Scotten", birth:"Scotten", yrs:"1900-1998",
@@ -196,9 +233,11 @@ window.FAMILY = {
         {t:"Old tree dates: 1818 to 1846.", ev:["tree"], s:"possible"},
         {t:"Appears with Honor Dodd on the same marriage index page, East Stonehouse, Devon, Oct to Dec 1839, GRO volume 9, page 377.", ev:["index"], s:"likely"},
         {t:"1841 census: James Ayres, 20, cabinet maker, Chapel Street, East Stonehouse. Household includes Prothesa Ayres, aged four months. Census reference HO 107/276, enumeration district 4, folio 4, page 2. Adult ages in 1841 were rounded down, so 20 means 20 to 24.", ev:["census"], by:"1841 census transcription (FreeCEN)"},
-        {t:"Possible death entry: Stoke Damerel, Devon, Jul to Sep 1846, GRO 9 / 254. Provisional.", ev:["index"], s:"possible"}
+        {t:"Possible death entry: Stoke Damerel, Devon, Jul to Sep 1846, GRO 9 / 254. Provisional.", ev:["index"], s:"possible"},
+        {t:"British and Irish Furniture Makers Online (from the Cotton Archive, Museum of the Home) lists a James Ayres, cabinetmaker, East Stonehouse, Devon, aged 20 in 1841. This matches the 1841 census entry. Keep the existing provisional links in this branch.", by:"BIFMO, Furniture History Society", s:"likely"}
       ],
-      src:[{l:"FreeCEN 1841 transcription", u:"https://www.freecen.org.uk/search_records/5a1465f3f4040b9d6e5c1fc0/honor-ayres-1841-devon-devonport-borough-1821-"},
+      src:[{l:"BIFMO entry, James Ayres 1841", u:"https://bifmo.furniturehistorysociety.org/entry/ayres-james-1841"},
+           {l:"FreeCEN 1841 transcription", u:"https://www.freecen.org.uk/search_records/5a1465f3f4040b9d6e5c1fc0/honor-ayres-1841-devon-devonport-borough-1821-"},
            {l:"FreeBMD", u:"https://www.freebmd.org.uk/search"}]},
     {id:"prothesa_o", name:"Prothesa", full:"Prothesa Ayres", birth:"Ayres", rel:"Elder child of James and Honor (not the same as Prothesa Honora)",
       breg:{q:"Jan to Mar 1841", place:"East Stonehouse", note:"Likely birth entry", ev:["index"]},
@@ -223,26 +262,30 @@ window.FAMILY = {
       facts:[{t:"Old tree dates: 1781 to 1833.", ev:["tree"], s:"possible"}, {t:"Public parish searches found no baptism or burial that verified the link to Honor Dodd. Provisional.", ev:["tree"], s:"unverified"}, {t:"If the whole line holds, Ann is Carl's 5x great-grandmother and the earliest named ancestor found so far.", ev:["tree"], s:"possible"}]},
 
     /* Coral Clark's parents and the Hankins line */
-    {id:"george", name:"George", full:"George W. Clark", alt:"George W. Clarke (old tree and Jeremy's message)", birth:"Clark", yrs:"d. 1977",
+    {id:"george", name:"George", full:"George William Clarke", alt:"George W. Clark (indexed spelling on the 1934 marriage); George W. Clarke (old tree and Jeremy's message)", birth:"Clarke", yrs:"d. 1977",
       facts:[
+        {t:"Carl's mum confirms his full name as George William Clarke, with an e. That is the family spelling. The 1934 marriage index spells it George W. Clark and that spelling is kept as the indexed one. The profile id and the death index entries below use Clark.", ev:["family"], by:"Carl's mum"},
+        {t:"Coral's father, Stella's husband and Alan's father-in-law.", ev:["family"], by:"Carl's mum"},
         {t:"Likely father of Coral Stella Clark. Jeremy called him Alan's father-in-law, and Carl also remembers him as Coral's dad.", ev:["family","index"], by:"Jeremy and Carl", s:"likely"},
         {t:"Appears with Stella G. Hankins on the same marriage index page, Oct to Dec 1934, Surrey North Eastern, GRO 2a / 126. The index spells it Clark.", ev:["index"], s:"likely"},
         {t:"Old tree gives his death year as 1977. Middle name and birth year unknown.", ev:["tree"]},
         {t:"FreeBMD death check (10 Dec 2026): George William Clark, born 12 Feb 1885, died Torbay, Jan to Mar 1977. Torbay fits the Devon link, since Stella lived at Babbacombe, and 1977 matches the old tree. Another George William Clark (with extra initials, born 1900) died in Surrey North West in Jul to Sep 1977. Name and year match only, so treat the Torbay entry as a candidate. A 1885 birth would make him 49 at the 1934 marriage.", ev:["index"], s:"possible", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
-        {t:"Says George had served as Worshipful Master. May be the grandfather Jeremy meant when he said his dad and grandfather belonged to London lodges.", ev:["family"], by:"Jeremy", s:"unverified"},
+        {t:"Says George had served as Worshipful Master. His lodge and installation date are unknown. May be the grandfather Jeremy meant when he said his dad and grandfather belonged to London lodges.", ev:["family"], by:"Jeremy", s:"unverified"},
         {t:"The Stage, 4 March 1920, page 17, mentions a George Clark being passed to the second degree. Not linked to this George W. Clark. Research lead only.", by:"The Stage", s:"unverified"},
         {t:"Another possible owner of the Master Mason apron on this side of the family.", ev:["family"], by:"Carl", s:"unverified"}
       ],
       notes:["Get the 1934 marriage certificate (GRO 2a / 126) for his full name, age, occupation and father's name."],
       src:[{l:"FreeBMD marriage index", u:"https://www.freebmd.org.uk/cgi/search.pl?start=1920&type=Marriages&eq=4&end=1960&sq=1&given=Stella&surname=Hankins"}]},
-    {id:"stella", name:"Stella", full:"Stella Gertrude Hankins", birth:"Hankins", later:"Stella Clark, later Stella Wilcox", yrs:"1912-2009",
+    {id:"stella", name:"Stella", full:"Stella Gertrude Hankins", nick:"Nan S, Nanesse", birth:"Hankins", later:"Stella Clark (Clarke), later Stella Wilcox", yrs:"1912-2009",
       facts:[
         {t:"Old tree dates: 1912 to 2009.", ev:["tree"]},
         {t:"Became Stella Clark, then Stella Wilcox.", ev:["family"], by:"Carl and family"},
         {t:"FreeBMD birth check (10 Dec 2026): Stella G Hankins, Fulham, Jan to Mar 1912, GRO 1a / 552, mother's maiden name Wells. This matches Percy Hankins and Gertrude Wells as her parents, and the year matches the old tree. Likely, not confirmed.", ev:["index"], s:"likely", by:"FreeBMD, searched by Claude (10 Dec 2026)"},
         {t:"FreeBMD death check (10 Dec 2026): not found. 2009 is beyond FreeBMD's coverage, and the Wilcox marriage was not searched.", ev:["index"], by:"FreeBMD, searched by Claude (10 Dec 2026)"},
+        {t:"Carl's great-grandmother, known as Nan S or Nanesse. Coral (Nan C) was her daughter.", ev:["family"], by:"Carl"},
         {t:"Carl remembers visiting Stella and Arthur at 66 St Anne's Road, Babbacombe.", ev:["family"], by:"Carl"},
-        {t:"Carl remembers at least one other brother besides Charley, possibly a prisoner of war. Name and military history unknown.", ev:["family"], by:"Carl"}
+        {t:"Rendcomb College's alumni newsletter draws a tribute from a letter by Arthur's widow, named only as Mrs Wilcox. The family account identifies her as Stella. The article does not name her, so this is a family identification.", ev:["family"], by:"Old Rendcombian newsletter 2007; Carl", s:"likely"},
+        {t:"Carl remembers at least one other brother besides Charley, who was remembered as a prisoner of war. See Donald Hankins for the provisional candidate.", ev:["family"], by:"Carl"}
       ],
       notes:["Identify Stella's other brother and check the Hankins brothers' military records."],
       src:[{l:"FreeBMD marriage index", u:"https://www.freebmd.org.uk/cgi/search.pl?start=1920&type=Marriages&eq=4&end=1960&sq=1&given=Stella&surname=Hankins"}]},
@@ -250,9 +293,15 @@ window.FAMILY = {
       facts:[
         {t:"Wrote a book about a moon rocket. Carl has copies.", ev:["family"], by:"Carl"},
         {t:"Also wrote Talking About Money: An Ordinary Family Discusses Everyday Problems.", by:"Book listing"},
-        {t:"Carl remembers Arthur may have been a professor.", ev:["family"], by:"Carl", s:"unverified"}
+        {t:"Family account: Arthur was a professor of mathematics. Rendcomb College's alumni newsletter describes the author of Moon Rocket as a professor who won a school scholarship at ten, wrote several books and died in January 2006 aged 96. Carl identifies him as the same Arthur Wilcox. The identification rests on the family account plus the book.", ev:["family"], by:"Carl; Old Rendcombian newsletter 2007", s:"likely"},
+        {t:"Moon Rocket was published in 1946 by Thomas Nelson and Sons. The Smithsonian Libraries catalogue credits Professor Archibald Montgomery Low with the introduction. Low was an early television and radio-control pioneer. Carl still has copies of the book.", by:"Smithsonian Libraries (siris_sil_211846); Google Books"},
+        {t:"Arthur C. Clarke reviewed Moon Rocket in the first issue of Fantasy Review, February to March 1947, page 14. Documented publishing connection.", by:"Fantasy Review vol 1 no 1 (fanac.org)"}
       ],
-      src:[{l:"Book listing", u:"https://www.goodreads.com/book/show/235548763-talking-about-money"}]},
+      src:[{l:"Old Rendcombian newsletter 2007, page 22", u:"https://www.oldrendcombian.org.uk/wp-content/uploads/2015/08/2007.pdf#page=22"},
+           {l:"Fantasy Review, Feb to Mar 1947, page 14", u:"https://fanac.org/fanzines/Fantasy_Review/fantasy_review_1_v1n1_gillings_1947-02.pdf#page=14"},
+           {l:"Moon Rocket, Google Books", u:"https://books.google.com/books/about/Moon_Rocket.html?id=-9ZLAAAAIAAJ"},
+           {l:"Smithsonian Libraries catalogue", u:"https://collections.si.edu/search/results.htm?fq=topic%3A%22Interplanetary+voyages%22&q=%22Rockets%20(Aeronautics)%22"},
+           {l:"Book listing", u:"https://www.goodreads.com/book/show/235548763-talking-about-money"}]},
     {id:"percy", name:"Percy", full:"Percy Samuel C. Hankins", b:"1887 (provisional match)", place:"Paddington",
       facts:[
         {t:"Provisional birth match: Paddington, 1887.", ev:["index"], s:"possible"},
@@ -268,8 +317,8 @@ window.FAMILY = {
       ],
       notes:["Verify the provisional birth entry before adding her parents."],
       src:[{l:"Marriage index", u:"https://www.freebmd2.org.uk/6b188fdffc20a186ef115f2f/5fGRTkpTWalrEum3SrSa1Q/same_page_entries"}]},
-    {id:"charley", name:"Charley", full:"Charles Hankins", nick:"Charley",
-      facts:[{t:"Lost his legs in the war.", ev:["family"], by:"Family"}],
+    {id:"charley", name:"Charley", full:"Charles Hankins", nick:"Charley, Charles",
+      facts:[{t:"Lost his legs in the war.", ev:["family"], by:"Family"}, {t:"Kept distinct from the brother remembered as a prisoner of war. See Donald Hankins.", ev:["family"], by:"Carl"}],
       notes:["Carl remembers at least one other brother of Stella and Charley. See Stella. Check both brothers' military records."]},
 
     /* Lilian's parents */
@@ -357,8 +406,13 @@ window.FAMILY = {
     {id:"donald", name:"Donald", full:"Donald Percy Hankins",birth:"Hankins", b:"13 October 1909 (export)", rel:"Carl says Donald and Sam are two different people",
       facts:[{t:"Birth registered Croydon, Oct to Dec 1909, GRO 2a / 248.", ev:["index"], s:"likely"},
         {t:"Old export gives birth 13 October 1909 in Croydon. It gives the same birth date to Sam Hankins, who may be a twin. Carl confirms they are separate people.", ev:["tree","family"]},
-        {t:"POW roll: Private Donald Hankins, Royal Norfolk Regiment, service no. 5778094, captured 1 February 1942, Japanese POW card WO 345/23.", ev:["tree"], by:"FEPOW roll"}],
-      src:[{l:"FEPOW roll entry", u:"https://www.fepow.family/Research/British_FEPOWs/H/html/ha-hc_database_675.htm"}]},
+        {t:"POW roll: Private Donald Hankins, Royal Norfolk Regiment, service no. 5778094, captured 1 February 1942, Japanese POW card WO 345/23.", ev:["tree"], by:"FEPOW roll"},
+        {t:"CONFLICT, second candidate: Private Donald Hankins, service no. 7654078, Royal Army Ordnance Corps, recorded captured 15 February 1942, the day Singapore fell. A second roll records him as D. P. Hankins, consistent with the Donald Percy Hankins lead. The capture location is blank. His relationship to Stella is unverified. His Japanese POW index card is under WO 345/23, the same reference as the first entry, so both records may be the same man with different details, or two different men. Not resolved. A next-of-kin entry on the card could settle the family link.", by:"FEPOW family database; RAOC roll (fepow-addendum.info)", s:"possible"},
+        {t:"Family recollection: a brother of Stella (not Charley) was a prisoner of war. Donald is the provisional candidate. Keep his story separate from Charley's.", ev:["family"], by:"Carl", s:"unverified"}],
+      src:[{l:"FEPOW roll entry, Royal Norfolk Regiment", u:"https://www.fepow.family/Research/British_FEPOWs/H/html/ha-hc_database_675.htm"},
+           {l:"FEPOW family database, RAOC entry", u:"https://www.fepow.family/Research/British_FEPOWs/H/html/ha-hc_database_676.htm"},
+           {l:"RAOC roll, page 24", u:"https://www.fepow-addendum.info/RAOC_roll.pdf#page=24"},
+           {l:"Fall of Singapore, National Archives of Singapore", u:"https://corporate.nas.gov.sg/former-ford-factory/whatson/exhibition-fall-of-sg/"}]},
     {id:"sam", name:"Sam", full:"Sam Hankins", birth:"Hankins", b:"13 October 1909 (export)", rel:"Separate from Donald (confirmed by Carl). Possibly a twin.",
       facts:[{t:"Old export lists him as male, born 13 October 1909 in Croydon, the same date as Donald. Carl says they are separate people. Full name unknown.", ev:["tree","family"]},
         {t:"The export attaches the same POW source to Sam and Donald. Which of them it fits is not confirmed. The roll names Donald.", ev:["tree"], s:"unverified"}]}
@@ -420,6 +474,7 @@ window.FAMILY = {
   ],
   /* Changes made by Claude (the tree's history before the in-page log). Newest edits made on the page are logged separately. */
   history: [
+    {at:"2026-12-10T18:30:00Z", by:"Claude", what:"Merged Carl's update on Alan, Coral, George, Albert, Stella, Arthur and the Hankins brothers", note:"Nicknames Nancy / Nan C and Nan S / Nanesse added. George's family spelling is Clarke, with Clark kept as the indexed spelling. Everything provisional stays provisional. Conflict flagged on Donald Hankins' two POW records. No new profiles: Peter Burnstone and the others are recorded as facts on Alan."},
     {at:"2026-12-09T08:55:00Z", by:"Claude", what:"FreeBMD checks for the Scotten and Dodshon marriage and Henry's birth", note:"Charles Scotten and Catherine Dodshon are the only matching names on Bermondsey 1d 91 (Dec 1852). Henry James is the only such birth in 1870. Both stay likely until the certificates."},
     {at:"2026-12-09T07:50:00Z", by:"Claude", what:"Added the official GRO birth index entry for Henry James Scotten", note:"Stepney, Apr to Jun 1870, 1C / 494 Occasional Copy A, mother indexed as Dodshom. FreeBMD page 495 kept as a separate source. Henry to Catherine Dodshon now likely. Charles Scotten still unproven as father."},
     {at:"2026-12-09T07:20:00Z", by:"Claude", what:"Merged the Scotten, Dodshon, Clisby, Hankins and Jones findings", note:"New Woolwich Dodshon line, Clisby line, Donald Hankins with his POW record, Henry Scotten's birth registration and Harriett Jones's possible parents. Added a parish transcription label and a source link box on each fact."},
@@ -434,6 +489,11 @@ window.FAMILY = {
     {at:"2026-12-09T07:10:00Z", by:"Claude", what:"Corrected Bryony's mother to Jennifer Weirich, now Stratton", note:"Carl's ex partner, not married. Kept separate from Jennifer Clark."}
   ],
   research: [
+    "Alan and Coral: ask Essex Record Office whether Border Stone Lodge No. 6755's Box 1 and Box 2 records (A12619 / D/Z 543) name Alan John Nott, and his installation date. This is the lodge Jeremy remembered as Boarderstone. Also check Highstone Chapter 4498 and 6755, and Devon Mark lodges No. 1029 (Torquay) and No. 1284 (St Marychurch).",
+    "Alan's accountancy: confirm his role at White, Salomon & Co. (titles, partnership dates, a possible Ilford office). Ask whether Southgate Adelaide Cricket Club was a client.",
+    "Ask Carl's mum for George William Clarke's lodge and installation date, and whether she can place the Masonic apron, Alan's, Albert's or George's.",
+    "Donald Hankins: two POW records disagree on regiment (Royal Norfolk Regiment 5778094 or RAOC 7654078) and capture date (1 or 15 February 1942). Check the WO 345/23 card for next of kin.",
+    "Torquay footbridge (Jones side): Carl's dad remembers a relative, possibly a cousin, helped design the spiral pedestrian bridge over the road. Identified as the Black Ball Footbridge, also called the Torbay Road Footbridge, by Abbey Crescent and Torre Abbey Sands. Provisional family story, relative and role open. Building began August 1969 and it opened June 1971. The 1972 Structural Steel Design Awards credit Butterley Engineering Co. Ltd as structural engineer and steelwork contractor, with no named individual. Leads: original drawings at Torbay Council Highways, Derbyshire Record Office D503/102 (Butterley), and the 15 February 2011 Herald Express Bygones supplement. Sources: torbayweekly.co.uk (150 years of Torre Abbey Meadows), newsteelconstruction.com (Structural Steel Design Awards 1972), torbay.gov.uk local newspaper index, calmview.derbyshire.gov.uk D503/102.",
     "Order Henry James Scotten's Stepney birth certificate from the GRO, 1C / 494, Occasional Copy A. The index points to Catherine Dodshon as his mother (indexed Dodshom). The certificate should name his father, which is the missing proof for Charles Scotten.",
     "Find the elder Robert Dodshon and Ann's marriage or other Woolwich records before 1765. Test the Deptford candidate (Robert Dodson, baptised January 1726/27) with evidence before linking him.",
     "Check the Shoreditch marriage of Robert Dodshon and Sarah Crawford, 11 February 1793 (P91/LEN/A/01/Ms 7498/17). It comes from the old export and is unchecked.",
