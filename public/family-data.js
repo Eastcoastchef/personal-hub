@@ -135,8 +135,9 @@ window.FAMILY = {
     {id:"lisa", name:"Lisa", full:"Lisa", living:true, facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Lisa is a child of Michael, with David, Susan and Lisa named as Michael's children. This matches the entry already on the tree. Unverified. Living, so no dates or details are shown.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}, {t:"Has one daughter and one son. Names unknown.", ev:["family"], by:"Family"}]},
     {id:"john_f", name:"John", full:"John Fife (Fyfe)", living:true, rel:"Husband of Linda Jones",
       facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): John Fife, also spelt Fyfe, Scottish, was Linda's husband. Unverified. He may be living, so no dates are shown.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
-    {id:"andrew_f", name:"Andrew", full:"Andrew Fife (Fyfe)", living:true, rel:"Son of Linda and John Fife",
-      facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Andrew was the oldest of Linda's children. Unverified. He may be living, so no dates are shown. He may be the same person as Andrew on the Jones line, listed there as a cousin with the link unknown, but this is not assumed.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
+    {id:"andrew_f", name:"Andrew", full:"Andrew Fife (Fyfe)", deceased:true, rel:"Son of Linda and John Fife, Carl's cousin and Lawrence's nephew",
+      facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Andrew was the oldest of Linda's children. Unverified. Carl confirmed (10 Dec 2026) this is the Andrew already on the Jones line, so the two entries are merged. The earlier label 'Lawrence's cousin' was Carl's cousin viewpoint, so he is Carl's cousin and Lawrence's nephew. Andrew has died. No date or other details are recorded.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}],
+      notes:["Merged from an earlier Andrew entry whose note said the exact connection was unknown. Kerry-Anne may be his daughter (provisional)."]},
     {id:"annette_f", name:"Annette", full:"Annette Fife (Fyfe)", living:true, rel:"Daughter of Linda and John Fife",
       facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Annette was Linda's second child. Unverified. She may be living, so no dates are shown.", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
     {id:"sarah_f", name:"Sarah", full:"Sarah Fife (Fyfe)", living:true, rel:"Daughter of Linda and John Fife",
@@ -152,8 +153,6 @@ window.FAMILY = {
       facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Sharon is a child of Janet, Carl's dad's late sister, and a cousin of Carl. Unverified. She may be living, so no dates are shown. Janet's husband was John Davies, so the surname is probably Davies (unverified).", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
     {id:"steven_j", name:"Steven", full:"Steven", living:true, rel:"Child of Janet (Carl's cousin)",
       facts:[{t:"Family recollection (10 Dec 2026, Carl's dad via Carl): Steven is a child of Janet, Carl's dad's late sister, and a cousin of Carl. Unverified. He may be living, so no dates are shown. Janet's husband was John Davies, so the surname is probably Davies (unverified).", ev:["family"], s:"unverified", by:"Carl's dad, via Carl"}]},
-    {id:"andrew", name:"Andrew", full:"Andrew", rel:"Lawrence's cousin", living:true,
-      notes:["The exact connection to Lawrence is unknown, so he is not yet placed on the tree."]},
     {id:"kerryanne", name:"Kerry-Anne", full:"Kerry-Anne", living:true, notes:["May be Andrew's daughter. Provisional."]},
 
     /* Maternal grandparents and their children */
@@ -594,7 +593,7 @@ window.FAMILY = {
     {id:"f40", a:"john_f", b:"linda", st:"possible", ev:["family"], kids:[{id:"andrew_f", s:"unverified", ev:["family"]},{id:"annette_f", s:"unverified", ev:["family"]},{id:"sarah_f", s:"unverified", ev:["family"]},{id:"alex_f", s:"unverified", ev:["family"]}]},
     {id:"f41", a:"graham_f", kids:[]},
     {id:"f42", a:"john_d", b:"janet", st:"possible", ev:["family"], kids:[{id:"sharon_j", s:"unverified", ev:["family"]},{id:"steven_j", s:"unverified", ev:["family"]}]},
-    {id:"f16", a:"andrew", kids:[{id:"kerryanne", s:"possible"}]},
+    {id:"f16", a:"andrew_f", kids:[{id:"kerryanne", s:"possible"}]},
     {id:"f17", a:"harriett", kids:[{id:"john", s:"possible", ev:["tree"]}]},
     {id:"f18", a:"reginald", b:"eleanor", reg:{q:"Apr to Jun 1924", place:"Newton Abbot", gro:"5b / 344"}, ev:["index","tree"],
       kids:[{id:"peggy_t", s:"possible", ev:["family","index"]},{id:"chick_t", s:"possible", ev:["family"]},{id:"lilian", s:"likely", ev:["tree","index"]},{id:"jessie_t", s:"likely", ev:["family","index"]},{id:"fred_t", s:"likely", ev:["family","index"]},{id:"doreen_t", s:"possible", ev:["family","index"]}]},
@@ -622,7 +621,7 @@ window.FAMILY = {
   /* Lists shown on the Lines tab. Each group is a family line, split by generation. */
   lines: [
     {title:"Carl's household", gens:[["Carl and partners",["carl","caley","jen"]],["Children",["bryony","ben","jessica"]],["Carl's brother's family",["stuart","jennifer","austin","parker"]]]},
-    {title:"Jones line", gens:[["Parents",["lawrence"]],["Lawrence's siblings",["michael","pat","peter","linda","janet"]],["Cousins",["david_j","susan","lisa","andrew","kerryanne"]],["Grandparents",["john","lilian"]],["Great-grandparents",["harriett","reginald","eleanor"]],["Harriett's possible parents (old export, unverified)",["william_j","maryann_j","mary_j"]]]},
+    {title:"Jones line", gens:[["Parents",["lawrence"]],["Lawrence's siblings",["michael","pat","peter","linda","janet"]],["Cousins",["david_j","susan","lisa","andrew_f","kerryanne"]],["Grandparents",["john","lilian"]],["Great-grandparents",["harriett","reginald","eleanor"]],["Harriett's possible parents (old export, unverified)",["william_j","maryann_j","mary_j"]]]},
     {title:"Nott, Scotten, Day and Ayres line", gens:[["Mum and uncle",["trudi","jeremy","michaela","danuta","daniel","amy","alicja"]],["Grandparents",["alan","coral"]],["Great-grandparents",["albert","elsie"]],["Alan's brother",["david_n","colleen"]],["Scotten, Day and Ayres",["henry","edith","alfred","honora","prothesa_o","james","honor","ann"]]]},
     {title:"Clark, Hankins and Wells line", gens:[["Coral's parents",["george","stella","arthur"]],["Stella's parents and brothers",["percy","gertrude","charley","donald","sam","joan_h","muriel_h","pauline_h"]],["Joan's husband and son",["peter_s","cedric"]],["Donald's son",["keith"]]]},
     {title:"Scotten and Dodshon line (Woolwich, Kent)", gens:[["Henry's possible parents",["charles_s","catherine"]],["Catherine's parents",["james_d","chasity"]],["James's parents",["robert_y","sarah_c"]],["Robert's parents and brother",["robert_e","ann_d","george_d"]],["Charles's possible parents",["christopher","mary_k"]]]},
