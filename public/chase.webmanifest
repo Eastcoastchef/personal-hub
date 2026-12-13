@@ -1,0 +1,15 @@
+{
+  "name": "Chase this",
+  "short_name": "Chase this",
+  "description": "A simple list that reminds you to reply to texts, emails and missed calls.",
+  "start_url": "/chase",
+  "scope": "/chase",
+  "display": "standalone",
+  "background_color": "#edf0f5",
+  "theme_color": "#2447ff",
+  "icons": [
+    { "src": "/chase-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/chase-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/chase-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

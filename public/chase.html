@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chase this</title>
+<meta name="claude:search" content="A phone-first list of messages, emails and missed calls you still owe a reply to. Each item has a small ring that fills while the other person waits, and fills completely when it is time to answer. Add items in a few taps, tick them off, snooze or drop them. Includes quiet time, text size and colour options, and a step by step setup for the home screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2447ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chase this"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/chase.webmanifest"><link rel="apple-touch-icon" href="/chase-180.png"><link rel="icon" href="/chase-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet inset-list app. One ring per row doubles as the checkbox and as a clock: it fills while they wait, full means answer now. */
+:root{--bg:#edf0f5;--surface:#fff;--ink:#10141b;--ink2:#566070;--line:#dfe4ec;--accent:#2447ff;--accent-soft:#e5eaff;--on:#fff;--good:#14946a;--amber:#d98a12;--shadow:0 1px 2px #10141b0d,0 8px 28px #10141b12;--f:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"Spline Sans Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e13;--surface:#151a22;--ink:#eef1f7;--ink2:#9aa5b6;--line:#232a35;--accent:#7b93ff;--accent-soft:#1c2442;--on:#0b0e13;--good:#4cd6a0;--amber:#f2b04a;--shadow:0 1px 0 #ffffff08,0 10px 30px #0008;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e13;--surface:#151a22;--ink:#eef1f7;--ink2:#9aa5b6;--line:#232a35;--accent:#7b93ff;--accent-soft:#1c2442;--on:#0b0e13;--good:#4cd6a0;--amber:#f2b04a;--shadow:0 1px 0 #ffffff08,0 10px 30px #0008;color-scheme:dark}
+:root[data-accent="forest"]{--accent:#0f7a58;--accent-soft:#dff2ea}:root[data-accent="ember"]{--accent:#d4420f;--accent-soft:#fde8df}
+@media (prefers-color-scheme:dark){:root[data-accent="forest"]:not([data-theme="light"]){--accent:#4cd6a0;--accent-soft:#12302a}:root[data-accent="ember"]:not([data-theme="light"]){--accent:#ff8a5c;--accent-soft:#3a1f14}}
+:root[data-theme="dark"][data-accent="forest"]{--accent:#4cd6a0;--accent-soft:#12302a}:root[data-theme="dark"][data-accent="ember"]{--accent:#ff8a5c;--accent-soft:#3a1f14}
+:root[data-hc="1"]{--ink2:var(--ink);--line:var(--ink)}
+html{font-size:100%}html[data-size="l"]{font-size:117%}html[data-size="xl"]{font-size:134%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.4 var(--f);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}svg{display:block}
+h1:focus{outline:0}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+#app{max-width:560px;margin:0 auto;padding:0 16px calc(130px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:calc(26px + env(safe-area-inset-top)) 4px 14px}
+.top h1{font-size:2.125rem;line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--ink2);font-size:.9375rem}
+.circ{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:22px 6px 8px;font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.sec b{font-family:var(--m);font-weight:600;letter-spacing:0}
+.group{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;min-height:68px;position:relative;transition:grid-template-rows .25s,opacity .25s,transform .25s}
+.row+.row:before{content:"";position:absolute;left:56px;right:0;top:0;border-top:1px solid var(--line)}
+.row.gone{opacity:0;transform:translateX(24px)}
+.rg{width:52px;height:68px;border:0;background:none;display:grid;place-items:center;padding:0}
+.rg i{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*360deg),var(--line) 0);display:grid;place-items:center;position:relative;transition:transform .15s}
+.rg i:before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--surface);transition:background .2s}
+.rg svg{position:relative;width:14px;height:14px;color:var(--accent);opacity:0;transform:scale(.4);transition:.2s}
+.row[data-due="1"] .rg svg{opacity:.35;transform:none}
+.rg:hover svg,.rg:focus-visible svg{opacity:1;transform:none}.rg:active i{transform:scale(.88)}
+.row.gone .rg i:before{background:var(--accent)}.row.gone .rg svg{color:var(--on);opacity:1;transform:none}
+.bd{border:0;background:none;text-align:left;padding:12px 4px 12px 0;min-width:0}
+.nm{font-weight:650;font-size:1.0625rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}.nm svg{color:var(--ink2);width:15px;height:15px;flex:none}
+.sb{color:var(--ink2);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.open .sb{white-space:normal}
+.wt{font:600 .75rem var(--m);color:var(--ink2);padding:0 16px 0 8px;text-align:right;white-space:nowrap}.wt.late{color:var(--amber)}
+.more{grid-column:2/4;display:none;gap:8px;flex-wrap:wrap;padding:0 14px 14px 0}.open .more{display:flex}
+.pill{border:0;border-radius:12px;padding:0 14px;min-height:44px;font-weight:600;font-size:.9375rem;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;gap:6px}.pill.q{background:none;color:var(--ink2)}.pill svg{width:16px;height:16px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 20px 20px;background:#10151f;color:#f3f5fa;box-shadow:var(--shadow);margin-top:4px;--hb:#7b93ff}
+.hero:before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hb) 45%,transparent),transparent)}
+.hero .k{position:relative;display:flex;align-items:center;gap:8px;font:600 .75rem var(--m);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.hero .k i{width:8px;height:8px;border-radius:50%;background:#9db0ff;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+.hero .main{position:relative;display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin:16px 0 18px}
+.clock{position:relative;width:104px;height:104px}.clock svg{width:104px;height:104px;transform:rotate(-90deg)}.clock .tr{stroke:#ffffff26}.clock .sw1{stroke:#9db0ff;stroke-linecap:round;animation:spin 9s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clock b{position:absolute;inset:0;display:grid;place-items:center;font:800 2.4rem var(--f);letter-spacing:-.04em}
+.hero h2{margin:0;font-size:1.875rem;line-height:1.05;letter-spacing:-.035em;font-weight:800}.hero .mt{margin:6px 0 0;font-size:.9375rem;opacity:.8;display:flex;align-items:center;gap:6px}.hero .mt svg{width:15px;height:15px}
+.hero .q{position:relative;margin:0 0 4px;font-size:1.125rem;line-height:1.35;font-weight:500}
+.hero .tm{position:relative;font:600 .8125rem var(--m);opacity:.7;margin:0 0 16px}
+.hero .bt{position:relative;display:flex;gap:10px}.hero .bt button{border:0;border-radius:16px;min-height:54px;font-weight:700;font-size:1.0625rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.hero .bt .y{flex:1.4;background:#f3f5fa;color:#10151f}.hero .bt .n{flex:1;background:#ffffff1f;color:#f3f5fa}
+.hero.gone{opacity:0;transform:scale(.97)}.hero{transition:.3s}
+.empty{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:40px 24px 34px;text-align:center}.empty svg{margin:0 auto 14px}.empty h2{margin:0 0 6px;font-size:1.375rem;letter-spacing:-.02em}.empty p{margin:0;color:var(--ink2)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;background:linear-gradient(transparent,var(--bg) 60%);z-index:5}
+.dock.left{justify-content:flex-start}.dock>div{width:100%;max-width:528px;display:flex;justify-content:center}.dock.left>div{justify-content:flex-start}
+#add{pointer-events:auto;border:0;height:58px;padding:0 26px 0 20px;border-radius:29px;background:var(--accent);color:var(--on);font-weight:700;font-size:1.0625rem;display:flex;align-items:center;gap:10px;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 45%,transparent);transition:transform .15s}
+#add:active{transform:scale(.96)}
+.scrim{position:fixed;inset:0;background:#0a0d1299;z-index:20;display:none;align-items:flex-end;justify-content:center}.scrim.on{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:94%;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h2{margin:0 0 14px;font-size:1.375rem;letter-spacing:-.02em}
+.big{width:100%;border:0;background:none;font:700 1.75rem/1.2 var(--f);letter-spacing:-.03em;color:var(--ink);padding:4px 0;outline:0}.big::placeholder{color:var(--ink2);opacity:.55}
+.lbl{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:20px 0 8px}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:none;border-radius:10px;min-height:44px;font-weight:600;font-size:.875rem;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--ink2)}.seg button svg{width:15px;height:15px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #0003}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1.5px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;font-size:.9375rem}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.field{width:100%;border:1.5px solid var(--line);background:none;border-radius:14px;min-height:50px;padding:0 14px;font:inherit;color:var(--ink)}.field:focus{outline:0;border-color:var(--accent)}
+.sum{margin:18px 0 12px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.9375rem}
+.go{width:100%;border:0;border-radius:16px;min-height:56px;background:var(--accent);color:var(--on);font-weight:700;font-size:1.0625rem}.go.alt{background:var(--bg);color:var(--ink)}
+.set h2{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:26px 6px 8px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 16px;position:relative}.li+.li:before{content:"";position:absolute;left:16px;right:0;top:0;border-top:1px solid var(--line)}
+.li select,.li input[type=time]{border:0;background:var(--bg);border-radius:10px;min-height:40px;padding:0 10px;font:inherit;color:var(--ink)}
+.li.col{flex-direction:column;align-items:stretch;padding:14px 16px;gap:10px}
+.sw{appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;transition:.2s;flex:none}.sw:before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}.sw:checked{background:var(--accent)}.sw:checked:before{transform:translateX(20px)}
+.dots{display:flex;gap:12px}.dot{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--c);padding:0}.dot[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--surface)}
+.textbtn{border:0;background:none;color:var(--accent);font-weight:600;min-height:44px;padding:0 6px}
+.undo{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 8px 6px 18px;display:none;align-items:center;justify-content:space-between;z-index:12;font-weight:500}.undo.on{display:flex;animation:up .25s}.undo button{border:0;background:none;color:var(--accent);filter:brightness(1.5);font-weight:700;min-height:44px;padding:0 14px}
+#wiz{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}#wiz.on{display:flex}
+.wb{flex:1;overflow:auto;width:100%;max-width:520px;margin:0 auto;padding:26px 22px}.wb h1{font-size:2rem;line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:20px 0 10px;text-wrap:balance}.wb>p{color:var(--ink2);font-size:1.0625rem;margin:0 0 18px}
+.wf{max-width:520px;width:100%;margin:0 auto;padding:10px 22px calc(18px + env(safe-area-inset-bottom))}.pg{display:flex;gap:6px;margin-bottom:14px}.pg i{flex:1;height:4px;border-radius:2px;background:var(--line)}.pg i.on{background:var(--accent)}
+.wn{display:flex;gap:10px}.wn button{flex:1}
+.steps{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;background:var(--surface);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+.tile{width:56px;height:56px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;position:relative}.tile em{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .75rem/22px var(--m);text-align:center;font-style:normal}
+.steps b{display:block;font-size:1.0625rem}.steps span{color:var(--ink2);font-size:.9375rem}
+.note{background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:.9375rem;margin:16px 0}
+.mark{width:68px;height:68px;border-radius:20px;background:var(--accent);color:var(--on);display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hide{display:none!important}
+</style></head><body>
+<div id="app"><header class="top"><div><h1 id="ttl"></h1><p id="sum"></p></div><button class="circ" id="gear" aria-label="Settings"></button></header><main id="main"></main></div>
+<div class="dock" id="dock"><div><button id="add"></button></div></div>
+<div class="undo" id="undo" role="status"><span id="umsg"></span><button id="ubtn">Undo</button></div>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog"></div></div>
+<div id="wiz" role="dialog" aria-modal="true" aria-label="Setup guide"><div class="wb" id="wb"></div><div class="wf"><div class="pg" id="pg" role="img"></div><div class="wn"><button class="go alt" id="wback">Back</button><button class="go" id="wnext">Next</button></div></div></div>
+<script>
+const $=(s)=>document.querySelector(s),H=36e5,esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P={chat:'<path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',phone:'<path d="M5.5 4h3.5l1.8 4.6-2.3 1.4a10 10 0 004.9 4.9l1.4-2.3 4.6 1.8V18a2 2 0 01-2.2 2A15.5 15.5 0 013.5 6.2 2 2 0 015.5 4z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>',back:'<path d="M15 5l-7 7 7 7"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M6 11H5.5A1.5 1.5 0 004 12.5v6A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5v-6a1.5 1.5 0 00-1.5-1.5H18"/>',dots:'<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',addhome:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'};
+const ic=(k,s=20,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const TY={Text:"chat",Email:"mail","Missed call":"phone"};
+const WAITS=[["1 hour",1],["3 hours",3],["12 hours",12],["1 day",24],["3 days",72]];
+const DEF={prefs:{size:"m",mode:"auto",accent:"cobalt",hc:0,left:0},groups:{Work:3,Family:3,Mates:24,Bookings:1,Other:24},people:{},quiet:["22:00","08:00"],items:[],setup:0};
+let S;try{S=JSON.parse(localStorage.getItem("chase-app")||"null")}catch(e){}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});S.prefs=Object.assign({},DEF.prefs,S.prefs||{});
+const save=()=>{try{localStorage.setItem("chase-app",JSON.stringify(S))}catch(e){}};
+const mq=matchMedia("(prefers-color-scheme: dark)");
+function applyPrefs(){const r=document.documentElement,p=S.prefs;r.dataset.size=p.size;r.dataset.accent=p.accent;r.dataset.hc=p.hc?1:0;if(p.mode==="auto")r.removeAttribute("data-theme");else r.dataset.theme=p.mode;$("#dock").classList.toggle("left",!!p.left)}
+const mins=t=>{const[a,b]=t.split(":");return+a*60+ +b};
+function pushQuiet(ts){const[f,t]=S.quiet.map(mins),d=new Date(ts),m=d.getHours()*60+d.getMinutes(),q=f<=t?(m>=f&&m<t):(m>=f||m<t);if(!q)return ts;d.setHours(Math.floor(t/60),t%60,0,0);if(d.getTime()<ts)d.setDate(d.getDate()+1);return d.getTime()}
+function dur(ms){const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+"m";const h=Math.floor(m/60);if(h<24){const r=m%60;return h+"h"+(r?" "+r+"m":"")}const d=Math.floor(h/24);return d+"d"+(h%24?" "+(h%24)+"h":"")}
+const wl=h=>(WAITS.find(w=>w[1]===h)||[h+" hours"])[0];
+let view="home",expanded=null,undoT=null;
+function sections(){const now=Date.now(),open=S.items.filter(i=>!i.done).map(i=>Object.assign(i,{eff:pushQuiet(i.due)})).sort((a,b)=>a.eff-b.eff),end=new Date();end.setHours(24,0,0,0);
+ return{ready:open.filter(i=>i.eff<=now),today:open.filter(i=>i.eff>now&&i.eff<end),later:open.filter(i=>i.eff>=end)}}
+function row(i,due){const now=Date.now(),p=due?1:Math.max(0,Math.min(1,(now-i.added)/Math.max(1,i.eff-i.added)));
+ const t=due?dur(now-i.added):"in "+dur(i.eff-now),late=due&&now-i.added>24*H;
+ return`<div class="row ${expanded==i.id?"open":""}" data-id="${i.id}" data-due="${due?1:0}"><button class="rg" data-act="done" data-id="${i.id}" aria-label="Mark ${esc(i.who)} as replied"><i style="--p:${p}">${ic("check",14,3)}</i></button>
+ <button class="bd" data-act="open" data-id="${i.id}" aria-expanded="${expanded==i.id}"><div class="nm">${esc(i.who)}${ic(TY[i.type],15)}</div><div class="sb">${esc(i.note||i.type+" · "+i.group)}</div></button><time class="wt ${late?"late":""}">${t}</time>
+ <div class="more">${due?`<button class="pill" data-act="later" data-id="${i.id}">${ic("clock",16)}Later</button>`:""}<button class="pill q" data-act="drop" data-id="${i.id}">${ic("x",16)}Drop it</button></div></div>`}
+function home(){const s=sections(),n=s.ready.length,h=new Date().getHours();
+ $("#ttl").textContent=n?(n===1?"One to answer":n+" to answer"):"All clear";
+ $("#sum").textContent=n?"Good "+(h<12?"morning":h<18?"afternoon":"evening")+". One at a time is fine.":(s.today.length+s.later.length?"Next one comes back "+dur(Math.min(...[...s.today,...s.later].map(i=>i.eff))-Date.now())+" from now.":"Nothing owed to anyone.");
+ const top=s.ready[0],rest=s.ready.slice(1);
+ const hero=top?`<div class="hero" data-id="${top.id}"><div class="k"><i></i>Waiting longest</div><div class="main"><div class="clock"><svg viewBox="0 0 104 104" fill="none"><circle class="tr" cx="52" cy="52" r="45" stroke-width="7"/><circle class="sw1" cx="52" cy="52" r="45" stroke-width="7" stroke-dasharray="70 213"/></svg><b aria-hidden="true">${esc(top.who[0].toUpperCase())}</b></div><div><h2>${esc(top.who)}</h2><p class="mt">${ic(TY[top.type],15)}${top.type} · ${top.group}</p></div></div>${top.note?`<p class="q">“${esc(top.note)}”</p>`:""}<p class="tm">WAITING ${dur(Date.now()-top.added).toUpperCase()}</p><div class="bt"><button class="y" data-act="hdone" data-id="${top.id}">${ic("check",20,2.4)}Replied</button><button class="n" data-act="later" data-id="${top.id}">${ic("clock",18)}Later</button></div></div>`:"";
+ const blk=(t,a,due)=>a.length?`<div class="sec"><span>${t}</span><b>${a.length}</b></div><div class="group">${a.map(i=>row(i,due)).join("")}</div>`:"";
+ $("#main").innerHTML=(n+s.today.length+s.later.length===0?`<div class="empty"><svg width="76" height="76" viewBox="0 0 76 76" fill="none"><circle cx="38" cy="38" r="35" stroke="var(--line)" stroke-width="3"/><path d="M24 39.5l10 10L53 28" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Nobody is waiting on you</h2><p>Opened something you can't answer yet? Tap New reply and it will come back when you said.</p></div>`:"")+hero+blk(top?"Also ready":"Ready now",rest,1)+blk("Later today",s.today,0)+blk("Further out",s.later,0)}
+const seg=(k,opts,val,fn)=>`<div class="seg" role="group" data-seg="${k}">${opts.map(o=>`<button data-v="${o[0]}" aria-pressed="${o[0]==val}">${o[2]?ic(o[2],16):""}${o[1]}</button>`).join("")}</div>`;
+const OPT={size:[["m","Normal"],["l","Large"],["xl","Extra large"]],mode:[["auto","Phone"],["light","Light"],["dark","Dark"]],left:[[0,"Right"],[1,"Left"]]};
+const swatch=()=>`<div class="dots" role="group" aria-label="Colour">${[["cobalt","#2447ff","Blue"],["forest","#0f7a58","Green"],["ember","#d4420f","Orange"]].map(a=>`<button class="dot" data-pref="accent" data-v="${a[0]}" style="--c:${a[1]}" aria-label="${a[2]}" aria-pressed="${S.prefs.accent===a[0]}"></button>`).join("")}</div>`;
+const look=()=>`<div class="li col"><b>Text size</b>${seg("size",OPT.size,S.prefs.size)}</div><div class="li col"><b>Light or dark</b>${seg("mode",OPT.mode,S.prefs.mode)}</div><div class="li col"><b>Colour</b>${swatch()}</div><div class="li"><label for="hc"><b>High contrast</b></label><input type="checkbox" class="sw" id="hc" ${S.prefs.hc?"checked":""}></div><div class="li col"><b>New reply button on</b>${seg("left",OPT.left,S.prefs.left)}</div>`;
+function settings(){$("#ttl").textContent="Settings";$("#sum").textContent="Saved on this phone only.";
+ $("#main").innerHTML=`<div class="set"><h2>How long to wait</h2><div class="group">${Object.keys(S.groups).map(g=>`<div class="li"><label for="g-${g}"><b>${g}</b></label><select id="g-${g}" data-g="${g}">${WAITS.map(w=>`<option value="${w[1]}" ${S.groups[g]===w[1]?"selected":""}>${w[0]}</option>`).join("")}${WAITS.some(w=>w[1]===S.groups[g])?"":`<option selected>${S.groups[g]} hours</option>`}</select></div>`).join("")}</div>
+ <h2>People with their own time</h2><div class="group">${Object.entries(S.people).map(([n,h])=>`<div class="li"><span><b>${esc(n)}</b> · ${wl(h)}</span><button class="textbtn" data-act="rmp" data-n="${esc(n)}">Remove</button></div>`).join("")}<div class="li"><button class="textbtn" data-act="addp">Add a person</button></div></div>
+ <h2>Quiet time</h2><div class="group"><div class="li"><label for="qf"><b>From</b></label><input type="time" id="qf" value="${S.quiet[0]}"></div><div class="li"><label for="qt"><b>Until</b></label><input type="time" id="qt" value="${S.quiet[1]}"></div></div>
+ <h2>Looks</h2><div class="group">${look()}</div>
+ <h2>Share</h2><div class="group"><div class="li"><button class="textbtn" data-act="share">Send Chase this to someone</button></div></div>
+ <h2>More</h2><div class="group"><div class="li"><button class="textbtn" data-act="wiz">Run the setup guide again</button></div><div class="li"><button class="textbtn" data-act="clear">Clear finished items</button></div></div></div>`}
+async function shareApp(){const u=location.origin+"/chase",d={title:"Chase this",text:"A simple list that reminds you to reply to texts, emails and missed calls. Free, nothing to sign up for.",url:u};
+ try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(u);toast("Link copied. Paste it in a message.")}catch(e){sheet('<h2>Send this link</h2><input class="field" id="lk" readonly value="'+u+'" aria-label="Link"><p></p><button class="go" id="lc">Close</button>');$("#lk").select();$("#lc").onclick=closeSheet}}
+function render(){const set=view==="set";$("#dock").classList.toggle("hide",set);
+ $("#gear").innerHTML=set?ic("back",22,2.2):ic("gear",22);$("#gear").setAttribute("aria-label",set?"Back":"Settings");set?settings():home()}
+function toast(m,u){clearTimeout(undoT);$("#umsg").textContent=m;$("#ubtn").style.display=u?"":"none";$("#undo").classList.add("on");$("#ubtn").onclick=()=>{u();$("#undo").classList.remove("on")};undoT=setTimeout(()=>$("#undo").classList.remove("on"),5000)}
+let lastF=null;
+function sheet(html){lastF=document.activeElement;$("#sheet").innerHTML='<div class="grab"></div>'+html;$("#scrim").classList.add("on")}
+function closeSheet(){$("#scrim").classList.remove("on");lastF&&lastF.focus&&lastF.focus()}
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function find(id){return S.items.find(x=>x.id==id)}
+function snooze(i){sheet(`<h2>Remind me about ${esc(i.who)}</h2><div class="chips" style="flex-direction:column">${[["1h","In 1 hour"],["eve","This evening, 7pm"],["morn","Tomorrow morning, 9am"]].map(o=>`<button class="go alt" data-sn="${o[0]}" style="text-align:left;padding:0 18px">${o[1]}</button>`).join("")}</div>`);
+ document.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>{const d=new Date(),v=b.dataset.sn;if(v==="1h")i.due=Date.now()+H;else if(v==="eve"){d.setHours(19,0,0,0);if(d<Date.now())d.setTime(Date.now()+2*H);i.due=d.getTime()}else{d.setDate(d.getDate()+1);d.setHours(9,0,0,0);i.due=d.getTime()}i.added=Date.now();save();closeSheet();render();toast("Okay, back later")})}
+function addSheet(){const a={type:"Text",group:"Other",wait:"auto",custom:2},names=[...new Set(S.items.map(i=>i.who))].slice(-6).reverse();
+ sheet(`<input class="big" id="an" placeholder="Who needs a reply?" autocomplete="off" aria-label="Who is it from">${names.length?`<div class="chips" style="margin-top:10px">${names.map(n=>`<button class="chip" data-nm="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("")}</div>`:""}
+ <div class="lbl">It was a</div>${seg("t",Object.keys(TY).map(k=>[k,k]),a.type)}
+ <div class="lbl">Group</div><div class="chips" data-ch="g">${Object.keys(S.groups).map(g=>`<button class="chip" data-v="${g}" aria-pressed="${g===a.group}">${g}</button>`).join("")}</div>
+ <div class="lbl">Remind me</div><div class="chips" data-ch="w"><button class="chip" data-v="auto" aria-pressed="true">Usual</button>${WAITS.map(w=>`<button class="chip" data-v="${w[1]}" aria-pressed="false">${w[0]}</button>`).join("")}<button class="chip" data-v="c" aria-pressed="false">Other</button></div>
+ <div id="cw" class="hide" style="margin-top:10px"><label class="lbl" for="chh" style="display:block;margin-top:0">Hours</label><input class="field" id="chh" type="number" min="0.5" step="0.5" value="2"></div>
+ <div class="lbl"><label for="ano">Note, if you want one</label></div><input class="field" id="ano" placeholder="What did they ask?"><div class="sum" id="asum" aria-live="polite"></div><button class="go" id="ago">Add reply</button>`);
+ const hrs=()=>{const k=Object.keys(S.people).find(n=>n.toLowerCase()===$("#an").value.trim().toLowerCase());return a.wait==="c"?(+$("#chh").value||1):a.wait!=="auto"?+a.wait:k?S.people[k]:S.groups[a.group]};
+ const upd=()=>{const h=hrs();$("#asum").textContent=($("#an").value.trim()||"Someone")+" · "+a.type.toLowerCase()+" · back in "+(h<1?"a few minutes":wl(h).replace(/^1 /,"1 "))};
+ const pick=(sel,fn)=>document.querySelectorAll(sel+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll(sel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset.v);upd()});
+ pick('[data-seg="t"]',v=>a.type=v);pick('[data-ch="g"]',v=>a.group=v);pick('[data-ch="w"]',v=>{a.wait=v;$("#cw").classList.toggle("hide",v!=="c")});
+ document.querySelectorAll("[data-nm]").forEach(b=>b.onclick=()=>{$("#an").value=b.dataset.nm;upd()});$("#an").oninput=upd;$("#chh").oninput=upd;upd();
+ $("#ago").onclick=()=>{const who=$("#an").value.trim();if(!who){$("#an").focus();return}const h=hrs();S.items.push({id:Date.now(),who,type:a.type,note:$("#ano").value.trim(),group:a.group,added:Date.now(),due:Date.now()+h*H});save();closeSheet();render()};
+ setTimeout(()=>$("#an").focus(),280)}
+function personSheet(){let h=3;sheet(`<h2>Wait time for one person</h2><label class="lbl" for="pn" style="display:block;margin-top:0">Name</label><input class="field" id="pn" placeholder="Same as when you add them"><div class="lbl">Wait</div><div class="chips" data-ch="pw">${WAITS.map(w=>`<button class="chip" data-v="${w[1]}" aria-pressed="${w[1]===3}">${w[0]}</button>`).join("")}</div><p></p><button class="go" id="ps">Save</button>`);
+ document.querySelectorAll('[data-ch="pw"] button').forEach(b=>b.onclick=()=>{h=+b.dataset.v;document.querySelectorAll('[data-ch="pw"] button').forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ $("#ps").onclick=()=>{const n=$("#pn").value.trim();if(!n)return;S.people[n]=h;save();closeSheet();render()}}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act],[data-pref],[data-seg] button");if(!el)return;
+ if(el.dataset.pref){S.prefs[el.dataset.pref]=el.dataset.v;save();applyPrefs();$("#wiz").classList.contains("on")?wiz():render();return}
+ if(el.parentElement.dataset.seg){const k=el.parentElement.dataset.seg;if(OPT[k]){S.prefs[k]=k==="left"?+el.dataset.v:el.dataset.v;save();applyPrefs();$("#wiz").classList.contains("on")?wiz():render()}return}
+ const a=el.dataset.act,id=el.dataset.id,i=id&&find(id);
+ if(a==="open"){expanded=expanded==id?null:id;render()}
+ else if(a==="done"&&i){const r=el.closest(".row");r.classList.add("gone");setTimeout(()=>{i.done="done";save();render();toast("Marked as replied",()=>{i.done=0;save();render()})},300)}
+ else if(a==="hdone"&&i){el.closest(".hero").classList.add("gone");setTimeout(()=>{i.done="done";save();render();toast("Marked as replied",()=>{i.done=0;save();render()})},300)}
+ else if(a==="drop"&&i){i.done="drop";save();render();toast("Dropped",()=>{i.done=0;save();render()})}
+ else if(a==="later"&&i)snooze(i);else if(a==="addp")personSheet();else if(a==="rmp"){delete S.people[el.dataset.n];save();render()}
+ else if(a==="share")shareApp();else if(a==="clear"){S.items=S.items.filter(x=>!x.done);save();toast("Cleared")}else if(a==="wiz")wiz(0)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.g){S.groups[t.dataset.g]=+t.value;save()}else if(t.id==="qf"||t.id==="qt"){S.quiet[t.id==="qf"?0:1]=t.value||S.quiet[0];save()}else if(t.id==="hc"){S.prefs.hc=t.checked?1:0;save();applyPrefs()}});
+$("#add").innerHTML=ic("plus",24,2.4)+"New reply";$("#add").onclick=addSheet;$("#gear").onclick=()=>{view=view==="home"?"set":"home";render();scrollTo(0,0)};
+/* setup guide */
+let ws=0,os="iphone";
+const tile=(k,n)=>`<div class="tile">${ic(k,26)}<em>${n}</em></div>`;
+const STEPS=[
+()=>`<div class="mark">${ic("check",36,2.6)}</div><h1>Never lose a reply again</h1><p>You open a message, can't answer right now, and it slips away. Chase this brings it back when you said.</p><div class="note"><b>What it can't do.</b> It can't see your texts, emails or calls. You add the ones you owe a reply to, which takes about five seconds. It only shows when you open it and does not send alerts.</div><p>Setup takes about two minutes.</p>`,
+()=>`<h1>Make it comfortable</h1><p>Pick what suits you. You can change it later in Settings.</p><div class="group">${look()}</div>`,
+()=>`<h1>How long should it wait?</h1><p>If you haven't replied, how long before it reminds you? The suggestions are fine if you're unsure.</p><div class="group">${Object.keys(S.groups).map(g=>`<div class="li"><label for="w-${g}"><b>${g}</b></label><select id="w-${g}" data-g="${g}">${WAITS.map(w=>`<option value="${w[1]}" ${S.groups[g]===w[1]?"selected":""}>${w[0]}</option>`).join("")}</select></div>`).join("")}</div>`,
+()=>`<h1>Quiet time</h1><p>Nothing comes back during these hours. It waits until they end.</p><div class="group"><div class="li"><label for="qf"><b>From</b></label><input type="time" id="qf" value="${S.quiet[0]}"></div><div class="li"><label for="qt"><b>Until</b></label><input type="time" id="qt" value="${S.quiet[1]}"></div></div>`,
+()=>`<h1>Put it on your home screen</h1><p>Then it opens with one tap, like any other app.</p>${seg("os",[["iphone","iPhone"],["android","Android"]],os)}${os==="iphone"?`<ol class="steps">${[["web","Open in Safari","Use Safari, not another app's browser."],["share","Tap Share","The square with an arrow, at the bottom of the screen."],["addhome","Add to Home Screen","Scroll down the list to find it."],["check","Tap Add","Top right. The icon appears on your home screen."]].map((s,k)=>`<li>${tile(s[0],k+1)}<div><b>${s[1]}</b><span>${s[2]}</span></div></li>`).join("")}</ol>`:`<ol class="steps">${[["web","Open in Chrome","Use Chrome for the best result."],["dots","Tap the three dots","Top right of the screen."],["addhome","Add to Home screen","Or Install app, if you see that."],["check","Tap Add","The icon appears on your home screen."]].map((s,k)=>`<li>${tile(s[0],k+1)}<div><b>${s[1]}</b><span>${s[2]}</span></div></li>`).join("")}</ol>`}<div class="note">Viewing this inside another app? Open the link in your phone's browser first.</div>`,
+()=>`<h1>Optional: a shortcut</h1><p>iPhone only. You can skip this and tap Next. It saves one tap when adding from Messages or Mail.</p><ol class="steps">${[["bolt","Open Shortcuts","Tap the plus to make a new one."],["web","Add Open URLs","Paste this page's address in the box."],["gear","Name it Chase this","Tap the name at the top."],["share","Show in Share Sheet","Tap the i button and turn it on."]].map((s,k)=>`<li>${tile(s[0],k+1)}<div><b>${s[1]}</b><span>${s[2]}</span></div></li>`).join("")}</ol><div class="note">After that, Share then Chase this opens the app. Shortcuts can't fill in the name for you.</div>`,
+()=>`<div class="mark" style="background:var(--good)">${ic("check",36,2.6)}</div><h1>You're set</h1><p>When you open something you can't answer yet, tap New reply. Then forget about it until it comes back.</p><p><button class="go alt" data-act="share">Send it to someone</button></p>`];
+function wiz(n){if(n!==undefined)ws=n;$("#wiz").classList.add("on");const b=$("#wb");b.innerHTML=STEPS[ws]();$("#pg").innerHTML=STEPS.map((_,k)=>`<i class="${k<=ws?"on":""}"></i>`).join("");$("#pg").setAttribute("aria-label","Step "+(ws+1)+" of "+STEPS.length);
+ $("#wback").style.visibility=ws?"visible":"hidden";$("#wnext").textContent=ws===0?"Start":ws===STEPS.length-1?"Open Chase this":"Next";b.scrollTo(0,0);const h=b.querySelector("h1");h&&(h.tabIndex=-1,h.focus({preventScroll:true}));
+ b.querySelectorAll('[data-seg="os"] button').forEach(x=>x.onclick=()=>{os=x.dataset.v;wiz()})}
+$("#wnext").onclick=()=>{if(ws<STEPS.length-1)wiz(ws+1);else{S.setup=1;save();$("#wiz").classList.remove("on");render()}};$("#wback").onclick=()=>{if(ws)wiz(ws-1)};
+setInterval(()=>{if(view==="home"&&!$("#scrim").classList.contains("on")&&!$("#wiz").classList.contains("on"))render()},60000);
+applyPrefs();render();if(!S.setup)wiz(0);
+</script></body></html>
