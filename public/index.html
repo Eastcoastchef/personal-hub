@@ -223,7 +223,6 @@
     fixed.push({t: p[0] + " turns " + turns, s: "Birthday", d: nb, icon: "i-gift", href: "/calendar.html"});
   });
   document.getElementById("fam").innerHTML = famHtml;
-  fixed.push({t: "ICB hold ends", s: "Sterling policy", d: new Date(2026,11,16), icon: "i-file", href: "/disputes.html", tool: "cases"});
   fixed.push({t: "Christmas Day", s: "", d: next(11,25), icon: "i-gift", href: "/calendar.html"});
 
   // Work hubs panel
@@ -336,7 +335,7 @@
     (D.mason_profile||[]).forEach(function(p){ var sm = Number(p.subsMonth); if (!sm) return; var d = new Date(today.getFullYear(), sm-1, 1); if (d < today) d.setFullYear(d.getFullYear()+1); if (H.days(d) <= 30) add({t:"Lodge subs due", s:"", d:d, icon:"i-sq", href:"/freemasons.html", tool:"mason"}); });
     D.lodge.forEach(function(e){ var d = H.parse(e.date); if (d && H.days(d) >= 0 && H.days(d) <= 14) add({t:e.title, s:"lodge"+(e.time?" at "+e.time:""), d:d, icon:"i-sq", href:"/freemasons.html", tool:"mason"}); });
     D.borrowing.forEach(function(b){ var d = H.parse(b.dealEnd); if (d && H.days(d) <= 90) add({t:b.name+" deal ends", s:"look at what it moves to", d:d, icon:"i-bank", href:"/borrowing.html", tool:"borrowing"}); });
-    D.cases.forEach(function(c){ if (["settled","closed"].indexOf(c.status) > -1) return; var d = H.parse(c.deadline); if (d && H.days(d) <= 30 && !/ICB hold/i.test(c.deadlineWhat||"")) add({t:c.title, s:c.deadlineWhat||"deadline", d:d, icon:"i-file", href:"/disputes.html", tool:"cases"}); });
+    D.cases.forEach(function(c){ if (["settled","closed"].indexOf(c.status) > -1) return; var d = H.parse(c.deadline); if (d && H.days(d) <= 30) add({t:c.title, s:c.deadlineWhat||"deadline", d:d, icon:"i-file", href:"/disputes.html", tool:"cases"}); });
     // Late items from fixed/past dates should not linger: only tool items can be late
     items = items.filter(function(i){ return H.days(i.d) >= 0 || i.href !== "/calendar.html"; });
     render();
