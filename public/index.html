@@ -60,6 +60,7 @@
 .ok{color:var(--green)} .warn{color:var(--copper)} .bad{color:var(--red)}
 .jobs{display:grid;gap:8px}
 .job{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;color:var(--ink);text-decoration:none;min-width:0}
+.joblink{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--ink);text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .job.hot{background:rgba(242,169,59,.1);border-color:rgba(242,169,59,.35)}
 .job.late{background:rgba(239,91,76,.1);border-color:rgba(239,91,76,.4)}
 .job .ic{color:var(--copper);flex-shrink:0;display:grid}
@@ -269,7 +270,7 @@
       var n = H.days(x.d), cls = n < 0 ? " late" : n <= 3 ? " hot" : "";
       var when = n < 0 ? Math.abs(n) + (n === -1 ? " day" : " days") + " late" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : fmt(x.d);
       var btn = x.done ? '<button type="button" class="btn2 done" data-done="'+idx+'">Done</button>' : '<span class="btn2" aria-hidden="true">Open</span>';
-      return '<a class="job glass'+cls+'" href="'+(x.href||"#")+'"><span class="ic">'+ic(x.icon||"i-cal")+'</span><span class="tx"><b>'+H.esc(x.t)+'</b><span>'+H.esc(when + (x.s ? " · " + x.s : ""))+'</span></span>'+btn+'</a>';
+      return '<div class="job glass'+cls+'"><a class="joblink" href="'+H.esc(x.href||"#")+'"><span class="ic">'+ic(x.icon||"i-cal")+'</span><span class="tx"><b>'+H.esc(x.t)+'</b><span>'+H.esc(when + (x.s ? " · " + x.s : ""))+'</span></span>'+(x.done?"":btn)+'</a>'+(x.done?btn:"")+'</div>';
     }).join("");
     jobs._items = wkItems;
     // Badges on tool icons: overdue or due within 7 days
@@ -329,7 +330,7 @@
     D.home_suppliers.forEach(function(x){ var d = H.parse(x.contractEnd); if (d && H.days(d) <= 45) add({t:x.name+" contract ends", s:"compare before it rolls over", d:d, icon:"i-home", href:"/home.html", tool:"home"}); });
     D.health_appts.forEach(function(a){ var d = H.parse(a.date); if (d && H.days(d) >= 0 && H.days(d) <= 30) add({t:a.what, s:((H.PERSON&&H.PERSON[a.who])||a.who||"")+(a.time?" at "+a.time:""), d:d, icon:"i-heart", href:"/health.html", tool:"health"}); });
     D.health_meds.forEach(function(m){ var d = every(m); if (d && H.days(d) <= 7) add({t:"Reorder "+m.name, s:"prescription", d:d, icon:"i-heart", href:"/health.html", tool:"health", done:{col:"health_meds", rec:m}}); });
-    D.travel_trips.forEach(function(t){ var d = H.parse(t.start); if (d && H.days(d) >= 0 && H.days(d) <= 60) add({t:t.name, s:"trip", d:d, icon:"i-plane", href:"/travel.html", tool:"travel"}); });
+    D.travel_trips.forEach(function(t){ var d = H.parse(t.start); if (d && H.days(d) >= 0 && H.days(d) <= 60) add({t:t.name, s:"trip", d:d, icon:"i-plane", href:"/travel.html#trip-"+encodeURIComponent(t.id||""), tool:"travel"}); });
     D.travel_docs.forEach(function(x){ var d = H.parse(x.expiry); if (d && H.days(d) <= (Number(x.remind)||180)) add({t:"Renew "+(x.type==="passport"?"passport":x.type||"document"), s:(H.PERSON&&H.PERSON[x.who])||x.who||"", d:d, icon:"i-plane", href:"/travel.html", tool:"travel"}); });
     D.cal_events.forEach(function(e){ var d = H.parse(e.date); if (!d) return; if (e.yearly){ d = new Date(today.getFullYear(), d.getMonth(), d.getDate()); if (d < today) d.setFullYear(d.getFullYear()+1); } if (H.days(d) >= 0 && H.days(d) <= 60) add({t:e.title, s:e.time?"at "+e.time:"diary", d:d, icon:"i-cal", href:"/calendar.html"}); });
     D.mason_meetings.forEach(function(m){ var d = H.parse(m.date); if (d && H.days(d) >= 0 && H.days(d) <= 14) add({t:"Lodge meeting", s:(m.time?"at "+m.time:"")+(m.dining?(m.time?", ":"")+"dining":""), d:d, icon:"i-sq", href:"/freemasons.html", tool:"mason"}); });
