@@ -13,6 +13,19 @@ Live at https://personal-hub.carl-839.workers.dev/ . It deploys to Cloudflare Wo
 - Plain, direct language. No em dashes.
 - Look (8 Nov 2026): dark dashboard, amber accent (#f2a93b), Saira headings and Inter body, tokens in tools.css. Deliberately unlike the work hubs (no teal and copper). No money figures on the front page; money stays in Bills. hub.js adds the floating bottom menu to every page.
 
+
+## Working with Carl, Claude and Muse
+
+- One owner per job. Carl assigns each task to Claude or Muse, never both. If you are not the owner, stay read-only on this repo.
+- Before starting, check the latest commits and open pull requests. If work overlaps or conflicts, stop and tell Carl. Do not silently pick a version.
+- Work on a branch and open a pull request. Never push straight to the live branch, and never merge your own work. Carl signs off before anything goes live.
+- Small, targeted edits. One stage at a time. Do not rewrite working code to tidy it.
+- This hub is separate from Carl's other hubs. Nothing copied in or out unless Carl says so explicitly.
+- Database changes only as new dated migration files. Never edit a migration that has gone live, and never hand Carl SQL to paste.
+- Before changing anything that touches live data, confirm a backup or restore point exists.
+- After a merge, verify the live site updated and the key screens still load. Report what was checked.
+- Handovers go in the pull request or a GitHub issue, not in chat memory. Keep this file short; put detail in `docs/` and read only the section the job needs.
+
 ## Tools and data
 - Pages: `bills.html` (bills plus income, list `income`, with a left over figure per person), `renewals.html`, `dog.html` (hand-built), and `borrowing.html` (mortgage and cards, list `borrowing`), `freemasons.html` (lodge costs, Stream pot plan and meetings, lists `mason_profile` and `mason_meetings`), `home.html`, `health.html`, `travel.html`, `calendar.html`, `disputes.html` (built from section configs by `tool-engine.js`). All share `tools.css` and `hub.js`. `index.html` pulls due items from every list into Coming up.
 - To add a tool: add its lists to COLLECTIONS in worker.js, write a page that calls `Hub.tool({sections, stats})`, link its tile in index.html, and add its due items to the Coming up loader.
