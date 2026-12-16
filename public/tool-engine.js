@@ -51,7 +51,7 @@
           : '<div class="ico-badge">' + H.esc((v.initials || it.name || "?").slice(0, 2).toUpperCase()) + "</div>";
         const acts = (s.actions || []).filter((a) => !a.show || a.show(it)).map((a, i) =>
           '<button class="ghost" data-run="' + s.col + "|" + it.id + "|" + i + '">' + H.esc(a.label) + "</button>").join("");
-        return '<div class="item">' + left +
+        return '<div class="item" data-item-id="' + H.esc(it.id || "") + '">' + left +
           '<div class="main"><b>' + H.esc(v.title) + (v.pill ? " " + v.pill : "") + "</b>" + (v.sub ? '<div class="sub">' + H.esc(v.sub) + "</div>" : "") + (v.subHtml || "") + "</div>" +
           (v.right ? '<div class="amt">' + H.esc(v.right) + (v.rightSub ? "<small>" + H.esc(v.rightSub) + "</small>" : "") + "</div>" : "") +
           '<div class="actions">' + acts + '<button class="ghost" data-edit="' + s.col + "|" + it.id + '">Edit</button></div></div>';

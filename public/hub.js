@@ -19,7 +19,7 @@
   const FAMILY = ["carl", "caley", "jessica", "ben"];
   H.whoList = (v) => Array.isArray(v) ? v : v === "everyone" ? FAMILY.slice() : v ? [v] : [];
   H.whoText = (v) => { const l = H.whoList(v); if (!l.length) return ""; if (FAMILY.every((x) => l.indexOf(x) > -1)) return "Everyone";
-    const n = l.map((x) => (H.PERSON && H.PERSON[x]) || x); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; };
+    const n = l.map((x) => (H.PERSON && H.PERSON[x]) || (x ? x[0].toUpperCase() + x.slice(1) : x)); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]; };
   H.create = (col, data) => H.api("POST", col, data);
   H.update = (col, id, data) => H.api("PUT", col + "/" + id, data);
   H.remove = (col, id) => H.api("DELETE", col + "/" + id);
@@ -103,8 +103,8 @@
       if (f.type === "select") {
         ctl = '<select id="' + id + '" name="' + f.name + '">' + f.options.map((o) => '<option value="' + H.esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + H.esc(o[1]) + "</option>").join("") + "</select>";
       } else if (f.type === "people") {
-        const opts = f.options || H.PEOPLE.filter((o) => o[0] !== "everyone");
         const on = H.whoList(v);
+        const opts = (f.options || H.PEOPLE.filter((o) => o[0] !== "everyone")).concat(on.filter((x) => !(f.options || H.PEOPLE).some((o) => o[0] === x)).map((x) => [x, x ? x[0].toUpperCase() + x.slice(1) : x]));
         ctl = '<span class="people" id="' + id + '">' + opts.map((o) => '<label><input type="checkbox" name="' + f.name + '" value="' + H.esc(o[0]) + '"' + (on.indexOf(o[0]) > -1 ? " checked" : "") + "><span>" + H.esc(o[1]) + "</span></label>").join("") +
           '<button type="button" class="ghost" data-act="all">All</button></span>';
       } else if (f.type === "textarea") {

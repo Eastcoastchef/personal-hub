@@ -33,6 +33,12 @@ const DOCTYPES=[["passport","Passport"],["licence","Driving licence"],["ghic","G
 const DOC=Object.fromEntries(DOCTYPES);
 const pOpts=H.PEOPLE.filter(p=>p[0]!=="everyone");
 H.tool({
+  onRender: () => {
+    const m = location.hash.match(/^#trip-(.+)$/);
+    if (!m) return;
+    const el = document.querySelector('[data-item-id="' + CSS.escape(decodeURIComponent(m[1])) + '"]');
+    if (el) { el.classList.add("picked"); try { el.scrollIntoView({block:"center"}); } catch (e) {} }
+  },
   stats: d => {
     const up=d.travel_trips.filter(t=>{const x=H.parse(t.end||t.start);return x&&H.days(x)>=0;}).sort((a,b)=>H.parse(a.start)-H.parse(b.start));
     const docs=d.travel_docs.filter(x=>{const e=H.parse(x.expiry);return e&&H.days(e)<=(Number(x.remind)||180);}).length;
