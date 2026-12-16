@@ -11,7 +11,9 @@
 // Optional binding: LOGIN_LIMITER (Workers rate limiting), see wrangler.toml.
 
 const enc = new TextEncoder();
-const PUBLIC_FILES = new Set(["/robots.txt", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png"]);
+const PUBLIC_FILES = new Set(["/robots.txt", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png",
+  // Chase this: a standalone public page with no personal data in it (each person's list lives in their own browser). Safe to share.
+  "/chase", "/chase.html", "/chase.webmanifest", "/chase-180.png", "/chase-192.png", "/chase-512.png"]);
 const COOKIE = "hub_session";
 const SESSION_DAYS = 14;
 const ISSUER = "Carl Jones Hub";
