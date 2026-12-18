@@ -18,10 +18,10 @@ Live at https://personal-hub.carl-839.workers.dev/ . It deploys to Cloudflare Wo
 
 - One owner per job. Carl assigns each task to Claude or Muse, never both. If you are not the owner, stay read-only on this repo.
 - Before starting, check the latest commits and open pull requests. If work overlaps or conflicts, stop and tell Carl. Do not silently pick a version.
-- Work on a branch and open a pull request. Never push straight to the live branch, and never merge your own work. Carl signs off before anything goes live.
+- Work on a branch and open a pull request. Never push straight to the live branch. Threads merge their own tested PRs with no preview step. Stop and tell Carl only for a real problem.
 - Small, targeted edits. One stage at a time. Do not rewrite working code to tidy it.
 - This hub is separate from Carl's other hubs. Nothing copied in or out unless Carl says so explicitly.
-- Database changes only as new dated migration files. Never edit a migration that has gone live, and never hand Carl SQL to paste.
+- Database changes only as new dated migration files. Never edit a migration that has gone live. Threads run schema changes through the Supabase connection after the security check in this file. If the session refuses, give Carl the SQL once, in a code block, for the SQL Editor. Deleting data, payments and changes to who has admin always go to Carl.
 - Before changing anything that touches live data, confirm a backup or restore point exists.
 - After a merge, verify the live site updated and the key screens still load. Report what was checked.
 - Handovers go in the pull request or a GitHub issue, not in chat memory. Keep this file short; put detail in `docs/` and read only the section the job needs.
